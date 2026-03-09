@@ -1,33 +1,88 @@
-import React, { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, AnimatePresence, useScroll, useTransform, useSpring, useInView } from 'framer-motion'
 import { 
   Star, 
   Quote, 
   ArrowRight, 
-  MessageSquare, 
   Sparkles, 
   Heart, 
+  MessageSquare,
   Share2, 
   Bookmark,
   PlusCircle,
   Play,
-  CheckCircle2,
-  Users,
   Flame,
-  Zap
+  Zap,
+  ChevronRight,
+  TrendingUp,
+  Award,
+  ShieldCheck,
+  Search,
+  Activity,
+  Calendar,
+  Clock,
+  PlayCircle,
+  Eye,
+  Volume2,
+  Waves,
+  ArrowUpRight,
+  Target
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
+// Abstract background component for ultra-premium feel
+const CinematicBackground = () => {
+  return (
+    <div className="fixed inset-0 -z-20 overflow-hidden bg-white dark:bg-[#020202] transition-colors duration-1000">
+      <div className="absolute top-[-10%] left-[-10%] w-[80%] h-[80%] bg-yellow-600/5 dark:bg-yellow-600/5 blur-[250px] rounded-full animate-pulse" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[70%] h-[70%] bg-indigo-500/5 dark:bg-indigo-900/10 blur-[200px] rounded-full transition-all duration-1000" />
+      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.05] dark:opacity-20 contrast-150 mix-blend-overlay" />
+    </div>
+  )
+}
+
+const CharacterReveal = ({ text, className }) => {
+  return (
+    <span className={className}>
+      {text.split('').map((char, i) => (
+        <motion.span
+          key={i}
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, delay: i * 0.02, ease: "easeOut" }}
+          viewport={{ once: true }}
+          className="inline-block"
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </motion.span>
+      ))}
+    </span>
+  )
+}
+
 const TestimoniesPage = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false)
-  const [activeFilter, setActiveFilter] = useState('ሁሉም')
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [activeCategory, setActiveCategory] = useState('ሁሉም')
+  const [searchQuery, setSearchQuery] = useState('')
+  
+  const containerRef = useRef(null)
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"]
+  })
+
+  const smoothProgress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 })
+  const videoScale = useTransform(smoothProgress, [0, 0.5], [1, 1.2])
+  const heroOpacity = useTransform(smoothProgress, [0, 0.1], [1, 0])
+
+  const categories = ['ሁሉም', 'ፈውስ', 'የህይወት ለውጥ', 'ቤተሰብ', 'አገልግሎት', 'በረከት']
 
   const stats = [
-    { label: "New Stories Today", value: "24+", icon: Zap },
-    { label: "Lives Transformed", value: "10K+", icon: Users },
-    { label: "Divine Miracles", value: "500+", icon: Flame },
+    { label: "የተለወጡ ህይወቶች", value: "12,400+", icon: ShieldCheck, color: "text-blue-500" },
+    { label: "የቀጥታ ምስክሮች", value: "850+", icon: Activity, color: "text-yellow-500" },
+    { label: "የመለኮት ስራዎች", value: "2,100+", icon: Flame, color: "text-orange-500" },
   ]
 
   const testimonies = [
@@ -35,191 +90,227 @@ const TestimoniesPage = () => {
       id: 1,
       name: "ቤተልሔም ሰለሞን",
       type: "የህይወት ለውጥ",
-      quote: "ጌታ በህይወቴ ያደረገው ነገር ቃላት ሊገልጹት ከሚችሉት በላይ ነው። ከጨለማ ወደ ብርሃን የወጣሁበትን ቀን መቼም አልረሳውም።",
-      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800",
-      views: "1.2k",
-      date: "Mar 09, 2026",
-      size: "large"
+      headline: "ከጨለማው ጉዞ ወደ ብርሃኑ ዓለም።",
+      quote: "ከእንግዲህ ሞት አይገዛኝም፤ በጌታ ጸጋ ካገኘሁት ነፃነት የተነሳ ዛሬ በደስታ እዘምራለሁ።",
+      longDescription: "ለብዙ ዓመታት በጭንቀት እና በተስፋ መቁረጥ ውስጥ ስኖር፣ ጌታ በአንድ ምሽት የህይወቴን አቅጣጫ ቀየረው። ዛሬ እኔ የአዲሱ ህይወት ማረጋገጫ ነኝ።",
+      image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200",
+      date: "መጋቢት 2026",
+      likes: "1.2k",
+      video: true
     },
     {
       id: 2,
       name: "ዳንኤል አበበ",
       type: "ፈውስ",
-      quote: "ለዓመታት ተስፋ ተቆርጦባቸው የነበሩ ህመሞቼ በጌታ ኃይል ተፈውሰዋል። ዛሬ እሰልፋለሁ ምክንያቱም እግዚአብሔር ታማኝ ነው።",
+      headline: "ሕክምናው ያቆመበት - የመለኮት እጅ የጀመረበት።",
+      quote: "ተስፋ በቆረጠው ህመሜ ላይ ድንቅ ተዓምር ተደረገ፤ ጌታ ፈዋሽ ነው!",
+      longDescription: "በአካላዊ ህመም ለዓመታት ስሰቃይ ከቆየሁ በኋላ፣ ጌታ በአገልጋዮቹ ጸሎት አማካኝነት ሙሉ በሙሉ ፈወሰኝ። ዛሬ መሮጥ እችላለሁ!",
       image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=800",
-      views: "850",
-      date: "Mar 08, 2026",
-      size: "small"
-    },
-    {
-      id: 3,
-      name: "ኤልሳቤት ሃይሉ",
-      type: "ቤተሰብ",
-      quote: "የተበታተነው ቤተሰባችን በጸሎት እና በእግዚአብሔር ጸጋ ተመልሶ አንድ ሆኗል። የሰላም ንጉስ ጌታ ክብር ይግባው!",
-      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=800",
-      views: "2.1k",
-      date: "Mar 07, 2026",
-      size: "small"
-    },
-    {
-      id: 4,
-      name: "ዮናስ መኮንን",
-      type: "አገልግሎት",
-      quote: "በቤተክርስቲያን በጀመርኩት አገልግሎት የህይወት ትርጉም አግኝቻለሁ። እግዚአብሔርን ማገልገል ታላቅ ክብር ነው።",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&q=80&w=800",
-      views: "3.4k",
-      date: "Mar 05, 2026",
-      size: "medium"
+      date: "የካቲት 2026",
+      likes: "850"
     }
   ]
 
-  return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#080808] selection:bg-yellow-500 selection:text-white transition-colors duration-700 overflow-x-hidden">
-      <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-      
-      {/* Immersive Cinematic Background */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-         <div className="absolute top-0 left-0 w-full h-[1200px] bg-gradient-to-b from-yellow-50/30 dark:from-yellow-900/10 via-white dark:via-[#080808] to-transparent transition-colors duration-700" />
-         <div className="absolute top-[10%] right-[-10%] w-[1200px] h-[1200px] bg-yellow-100/20 dark:bg-yellow-900/5 blur-[300px] rounded-full animate-pulse" />
-         <div className="absolute bottom-[20%] left-[-5%] w-[1000px] h-[1000px] bg-indigo-100/10 dark:bg-indigo-900/5 blur-[250px] rounded-full transition-colors" />
-         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 dark:opacity-20 pointer-events-none" />
-      </div>
+  const filtered = testimonies.filter(item => {
+    const matchesCategory = activeCategory === 'ሁሉም' || item.type === activeCategory
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                         item.quote.toLowerCase().includes(searchQuery.toLowerCase())
+    return matchesCategory && matchesSearch
+  })
 
-      <main className="pt-48 md:pt-72 pb-40">
-        <div className="max-w-[1700px] mx-auto px-6 md:px-12">
+  return (
+    <div className="min-h-screen bg-white dark:bg-[#050505] text-gray-900 dark:text-white selection:bg-yellow-500 selection:text-black transition-colors duration-1000 font-sans overflow-x-hidden">
+      <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+      <CinematicBackground />
+
+      <main className="relative z-10 w-full pt-48 md:pt-64">
+        <div className="max-w-[1800px] mx-auto px-6 md:px-12">
           
-          {/* Pro Editorial Header */}
-          <section className="mb-48 relative overflow-hidden p-1">
-             <motion.div
-               initial={{ opacity: 0, y: 100 }}
-               animate={{ opacity: 1, y: 0 }}
-               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-               className="relative z-10"
-             >
-                <div className="flex items-center gap-6 mb-16">
-                   <Star className="w-10 h-10 text-yellow-500 fill-yellow-500" />
-                   <span className="text-[12px] font-black uppercase tracking-[1em] text-yellow-600 dark:text-yellow-400">Transforming Lives Together</span>
-                </div>
-                
-                <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-24">
-                   <h1 className="text-8xl md:text-[220px] font-black text-gray-900 dark:text-white tracking-tighter leading-[0.7] uppercase italic select-none">
-                      አስደናቂ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-orange-500 to-yellow-600 drop-shadow-2xl">ተዓምራት።</span>
+          {/* Section 1: Editorial Pro Header - Mobile Optimized */}
+          <section className="relative mb-32 md:mb-64 group">
+             <motion.div style={{ opacity: heroOpacity }} className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+                <div className="max-w-6xl space-y-8 md:space-y-12">
+                   <div className="flex items-center gap-4 md:gap-6">
+                      <div className="w-12 md:w-16 h-[2px] bg-yellow-500/50" />
+                      <span className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.6em] md:tracking-[1em] text-yellow-600 dark:text-yellow-500">Chronicles of Faith</span>
+                   </div>
+                   
+                   <h1 className="text-[15vw] md:text-[8vw] font-black leading-[0.85] md:leading-[0.75] tracking-tighter uppercase italic text-gray-900 dark:text-white drop-shadow-2xl">
+                      የብርሃን <br /> 
+                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 via-orange-500 to-yellow-600">ምስክሮች።</span>
                    </h1>
                    
-                   <div className="max-w-3xl space-y-12 pb-8">
-                      <p className="text-3xl md:text-5xl text-gray-400 dark:text-gray-500 font-medium italic leading-[1.1] transition-colors">
-                         ጌታ በሰዎች ህይወት ውስጥ እያደረገ ያለውን ታላቅ ስራ የምንመሰክርበት እና ለሌሎች ተስፋ የምንዘራበት የተቀደሰ መድረክ።
+                   <p className="max-w-4xl text-xl md:text-5xl text-gray-500 dark:text-gray-400 font-medium italic leading-[1.2] md:leading-[1.05] transition-colors border-l-4 border-yellow-500/20 pl-6 md:pl-10">
+                      እግዚአብሔር በሰዎች ህይወት ውስጥ እያደረገ ያለውን ድንቅ ስራ የሚያሳዩ፣ <span className="text-gray-900 dark:text-white">ተስፋን የሚያለምልሙ</span> እውነተኛ ታሪኮች።
+                   </p>
+                </div>
+
+                <div className="flex flex-row md:flex-col gap-8 md:gap-12 lg:pb-12 text-left md:text-right overflow-x-auto no-scrollbar pb-4 md:pb-0">
+                   {stats.map((s, i) => (
+                      <div key={i} className="flex-shrink-0 space-y-1">
+                         <p className="text-[8px] md:text-[10px] font-black uppercase tracking-[0.3em] md:tracking-[0.5em] text-gray-400 dark:text-gray-600">{s.label}</p>
+                         <p className="text-4xl md:text-6xl font-black italic text-gray-900 dark:text-white">{s.value}</p>
+                      </div>
+                   ))}
+                </div>
+             </motion.div>
+          </section>
+
+          {/* Section 2: Pro Interactive Navigator */}
+          <section className="sticky top-24 z-50 mb-48">
+             <div className="max-w-6xl mx-auto glass-pro dark:glass-pro-dark p-2 rounded-full border border-gray-100 dark:border-white/5 shadow-4xl flex items-center justify-between backdrop-blur-3xl bg-white/40 dark:bg-black/40 transition-colors">
+                <div className="flex items-center gap-1 overflow-x-auto no-scrollbar px-2">
+                   {categories.map(c => (
+                      <button 
+                        key={c}
+                        onClick={() => setActiveCategory(c)}
+                        className={`px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-[0.3em] transition-all whitespace-nowrap ${
+                           activeCategory === c ? 'bg-yellow-500 text-black' : 'text-gray-400 dark:text-gray-500 hover:text-gray-900 dark:hover:text-white'
+                        }`}
+                      >
+                        {c}
+                      </button>
+                   ))}
+                </div>
+                <div className="hidden md:flex relative group w-[300px] px-2">
+                   <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-4 h-4 text-yellow-500/40" />
+                   <input 
+                     type="text" 
+                     value={searchQuery}
+                     onChange={(e) => setSearchQuery(e.target.value)}
+                     placeholder="ታሪኮችን ይፈልጉ..." 
+                     className="w-full bg-gray-100 dark:bg-white/5 border border-transparent focus:border-yellow-500/20 pl-14 pr-6 py-4 rounded-full text-sm font-bold text-gray-900 dark:text-white outline-none transition-all"
+                   />
+                </div>
+             </div>
+          </section>
+
+          {/* Section 3: High-End Interactive Grid View */}
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mb-64">
+             {filtered.map((story, i) => (
+                <motion.article 
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-100px" }}
+                  key={story.id}
+                  className="group relative h-[600px] rounded-[32px] md:rounded-[40px] overflow-hidden border border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-gray-900 shadow-5xl transition-colors"
+                >
+                   {/* Background Image / Creative Treatment */}
+                   <div className="absolute inset-0">
+                      <motion.img 
+                         style={{ scale: 1.1 }}
+                         src={story.image} 
+                         className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-100 transition-all duration-[2000ms] brightness-[0.5] dark:brightness-[0.3]" 
+                         alt={story.name}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
+                   </div>
+
+                   {/* Pro Interface Layer */}
+                   <div className="absolute inset-x-6 top-6 flex justify-between items-start z-20">
+                      <div className="space-y-3">
+                         <div className="px-4 py-1.5 bg-yellow-500 text-black text-[8px] md:text-[9px] font-black uppercase tracking-widest rounded-full inline-block shadow-lg">
+                            {story.type}
+                         </div>
+                         <div className="flex items-center gap-2 text-[8px] font-black uppercase tracking-widest text-white/70">
+                            <Clock className="w-3 h-3 text-emerald-400" /> {story.date}
+                         </div>
+                      </div>
+                      <div className="flex gap-2">
+                         <button className="w-10 h-10 rounded-full glass dark:glass-dark border border-white/10 flex items-center justify-center hover:bg-yellow-500 hover:text-black transition-all">
+                            <Share2 className="w-4 h-4" />
+                         </button>
+                      </div>
+                   </div>
+
+                   {/* Main Content Area */}
+                   <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8 pb-32 z-10">
+                      <Quote className="w-8 h-8 md:w-12 md:h-12 text-yellow-500/30 mb-4" />
+                      
+                      <Link to={`/testimonies/${story.id}`} className="group/link block">
+                         <h4 className="text-[10px] md:text-sm font-black text-yellow-400 dark:text-yellow-500 uppercase tracking-widest mb-3 transition-all group-hover/link:text-white duration-1000 drop-shadow-lg">
+                            {story.headline}
+                         </h4>
+                         
+                         <h3 className="text-xl md:text-3xl font-black italic tracking-tighter leading-tight text-white max-w-full mb-4 md:mb-6 drop-shadow-2xl">
+                            <CharacterReveal text={`"${story.quote}"`} />
+                         </h3>
+                      </Link>
+                      
+                      <p className="text-[10px] md:text-sm text-gray-300 font-medium italic max-w-full line-clamp-3 transition-all duration-1000 shadow-black drop-shadow-md">
+                         {story.longDescription}
                       </p>
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pt-8">
-                         {stats.map((stat, i) => (
-                           <div key={i} className="space-y-4">
-                              <p className="text-4xl font-black text-gray-900 dark:text-white italic transition-colors leading-none">{stat.value}</p>
-                              <p className="text-[10px] font-black uppercase tracking-widest text-gray-400 flex items-center gap-3 transition-colors">
-                                 <stat.icon className="w-4 h-4 text-yellow-500" /> {stat.label}
-                              </p>
-                           </div>
-                         ))}
+                   </div>
+
+                   {/* Fixed Bottom UI */}
+                   <div className="absolute inset-x-8 bottom-8 flex items-center justify-between border-t border-white/10 pt-6 z-20">
+                      <div className="flex items-center gap-4">
+                         <div className="w-10 h-10 md:w-12 md:h-12 rounded-xl overflow-hidden border border-yellow-500/20 group-hover:rotate-6 transition-transform shadow-xl">
+                            <img src={story.image} className="w-full h-full object-cover" />
+                         </div>
+                         <div className="text-left">
+                            <p className="text-sm md:text-lg font-black italic uppercase text-white drop-shadow-lg">{story.name}</p>
+                            <span className="text-[8px] font-bold text-yellow-500 uppercase tracking-widest flex items-center gap-2">
+                               <Heart className="w-3 h-3 fill-current" /> {story.likes}
+                            </span>
+                         </div>
+                      </div>
+                      <Link to={`/testimonies/${story.id}`} className="hidden sm:flex p-3 bg-white text-black rounded-xl hover:bg-yellow-500 transition-all shadow-2xl active:scale-95">
+                         <ArrowUpRight className="w-5 h-5" />
+                      </Link>
+                   </div>
+                </motion.article>
+             ))}
+          </section>
+
+               <section className="mb-64">
+             <motion.div 
+               whileHover={{ scale: 1.002 }}
+               className="relative rounded-[32px] md:rounded-[48px] bg-gray-50 dark:bg-zinc-900 p-8 md:p-16 lg:p-24 overflow-hidden shadow-2xl group transition-all duration-700"
+             >
+                <div className="absolute inset-0 bg-black/5" />
+                <div className="absolute top-0 right-0 w-[1000px] h-[1000px] bg-yellow-500/30 blur-[200px] rounded-full translate-x-1/2 -translate-y-1/2" />
+                
+                <div className="relative z-10 flex flex-col lg:flex-row items-center gap-24">
+                   <div className="flex-1 space-y-8">
+                      <div className="inline-flex items-center gap-4 px-6 py-2 bg-black dark:bg-yellow-500 rounded-full text-white dark:text-black text-[10px] font-black uppercase tracking-[0.4em]">
+                         ምስክርነት ላኩልን
+                      </div>
+                      <h2 className="text-4xl md:text-6xl lg:text-7xl font-black text-black dark:text-white leading-[0.9] tracking-tighter italic uppercase">
+                         የእርስዎ ታሪክ <br /> <span className="text-gray-400 dark:text-gray-500 transition-colors">ቃል ነው።</span>
+                      </h2>
+                      <p className="text-lg md:text-2xl text-gray-700 dark:text-gray-300 font-medium italic leading-relaxed max-w-2xl transition-colors">
+                         የእግዚአብሔር ታማኝነት በህይወትዎ ላይ ያተመው አሻራ ለሌሎች ተስፋ ይሁን። ድምጽዎን ያሰሙ።
+                      </p>
+                   </div>
+                   
+                   <div className="flex flex-col gap-6 w-full lg:w-[420px]">
+                      <button className="w-full py-6 md:py-8 bg-black dark:bg-white text-white dark:text-black rounded-[20px] md:rounded-[24px] font-black italic uppercase text-xl md:text-2xl hover:bg-yellow-500 hover:text-black transition-all flex items-center justify-center gap-4 group/btn shadow-xl active:scale-95">
+                         <span className="tracking-tighter">ታሪኬን ላክ</span>
+                         <PlusCircle className="w-6 h-6 md:w-8 md:h-8 group-hover/btn:rotate-90 transition-transform text-yellow-500" />
+                      </button>
+                      <div className="p-6 md:p-8 rounded-[24px] md:rounded-[32px] border border-black/5 dark:border-white/5 bg-black/5 dark:bg-white/5 flex items-center gap-4 md:gap-6 backdrop-blur-xl transition-colors">
+                         <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-black dark:bg-yellow-500 flex items-center justify-center flex-shrink-0">
+                            <Target className="w-5 h-5 md:w-6 md:h-6 text-yellow-500 dark:text-black" />
+                         </div>
+                         <p className="text-xs md:text-sm font-bold text-gray-800 dark:text-gray-200 italic leading-snug">
+                            ምስክርነትዎ ለሺዎች የብርሃን ምንጭ ይሆናል።
+                         </p>
                       </div>
                    </div>
                 </div>
              </motion.div>
-             
-             {/* Background Text Overlay */}
-             <div className="absolute top-0 right-0 text-[400px] font-black text-gray-900/5 dark:text-white/5 leading-none select-none pointer-events-none italic translate-x-1/4 translate-y-[-10%] transition-colors">
-                MIRACLES
-             </div>
           </section>
 
-          {/* Testimonies Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-64">
-             {testimonies.map((story, i) => (
-               <motion.div
-                 key={story.id}
-                 initial={{ opacity: 0, scale: 0.95 }}
-                 whileInView={{ opacity: 1, scale: 1 }}
-                 viewport={{ once: true }}
-                 transition={{ delay: i * 0.1 }}
-                 className={`group relative rounded-[100px] overflow-hidden border border-gray-100 dark:border-white/5 bg-white dark:bg-white/5 transition-all duration-700 cursor-pointer shadow-xl hover:-translate-y-6 ${
-                    story.size === 'large' ? 'md:col-span-8 h-[800px]' : 
-                    story.size === 'medium' ? 'md:col-span-7 h-[700px]' : 
-                    'md:col-span-4 h-[700px]'
-                 }`}
-               >
-                 <div className="absolute inset-0">
-                    <img src={story.image} alt={story.name} className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[3000ms]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/30 to-transparent dark:from-black dark:via-black/50 dark:to-transparent" />
-                 </div>
-
-                 <div className="absolute inset-0 p-16 flex flex-col justify-end text-white">
-                    <Quote className="w-16 h-16 text-yellow-500 mb-12 opacity-0 group-hover:opacity-100 -translate-x-10 group-hover:translate-x-0 transition-all duration-700" />
-                    
-                    <div className="inline-flex items-center gap-4 px-8 py-3 bg-yellow-500 rounded-full text-[10px] font-black uppercase tracking-[0.4em] mb-12 w-fit">
-                       {story.type}
-                    </div>
-                    
-                    <p className={`font-black italic uppercase leading-tight mb-12 group-hover:text-yellow-400 transition-colors ${
-                       story.size === 'large' ? 'text-4xl md:text-6xl max-w-4xl' : 'text-3xl md:text-4xl'
-                    }`}>
-                       "{story.quote}"
-                    </p>
-
-                    <div className="flex justify-between items-center border-t border-white/10 pt-12">
-                       <div className="flex items-center gap-6">
-                          <div className="w-16 h-16 rounded-full bg-white dark:bg-yellow-500 flex items-center justify-center font-black italic shadow-2xl text-gray-900 dark:text-white border-4 border-white/20 transition-all">
-                             {story.name[0]}
-                          </div>
-                          <div>
-                             <p className="text-xl font-black italic uppercase tracking-wider">{story.name}</p>
-                             <p className="text-[10px] font-bold text-yellow-500 uppercase tracking-widest mt-1">{story.date}</p>
-                          </div>
-                       </div>
-                       
-                       <div className="flex gap-4">
-                          {[Share2, Bookmark].map((Icon, idx) => (
-                             <button key={idx} className="w-14 h-14 bg-white/10 backdrop-blur-3xl rounded-3xl flex items-center justify-center border border-white/20 hover:bg-white hover:text-black transition-all">
-                                <Icon className="w-6 h-6" />
-                             </button>
-                          ))}
-                       </div>
-                    </div>
-                 </div>
-               </motion.div>
-             ))}
-          </div>
-
-          {/* Share Your Story - Ultra Cinematic CTA */}
-          <section className="relative">
-             <motion.div
-               initial={{ opacity: 0, scale: 0.95 }}
-               whileInView={{ opacity: 1, scale: 1 }}
-               viewport={{ once: true }}
-               className="relative rounded-[150px] bg-gray-900 dark:bg-white p-32 md:p-64 text-center overflow-hidden transition-colors duration-700 shadow-3xl"
-             >
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 dark:opacity-5" />
-                <div className="absolute top-0 right-0 w-[1400px] h-[1400px] bg-yellow-500/20 blur-[250px] rounded-full translate-x-1/2 -translate-y-1/2 transition-colors" />
-                
-                <div className="relative z-10 max-w-6xl mx-auto space-y-20">
-                   <div className="inline-flex items-center gap-6 px-12 py-5 bg-white/10 dark:bg-black/5 backdrop-blur-3xl rounded-full border border-white/20 dark:border-black/5 text-white dark:text-black text-[12px] font-black uppercase tracking-[0.8em]">
-                      <PlusCircle className="w-8 h-8 text-yellow-500" /> Share Your Story
-                   </div>
-                   <h2 className="text-8xl md:text-[180px] font-black text-white dark:text-black tracking-tighter leading-none mb-12 uppercase italic transition-colors">
-                      ምስክርነት <br /> <span className="opacity-40 font-black">ይስጡ።</span>
-                   </h2>
-                   <p className="text-3xl md:text-5xl text-gray-400 dark:text-gray-500 font-medium italic leading-tight transition-colors">
-                      እግዚአብሔር በህይወትዎ ያደረገውን ታላቅ ስራ በመናገር ለሌሎች ተስፋ ይሁኑ። ምስክርነትዎን ለዓለም ያካፍሉ።
+          {/* Section 5: Massively Cinematic Footer Finale */}
+          <footer className="pb-32 text-center text-black/5 dark:text-white/5 transition-colors duration-1000">
+                <div className="max-w-4xl mx-auto space-y-12">
+                   <p className="text-4xl text-gray-400 dark:text-gray-600 font-medium italic leading-[1.1] transition-colors">
+                      የማይቻለው ሲሆን፣ ምስክሮች ይወጣሉ።
                    </p>
-                   
-                   <div className="flex flex-col md:flex-row gap-16 justify-center items-center pt-16 transition-colors">
-                      <button className="group px-24 py-12 bg-yellow-500 text-white rounded-[50px] font-black italic uppercase text-4xl shadow-3xl hover:bg-white hover:text-yellow-600 transition-all active:scale-95 flex items-center gap-8">
-                         ምስክርነት ላክ <ArrowRight className="w-12 h-12 group-hover:translate-x-4 transition-transform" />
-                      </button>
-                      <Link to="/" className="text-2xl font-black text-white dark:text-black uppercase tracking-[0.8em] hover:opacity-60 transition-all transition-colors">
-                         BACK TO CORE
-                      </Link>
-                   </div>
+                   <div className="w-48 h-[1px] bg-yellow-500/30 mx-auto" />
                 </div>
-             </motion.div>
-          </section>
+          </footer>
 
         </div>
       </main>
