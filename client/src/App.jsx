@@ -14,29 +14,34 @@ import YouthPage from './pages/YouthPage'
 import ChildrenPage from './pages/ChildrenPage'
 import PrayerPage from './pages/PrayerPage'
 import { Routes, Route } from 'react-router-dom'
+import ScrollToTop from './components/ScrollToTop'
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<LandingPage />} />
-      <Route path="/register" element={<RegistrationPage />} />
-      <Route path="/vision" element={<VisionPage />} />
-      <Route path="/services" element={<ServicesPage />} />
-      <Route path="/news" element={<NewsPage />} />
-      <Route path="/events" element={<EventsPage />} />
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignupPage />} />
-      <Route path="/offerings" element={<OfferingsPage />} />
-      
-      {/* Newly added pages from footer */}
-      <Route path="/about" element={<AboutPage />} />
-      <Route path="/testimonies" element={<TestimoniesPage />} />
-      <Route path="/choir" element={<ChoirPage />} />
-      <Route path="/youth" element={<YouthPage />} />
-      <Route path="/children" element={<ChildrenPage />} />
-      <Route path="/prayer" element={<PrayerPage />} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/" element={<LandingPage />} />
+        <Route path="/register" element={<RegistrationPage />} />
+        <Route path="/vision" element={<VisionPage />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/events" element={<EventsPage />} />
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/offerings" element={<OfferingsPage />} />
+        
+        {/* Newly added pages from footer */}
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/testimonies" element={<TestimoniesPage />} />
+        <Route path="/choir" element={<ChoirPage />} />
+        <Route path="/youth" element={<YouthPage />} />
+        <Route path="/children" element={<ChildrenPage />} />
+        <Route path="/prayer" element={<PrayerPage />} />
+      </Routes>
+      <ScrollToTop />
+    </>
   )
 }
+
 
 export default App

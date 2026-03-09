@@ -49,16 +49,16 @@ const YouthPage = () => {
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
       {/* Dynamic Background */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-        <div className="absolute top-[0%] left-[-10%] w-[1000px] h-[1000px] bg-red-400/10 dark:bg-red-900/20 blur-[150px] rounded-full opacity-50 transition-colors" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[800px] h-[800px] bg-orange-400/10 dark:bg-orange-900/20 blur-[130px] rounded-full opacity-50 transition-colors" />
+      <div className="fixed inset-0 -z-10 pointer-events-none transition-colors">
+        <div className="absolute top-[0%] left-[-10%] w-[1000px] h-[1000px] bg-red-400/10 dark:bg-red-900/10 blur-[150px] rounded-full opacity-50 transition-colors" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[800px] h-[800px] bg-orange-400/10 dark:bg-orange-900/10 blur-[130px] rounded-full opacity-50 transition-colors" />
       </div>
 
       <main className="pt-48 pb-32">
         <div className="max-w-7xl mx-auto px-6">
 
           {/* Hero Section */}
-          <div className="relative mb-48 text-center pt-20">
+          <div className="relative mb-48 text-center pt-20 transition-colors">
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -78,7 +78,7 @@ const YouthPage = () => {
 
               <p className="text-2xl md:text-3xl text-gray-500 dark:text-gray-400 font-medium max-w-4xl mx-auto leading-tight italic transition-colors">
                 "ማንም ታናሽነትህን አይናቀው፤ ነገር ግን በቃልና በኑሮ፣ በፍቅርም፣ በእምነትም፣ በንጽሕናም ምሳሌ ሁን።" <br />
-                <span className="text-sm font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 block">— 1ኛ ጢሞቴዎስ 4፡12</span>
+                <span className="text-sm font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 block transition-colors">— 1ኛ ጢሞቴዎስ 4፡12</span>
               </p>
             </motion.div>
 
@@ -86,19 +86,19 @@ const YouthPage = () => {
             <motion.div
               animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }}
               transition={{ duration: 4, repeat: Infinity }}
-              className="absolute top-1/4 left-1/4 w-64 h-64 bg-orange-600 rounded-full blur-[150px] opacity-40 -z-10"
+              className="absolute top-1/4 left-1/4 w-64 h-64 bg-orange-600 dark:bg-orange-900/20 rounded-full blur-[150px] opacity-40 dark:opacity-20 -z-10 transition-colors"
             />
           </div>
 
           {/* Vision Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-48">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-48 transition-colors">
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               className="relative order-2 lg:order-1"
             >
-              <div className="w-full aspect-square bg-gradient-to-br from-orange-600/20 to-red-600/20 rounded-full blur-3xl absolute -z-10" />
+              <div className="w-full aspect-square bg-gradient-to-br from-orange-600/20 to-red-600/20 dark:from-orange-900/10 dark:to-red-900/10 rounded-full blur-3xl absolute -z-10 transition-colors" />
               <div className="w-full aspect-[4/5] bg-white dark:bg-gray-900 rounded-[50px] border border-orange-100 dark:border-white/10 overflow-hidden relative group shadow-2xl transition-colors">
                 <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1523580458140-54a86376cd57?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-center opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-1000 grayscale group-hover:grayscale-0" />
                 <div className="absolute inset-0 bg-gradient-to-t from-white dark:from-[#050505] via-transparent to-transparent transition-colors" />
@@ -131,7 +131,7 @@ const YouthPage = () => {
                 እኛ ወጣቶች ውስጣችን ባለው ጉልበት እና የእግዚአብሔር ፀጋ አብረን በማደግ የተለያዩ ታላላቅ ስራዎችን እንሰራለን። ጓደኝነትን የምናጠናክርበት፣ ችሎታችንን ለጌታ የምናውልበት እና በህይወት አቅጣጫ የምንማማርበት ትልቅ ቤተሰብ ነን።
               </p>
 
-              <div className="space-y-4 mt-10">
+              <div className="space-y-4 mt-10 transition-colors">
                 {[
                   "የጠለቀ መንፈሳዊ ህይወት ማዳበር",
                   "በእውነተኛ የክርስቲያን ፍቅር መተሳሰር",
@@ -139,7 +139,7 @@ const YouthPage = () => {
                   "ለማህበረሰባችን የብርሃን ምንጭ መሆን"
                 ].map((item, index) => (
                   <div key={index} className="flex items-center gap-4 p-4 rounded-2xl bg-white dark:bg-white/5 border border-orange-100 dark:border-white/5 hover:border-orange-500/30 transition-all shadow-sm dark:shadow-none">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center flex-shrink-0 shadow-lg">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-orange-500 to-red-500 flex items-center justify-center flex-shrink-0 shadow-lg transition-colors">
                       <span className="text-white font-black text-sm">{index + 1}</span>
                     </div>
                     <span className="text-lg font-bold text-gray-700 dark:text-gray-300 italic transition-colors">{item}</span>
@@ -150,7 +150,7 @@ const YouthPage = () => {
           </div>
 
           {/* Programs */}
-          <div className="mb-48">
+          <div className="mb-48 transition-colors">
             <div className="text-center mb-20">
               <h2 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white leading-none tracking-tighter italic uppercase mb-6 transition-colors">
                 የእኛ <span className="text-orange-600 dark:text-orange-500 transition-colors">ፕሮግራሞች</span>
@@ -193,9 +193,9 @@ const YouthPage = () => {
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
-            className="relative rounded-[60px] bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 p-16 md:p-24 text-center overflow-hidden shadow-[0_0_100px_rgba(79,70,229,0.2)] border border-white/10"
+            className="relative rounded-[60px] bg-gradient-to-br from-indigo-900 via-purple-900 to-slate-900 p-16 md:p-24 text-center overflow-hidden shadow-[0_0_100px_rgba(79,70,229,0.2)] border border-white/10 transition-colors"
           >
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay" />
+            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay transition-colors" />
             <div className="relative z-10">
               <h2 className="text-5xl md:text-8xl font-black text-white leading-none tracking-tighter mb-8 italic uppercase transition-colors">
                 ወደ ቤተሰባችን <br /> <span className="text-indigo-400 transition-colors">ይቀላቀሉ!</span>
@@ -204,8 +204,8 @@ const YouthPage = () => {
                 እኛ ወጣቶች እግዚአብሔርን የምናገለግልበት እና አብረን የምናድግበት ልዩ ማህበረሰብ ነን። እርስዎም የዚህ መንፈሳዊ ቤተሰብ አካል ይሁኑ።
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-                <Link to="/register" className="group px-12 py-6 bg-indigo-600 text-white rounded-[30px] hover:bg-indigo-500 transition-all shadow-2xl active:scale-95 text-xl font-black italic uppercase flex items-center gap-4">
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center transition-colors">
+                <Link to="/register" className="group px-12 py-6 bg-indigo-600 dark:bg-indigo-500 text-white rounded-[30px] hover:bg-indigo-500 dark:hover:bg-indigo-400 transition-all shadow-2xl active:scale-95 text-xl font-black italic uppercase flex items-center gap-4">
                   አሁን ይመዝገቡ <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                 </Link>
                 <Link to="/contact" className="text-lg font-black text-white uppercase tracking-widest hover:text-indigo-400 transition-colors border-b-2 border-transparent hover:border-indigo-400 pb-1">
@@ -214,6 +214,7 @@ const YouthPage = () => {
               </div>
             </div>
           </motion.div>
+
 
         </div>
       </main>
