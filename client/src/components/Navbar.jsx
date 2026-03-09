@@ -1,57 +1,81 @@
 import React from 'react'
-import { ShieldCheck, Menu, X, UserPlus } from 'lucide-react'
+import { ShieldCheck, Menu, X, UserPlus, Heart as HeaderHeart, Sun, Moon } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
+import { useTheme } from '../context/ThemeContext'
 
-const Navbar = ({ isMenuOpen, setIsMenuOpen }) => (
-  <nav className="fixed top-0 w-full z-[100] border-b border-gray-100 bg-white/70 backdrop-blur-3xl">
+const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
+  const { theme, toggleTheme } = useTheme();
+
+  return (
+  <nav className="fixed top-0 w-full z-[100] border-b border-gray-100 dark:border-white/5 bg-white/70 dark:bg-black/70 backdrop-blur-3xl transition-colors duration-300">
     <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400" />
     <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
       <div className="flex items-center gap-4 group cursor-pointer">
-        <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-200 group-hover:rotate-[360deg] transition-transform duration-1000">
+        <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-200 dark:shadow-none group-hover:rotate-[360deg] transition-transform duration-1000">
           <ShieldCheck className="w-8 h-8 text-white" />
         </div>
         <div className="flex flex-col">
-          <span className="text-2xl font-black tracking-tighter text-gray-900 leading-none">በመስቀሉ ስራ የተዋጀን</span>
-          <span className="text-xs font-black text-indigo-600 uppercase tracking-[0.3em] mt-2">ቤተክርስቲያን</span>
+          <span className="text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-none">በመስቀሉ ስራ የተዋጀን</span>
+          <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.3em] mt-2">ቤተክርስቲያን</span>
         </div>
       </div>
 
       <div className="hidden lg:flex items-center gap-8">
         {[
           { name: 'ራዕያችን', path: '/vision', type: 'link' },
-          { name: 'አገልግሎቶች', path: '#አገልግሎቶች', type: 'hash' },
-          { name: 'ዜና', path: '#ዜና', type: 'hash' },
-          { name: 'ኩነቶች', path: '#', type: 'hash' }
+          { name: 'አገልግሎቶች', path: '/services', type: 'link' },
+          { name: 'ዜና', path: '/news', type: 'link' },
+          { name: 'ኩነቶች', path: '/events', type: 'link' }
         ].map((item, i) => (
           item.type === 'link' ? (
-            <Link key={i} to={item.path} className="text-xs font-black text-gray-400 hover:text-indigo-600 transition-all uppercase tracking-[0.2em] relative group">
+            <Link key={i} to={item.path} className="text-xs font-black text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all uppercase tracking-[0.2em] relative group">
               {item.name}
-              <span className="absolute -bottom-2 left-0 w-0 h-1 bg-indigo-600 group-hover:w-full transition-all duration-300 rounded-full" />
+              <span className="absolute -bottom-2 left-0 w-0 h-1 bg-indigo-600 transition-all duration-300 rounded-full group-hover:w-full" />
             </Link>
           ) : (
-            <a key={i} href={item.path} className="text-xs font-black text-gray-400 hover:text-indigo-600 transition-all uppercase tracking-[0.2em] relative group">
+            <a key={i} href={item.path} className="text-xs font-black text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all uppercase tracking-[0.2em] relative group">
               {item.name}
-              <span className="absolute -bottom-2 left-0 w-0 h-1 bg-indigo-600 group-hover:w-full transition-all duration-300 rounded-full" />
+              <span className="absolute -bottom-2 left-0 w-0 h-1 bg-indigo-600 transition-all duration-300 rounded-full group-hover:w-full" />
             </a>
           )
         ))}
-        <div className="h-4 w-px bg-gray-200 mx-2" />
+        <div className="h-4 w-px bg-gray-200 dark:bg-white/10 mx-2" />
         <div className="flex items-center gap-4">
-          <button className="text-[10px] font-black text-gray-900 uppercase tracking-widest hover:text-indigo-600 transition-colors">
-            መግቢያ
+          <button 
+            onClick={toggleTheme}
+            className="p-3 bg-gray-100 dark:bg-white/5 rounded-xl text-gray-900 dark:text-white hover:bg-indigo-50 dark:hover:bg-indigo-900/40 transition-all"
+          >
+            {theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
           </button>
-          <Link to="/register">
-            <button className="px-8 py-4 bg-indigo-600 text-white text-[10px] font-black rounded-2xl hover:bg-indigo-700 hover:shadow-xl hover:shadow-indigo-100 transition-all active:scale-95 uppercase tracking-widest flex items-center gap-2">
-              <UserPlus className="w-4 h-4" /> ምዝገባ
+          <Link to="/login" className="text-[10px] font-black text-gray-900 dark:text-white uppercase tracking-widest hover:text-indigo-600 transition-colors">
+            መግቢያ
+          </Link>
+          <Link to="/register" className="text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-indigo-600 transition-colors">
+             አባልነት
+          </Link>
+          <Link to="/offerings" className="flex items-center gap-2 text-[10px] font-black text-red-500 uppercase tracking-widest hover:text-red-700 transition-colors">
+            <HeaderHeart className="w-4 h-4 fill-current" /> በገንዘብ ለመርዳት
+          </Link>
+          <Link to="/signup">
+            <button className="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black text-[10px] font-black rounded-2xl hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-400 transition-all active:scale-95 uppercase tracking-widest flex items-center gap-2">
+              <UserPlus className="w-4 h-4" /> ይመዝገቡ
             </button>
           </Link>
         </div>
       </div>
 
-      <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="lg:hidden p-4 bg-gray-50 rounded-2xl text-gray-900 z-[101]">
-        {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-      </button>
+      <div className="flex items-center gap-2 lg:hidden">
+        <button 
+          onClick={toggleTheme}
+          className="p-4 bg-gray-50 dark:bg-white/5 rounded-2xl text-gray-900 dark:text-white"
+        >
+          {theme === 'light' ? <Moon className="w-5 h-5" /> : <Sun className="w-5 h-5" />}
+        </button>
+        <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-4 bg-gray-50 dark:bg-white/5 rounded-2xl text-gray-900 dark:text-white z-[101]">
+          {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+        </button>
+      </div>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -61,21 +85,21 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => (
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
             transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-            className="fixed inset-0 bg-white z-[100] lg:hidden flex flex-col p-8 pt-32"
+            className="fixed inset-0 bg-white dark:bg-black z-[100] lg:hidden flex flex-col p-8 pt-32 transition-colors"
           >
             <div className="flex flex-col gap-8">
               {[
                 { name: 'ራዕያችን', path: '/vision', type: 'link' },
-                { name: 'አገልግሎቶች', path: '#አገልግሎቶች', type: 'hash' },
-                { name: 'ዜና', path: '#ዜና', type: 'hash' },
-                { name: 'ኩነቶች', path: '#', type: 'hash' }
+                { name: 'አገልግሎቶች', path: '/services', type: 'link' },
+                { name: 'ዜና', path: '/news', type: 'link' },
+                { name: 'ኩነቶች', path: '/events', type: 'link' }
               ].map((item, i) => (
                 item.type === 'link' ? (
                   <Link 
                     key={i} 
                     to={item.path} 
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-2xl font-black text-gray-900 uppercase tracking-widest"
+                    className="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-widest"
                   >
                     {item.name}
                   </Link>
@@ -84,19 +108,37 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => (
                     key={i} 
                     href={item.path} 
                     onClick={() => setIsMenuOpen(false)}
-                    className="text-2xl font-black text-gray-900 uppercase tracking-widest"
+                    className="text-2xl font-black text-gray-900 dark:text-white uppercase tracking-widest"
                   >
                     {item.name}
                   </a>
                 )
               ))}
-              <div className="h-px bg-gray-100 w-full my-4" />
-              <button className="text-xl font-black text-gray-900 uppercase tracking-widest text-left">
+              <div className="h-px bg-gray-100 dark:bg-white/10 w-full my-4" />
+              <Link 
+                to="/login" 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-widest text-left"
+              >
                 መግቢያ
-              </button>
-              <Link to="/register" onClick={() => setIsMenuOpen(false)}>
-                <button className="w-full py-6 bg-indigo-600 text-white font-black rounded-3xl text-xl uppercase tracking-widest flex items-center justify-center gap-3 shadow-xl shadow-indigo-100">
-                  <UserPlus className="w-6 h-6" /> ምዝገባ
+              </Link>
+              <Link 
+                to="/register" 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-xl font-black text-gray-400 uppercase tracking-widest text-left"
+              >
+                የአባልነት ምዝገባ
+              </Link>
+              <Link 
+                to="/offerings" 
+                onClick={() => setIsMenuOpen(false)}
+                className="text-xl font-black text-red-500 uppercase tracking-widest text-left flex items-center gap-3"
+              >
+                <HeaderHeart className="w-6 h-6 fill-current" /> በገንዘብ ለመርዳት
+              </Link>
+              <Link to="/signup" onClick={() => setIsMenuOpen(false)}>
+                <button className="w-full py-6 bg-gray-900 dark:bg-white text-white dark:text-black font-black rounded-3xl text-xl uppercase tracking-widest flex items-center justify-center gap-3">
+                  <UserPlus className="w-6 h-6" /> ይመዝገቡ
                 </button>
               </Link>
             </div>
@@ -105,6 +147,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => (
       </AnimatePresence>
     </div>
   </nav>
-)
+  );
+}
 
 export default Navbar
