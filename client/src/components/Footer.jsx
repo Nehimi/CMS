@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 import { ShieldCheck, Facebook, Instagram, Twitter, Mail, Globe } from 'lucide-react'
 
 const Footer = () => (
@@ -29,11 +30,17 @@ const Footer = () => (
         <div>
            <h4 className="text-lg font-black uppercase tracking-widest mb-8 text-white">ፈጣን ሊንኮች</h4>
            <ul className="space-y-4 text-gray-400 font-bold">
-              {['ስለ እኛ', 'አገልግሎቶች', 'የዜና ግድግዳ', 'የምስክርነት ክፍል', 'ኩነቶች'].map((link, i) => (
+              {[
+                { name: 'ስለ እኛ', path: '/about' },
+                { name: 'አገልግሎቶች', path: '/services' },
+                { name: 'የዜና ግድግዳ', path: '/news' },
+                { name: 'የምስክርነት ክፍል', path: '/testimonies' },
+                { name: 'ኩነቶች', path: '/events' }
+              ].map((link, i) => (
                 <li key={i}>
-                  <a href="#" className="hover:text-indigo-400 transition-colors flex items-center gap-2 group">
-                    <div className="w-1 h-1 bg-indigo-600 rounded-full group-hover:w-3 transition-all" /> {link}
-                  </a>
+                  <Link to={link.path} className="hover:text-indigo-400 transition-colors flex items-center gap-2 group">
+                    <div className="w-1 h-1 bg-indigo-600 rounded-full group-hover:w-3 transition-all" /> {link.name}
+                  </Link>
                 </li>
               ))}
            </ul>
@@ -42,11 +49,16 @@ const Footer = () => (
         <div>
            <h4 className="text-lg font-black uppercase tracking-widest mb-8 text-white">ሚኒስትሪዎች</h4>
            <ul className="space-y-4 text-gray-400 font-bold">
-              {['የመዘምራን ክፍል', 'የወጣቶች ሚኒስትሪ', 'የልጆች አገልግሎት', 'የጸሎት ተዋጊዎች'].map((link, i) => (
+              {[
+                { name: 'የመዘምራን ክፍል', path: '/choir' },
+                { name: 'የወጣቶች ሚኒስትሪ', path: '/youth' },
+                { name: 'የልጆች አገልግሎት', path: '/children' },
+                { name: 'የጸሎት ተቋማት', path: '/prayer' }
+              ].map((link, i) => (
                 <li key={i}>
-                  <a href="#" className="hover:text-indigo-400 transition-colors flex items-center gap-2 group">
-                    <div className="w-1 h-1 bg-indigo-600 rounded-full group-hover:w-3 transition-all" /> {link}
-                  </a>
+                  <Link to={link.path} className="hover:text-indigo-400 transition-colors flex items-center gap-2 group">
+                    <div className="w-1 h-1 bg-indigo-600 rounded-full group-hover:w-3 transition-all" /> {link.name}
+                  </Link>
                 </li>
               ))}
            </ul>

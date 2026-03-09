@@ -1,6 +1,18 @@
 import LandingPage from './pages/LandingPage'
 import RegistrationPage from './pages/RegistrationPage'
 import VisionPage from './pages/VisionPage'
+import ServicesPage from './pages/ServicesPage'
+import NewsPage from './pages/NewsPage'
+import EventsPage from './pages/EventsPage'
+import LoginPage from './pages/LoginPage'
+import SignupPage from './pages/SignupPage'
+import OfferingsPage from './pages/OfferingsPage'
+import AboutPage from './pages/AboutPage'
+import TestimoniesPage from './pages/TestimoniesPage'
+import ChoirPage from './pages/ChoirPage'
+import YouthPage from './pages/YouthPage'
+import ChildrenPage from './pages/ChildrenPage'
+import PrayerPage from './pages/PrayerPage'
 import { Routes, Route } from 'react-router-dom'
 
 function App() {
@@ -9,6 +21,20 @@ function App() {
       <Route path="/" element={<LandingPage />} />
       <Route path="/register" element={<RegistrationPage />} />
       <Route path="/vision" element={<VisionPage />} />
+      <Route path="/services" element={<ServicesPage />} />
+      <Route path="/news" element={<NewsPage />} />
+      <Route path="/events" element={<EventsPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/signup" element={<SignupPage />} />
+      <Route path="/offerings" element={<OfferingsPage />} />
+      
+      {/* Newly added pages from footer */}
+      <Route path="/about" element={<AboutPage />} />
+      <Route path="/testimonies" element={<TestimoniesPage />} />
+      <Route path="/choir" element={<ChoirPage />} />
+      <Route path="/youth" element={<YouthPage />} />
+      <Route path="/children" element={<ChildrenPage />} />
+      <Route path="/prayer" element={<PrayerPage />} />
     </Routes>
   )
 }
