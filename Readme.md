@@ -1,11 +1,11 @@
-# ⛪ Church Management System (CMS)
+# ⛪ Redeemed by the work of the Cross (Church) - CMS
 
 ![Church Management Banner](file:///C:/Users/hp/.gemini/antigravity/brain/8cb0dc7a-6836-4b6f-bca3-5f6dd768b04d/church_management_banner_1773035761467.png)
 
 ## 📋 Overview
 The **Church Management System** is a comprehensive, full-stack web application designed to empower churches with tools for efficient member management, event scheduling, financial tracking, and streamlined communication. Built using the modern **MERN Stack**, it provides a robust and scalable solution for religious organizations of all sizes.
 
----
+---e
 
 ## 🚀 Key Features
 
