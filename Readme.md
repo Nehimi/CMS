@@ -1,62 +1,43 @@
-# ⛪ Redeemed by the work of the Cross (Church) - CMS
+# ⛪ Church Management System (CMS) & Digital Presence
 
-![Church Management Banner](file:///C:/Users/hp/.gemini/antigravity/brain/8cb0dc7a-6836-4b6f-bca3-5f6dd768b04d/church_management_banner_1773035761467.png)
+A visually stunning, full-stack digital platform designed to elevate the church's online presence, streamline operations, and deeply engage with the congregation. Built with modern web technologies, this platform serves both as a beautiful public-facing website and an administrative tool.
 
-## 📋 Overview
-The **Church Management System** is a comprehensive, full-stack web application designed to empower churches with tools for efficient member management, event scheduling, financial tracking, and streamlined communication. Built using the modern **MERN Stack**, it provides a robust and scalable solution for religious organizations of all sizes.
+## ✨ Highlights
 
----e
+- **Ultra-Modern UI/UX:** Crafted with immersive fluid animations (`framer-motion`), glassmorphism, and a high-contrast dark/light mode toggle.
+- **Dynamic Content:** Interactive sections including Testimonies, News & Editorial grids, Service schedules, and detailed Ministries pages.
+- **Robust Tech Stack:** Powered by the MERN stack (MongoDB, Express, React, Node.js) configured with Vite for lightning-fast performance.
+- **Responsive Design:** A fully responsive architecture that looks breathtaking on mobile, tablet, and desktop displays.
+
+---
 
 ## 🚀 Key Features
 
-### 👤 User Authentication & Roles
-- **Multi-Role Access Control**: 
-  - **Admin**: Full system control and configuration.
-  - **Pastor**: Management of ministries, announcements, and spiritual oversight.
-  - **Member**: Access to personal profiles, events, and announcements.
-- **Secure Authentication**: Implementation of JWT (JSON Web Tokens) for secure, stateless sessions.
+### 🌐 Public Facing Portal
+- **Immersive Landing Page:** Captivating hero section with floating elements, live statistics, and service highlights.
+- **Ministries Hub:** Dedicated spaces for Youth, Choir, Children, and Prayer ministries with specialized sub-pages.
+- **News & Editorial:** A dynamic masonry/grid editorial section featuring the latest church news, complete with detailed article views, galleries, and comments (`/news/:id`).
+- **Testimonies:** A beautiful grid of congregant testimonies with an interactive story submission modal and detailed reading pages (`/testimonies/:id`).
+- **Offerings & Donations:** A secure interface (Premium/Gold aesthetic) for tithes, offerings, and special pledges.
+- **Services & Events:** Detailed breakdown of weekly services and upcoming special events.
 
-### 👥 Member Management
-- Comprehensive CRUD operations for church members.
-- Detailed member profiles and history.
-- Advanced search and filtering capabilities to manage large congregations.
-
-### 📅 Event & Attendance Management
-- **Event Lifecycle**: Create, update, and manage church-wide or group-specific events.
-- **Attendance Tracking**: Digital recording of weekly service attendance with automated reporting.
-- **Reporting**: Visualize attendance trends to better understand congregation engagement.
-
-### 💰 Donation & Finance Management
-- Precise tracking of tithes, offerings, and special donations.
-- Generation of detailed financial reports for transparency and planning.
-- Historical data tracking for individual donors.
-
-### 🏢 Ministry & Group Management
-- Organize members into specific groups (e.g., Youth, Choir, Prayer Team).
-- Assign leadership roles within ministries.
-
-### 📢 Announcement System
-- Real-time updates and announcements posted by administration.
-- Centralized hub for members to stay informed about church activities.
-
-### 📊 Interactive Dashboard
-- Real-time statistics including:
-  - Total membership count.
-  - Weekly attendance metrics.
-  - Recent financial contributions.
-  - Interactive "Upcoming Events" calendar.
+### 🔐 Administrative & Member Portals 
+- **User Authentication:** Secure login and registration flows for members.
+- **Dashboard Overview:** (In progress) Real-time stats on membership, attendance, and finances.
+- **Content Management:** Tools for authorized users to publish news, approve testimonies, and manage events.
 
 ---
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology |
+| Category | Technologies |
 | :--- | :--- |
-| **Frontend** | React.js, Axios, Modern CSS (Vanilla/Tailwind) |
+| **Frontend Framework** | React 19, Vite |
+| **Styling & Animation** | CSS/Tailwind, Framer Motion, Lucide React (Icons) |
+| **Routing** | React Router DOM v7 |
 | **Backend** | Node.js, Express.js |
-| **Database** | MongoDB with Mongoose ODM |
+| **Database** | MongoDB with Mongoose |
 | **Authentication** | JWT (JSON Web Token), bcrypt.js |
-| **Architecture** | MVC (Models, Controllers, Routes) |
 
 ---
 
@@ -64,64 +45,72 @@ The **Church Management System** is a comprehensive, full-stack web application 
 
 ```text
 church-management-system/
-├── client/                # React Frontend
+├── client/                # React/Vite Frontend
 │   ├── src/
-│   │   ├── components/    # Reusable UI components
-│   │   ├── pages/         # Dashboard, Login, Profiles
-│   │   └── services/      # API integration (Axios)
-└── server/                # Node.js/Express Backend
-    ├── models/            # Mongoose Schemas (Users, Members, etc.)
-    ├── controllers/       # Business Logic
-    ├── routes/            # REST API Endpoints
-    └── middleware/        # Auth & Validation
+│   │   ├── components/    # Reusable UI (Navbar, Footer, ScrollToTop)
+│   │   ├── pages/         # Landing, News, Testimonies, Offerings, etc.
+│   │   ├── index.css      # Custom animations, fonts, text utilities
+│   │   └── App.jsx        # Routing configuration
+│   ├── package.json
+│   └── vite.config.js
+└── server/                # Node.js Backend API
+    ├── controllers/
+    ├── models/
+    ├── routes/
+    └── index.js
 ```
 
 ---
 
-## 🛠️ Installation & Setup
+## 🏃‍♂️ Running the Application Locally
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/your-username/church-management-system.git
-   ```
+### Prerequisites
+- Node.js (v18+ recommended)
+- MongoDB instance (Local or Atlas)
 
-2. **Install Dependencies**:
-   ```bash
-   # For Backend
-   cd server && npm install
-   
-   # For Frontend
-   cd client && npm install
-   ```
+### 1. Clone & Install
+```bash
+git clone https://github.com/Nehimi/CMS.git
+cd "Church managment system"
 
-3. **Environment Configuration**:
-   Create a `.env` file in the `server` directory:
-   ```env
-   PORT=5000
-   MONGO_URI=your_mongodb_connection_string
-   JWT_SECRET=your_secret_key
-   ```
+# Install Backend Dependencies
+cd server
+npm install
 
-4. **Run the Application**:
-   ```bash
-   # Run Backend (from /server)
-   npm run dev
-   
-   # Run Frontend (from /client)
-   cd ../client && npm start
-   ```
+# Install Frontend Dependencies
+cd ../client
+npm install
+```
+
+### 2. Environment Setup
+Create a `.env` file in the `server` folder:
+```text
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+```
+
+### 3. Start Development Servers
+```bash
+# Terminal 1: Start Backend Server
+cd server
+npm run dev
+
+# Terminal 2: Start Frontend Vite Server
+cd client
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173`.
+
+---
+
+## 🌟 Future Roadmap
+- [ ] Complete robust Admin Dashboard for member analytics.
+- [ ] Integrate real payment gateway (Stripe/PayPal) into the Offerings page.
+- [ ] Add live-streaming integration for remote services.
+- [ ] Expand the Digital Library for sermon audio/video archives.
 
 ---
 
-## 🌟 Future Enhancements
-- 📧 **Automated Notifications**: Email and SMS alerts for upcoming events.
-- 📄 **Export Functionality**: One-click PDF/CSV reports for financial and attendance data.
-- 📱 **Mobile Application**: Dedicated React Native app for congregants.
-
----
-
-## 📄 License
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
----
-*Built with ❤️ for the Church community.*
+*Built with ❤️ for the Church Community to proclaim the work of the Cross in the digital age.*
