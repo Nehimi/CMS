@@ -74,10 +74,10 @@ const EventsPage = () => {
       
       {/* Ultra Cinematic Background */}
       <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors">
-         <div className="absolute top-0 right-0 w-[1400px] h-[1400px] bg-indigo-600/10 dark:bg-indigo-600/10 blur-[250px] rounded-full transition-colors" />
-         <div className="absolute bottom-0 left-0 w-[1200px] h-[1200px] bg-purple-600/10 dark:bg-purple-600/10 blur-[250px] rounded-full transition-colors" />
+         <div className="absolute top-0 right-0 w-[1400px] h-[1400px] bg-indigo-600/10 dark:bg-indigo-900/10 blur-[250px] rounded-full transition-colors" />
+         <div className="absolute bottom-0 left-0 w-[1200px] h-[1200px] bg-purple-600/10 dark:bg-purple-900/10 blur-[250px] rounded-full transition-colors" />
          <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 dark:opacity-20 pointer-events-none transition-opacity" />
-         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/5 dark:via-black/20 to-black/10 dark:to-black pointer-events-none transition-colors" />
+         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/5 dark:via-black/40 to-black/10 dark:to-black pointer-events-none transition-colors" />
       </div>
 
       <main className="pt-48 md:pt-64 pb-32">
@@ -92,12 +92,12 @@ const EventsPage = () => {
               className="max-w-6xl"
             >
               <div className="flex items-center gap-6 mb-12">
-                <div className="w-20 h-[2px] bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.5)]" />
+                <div className="w-20 h-[2px] bg-indigo-500 shadow-[0_0_15px_rgba(99,102,241,0.5)] dark:bg-indigo-400" />
                 <span className="text-[12px] font-black uppercase tracking-[0.6em] text-indigo-600 dark:text-indigo-400 transition-colors">Divine Experience</span>
               </div>
               
               <h1 className="text-8xl md:text-[220px] font-black text-gray-900 dark:text-white tracking-[12px] leading-[0.7] mb-20 uppercase italic pointer-events-none select-none transition-colors">
-                የመንፈስ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-gray-400 dark:via-white to-purple-500 drop-shadow-2xl">ጉዞ።</span>
+                የመንፈስ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-gray-400 dark:via-gray-600 to-purple-500 drop-shadow-2xl">ጉዞ።</span>
               </h1>
               
               <div className="flex flex-col lg:flex-row lg:items-center gap-12 lg:gap-24">
@@ -108,7 +108,7 @@ const EventsPage = () => {
                 <motion.div 
                   animate={{ rotate: 360 }}
                   transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  className="hidden xl:flex w-40 h-40 border-2 border-dashed border-indigo-500/30 rounded-full items-center justify-center p-4 transition-colors"
+                  className="hidden xl:flex w-40 h-40 border-2 border-dashed border-indigo-500/30 dark:border-indigo-400/20 rounded-full items-center justify-center p-4 transition-colors"
                 >
                    <div className="w-full h-full bg-white/50 dark:bg-white/5 backdrop-blur-3xl rounded-full flex items-center justify-center transition-colors">
                       <Zap className="w-10 h-10 text-indigo-500 dark:text-indigo-400 fill-indigo-500 dark:fill-indigo-400 animate-pulse transition-colors" />
@@ -120,9 +120,9 @@ const EventsPage = () => {
             {/* Live Ticker Mockup */}
             <div className="absolute top-0 right-0 hidden lg:block text-right">
                <div className="text-8xl font-black text-gray-900 dark:text-white italic opacity-5 dark:opacity-10 leading-none transition-all">2026</div>
-               <div className="mt-4 border-r-4 border-indigo-500 pr-6 transition-colors">
+               <div className="mt-4 border-r-4 border-indigo-500 dark:border-indigo-400 pr-6 transition-colors font-black">
                   <span className="text-[10px] font-black uppercase tracking-[0.5em] text-gray-400 dark:text-gray-500 block transition-colors">Current Phase</span>
-                  <span className="text-xl font-black text-gray-800 dark:text-white uppercase italic transition-colors">Impact & Growth</span>
+                  <span className="text-xl font-black text-gray-800 dark:text-white uppercase italic transition-colors tracking-widest">Impact & Growth</span>
                </div>
             </div>
           </div>
@@ -138,7 +138,7 @@ const EventsPage = () => {
                 transition={{ delay: i * 0.1, duration: 0.8 }}
                 onMouseEnter={() => setHoveredEvent(event.id)}
                 onMouseLeave={() => setHoveredEvent(null)}
-                className="group relative h-[700px] rounded-[100px] overflow-hidden border border-gray-200 dark:border-white/5 hover:border-indigo-200 dark:hover:border-white/20 transition-all duration-700 shadow-xl dark:shadow-3xl"
+                className="group relative h-[700px] rounded-[100px] overflow-hidden border border-gray-200 dark:border-white/5 hover:border-indigo-200 dark:hover:border-indigo-400 transition-all duration-700 shadow-xl dark:shadow-none"
               >
                  {/* Image Overlay */}
                  <img 
@@ -146,10 +146,10 @@ const EventsPage = () => {
                     alt={event.title} 
                     className="w-full h-full object-cover grayscale-[80%] group-hover:grayscale-0 group-hover:scale-110 transition-transform duration-[4000ms]"
                  />
-                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent dark:from-black dark:via-black/40 dark:to-transparent transition-colors duration-500" />
+                 <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent dark:from-black dark:via-black/70 dark:to-transparent transition-colors duration-500" />
                  
                  {/* Date Circle */}
-                 <div className="absolute top-16 left-16 w-32 h-32 bg-white/20 dark:bg-white/10 backdrop-blur-3xl rounded-full border border-white/30 dark:border-white/20 flex flex-col items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all duration-500">
+                 <div className="absolute top-16 left-16 w-32 h-32 bg-white/20 dark:bg-black/40 backdrop-blur-3xl rounded-full border border-white/30 dark:border-white/10 flex flex-col items-center justify-center text-white group-hover:bg-white group-hover:text-black dark:group-hover:bg-indigo-400 dark:group-hover:text-black transition-all duration-500">
                     <span className="text-4xl font-black leading-none">{event.date}</span>
                     <span className="text-[10px] font-black uppercase tracking-widest mt-1">{event.month}</span>
                  </div>
@@ -157,19 +157,19 @@ const EventsPage = () => {
                  {/* Content Area */}
                  <div className="absolute inset-0 p-16 md:p-24 flex flex-col justify-end pointer-events-none">
                     <div className="flex gap-4 mb-10">
-                       <span className="px-6 py-2 bg-indigo-600 text-white text-[10px] font-black uppercase tracking-[0.4em] rounded-full">
+                       <span className="px-6 py-2 bg-indigo-600 dark:bg-indigo-500 text-white text-[10px] font-black uppercase tracking-[0.4em] rounded-full">
                           {event.category}
                        </span>
-                       <span className="px-6 py-2 bg-white/10 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-[0.4em] rounded-full border border-white/10">
+                       <span className="px-6 py-2 bg-white/10 dark:bg-black/20 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-[0.4em] rounded-full border border-white/10 dark:border-white/5">
                           {event.price}
                        </span>
                     </div>
                     
-                    <h3 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none italic uppercase mb-12">
+                    <h3 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-none italic uppercase mb-12 drop-shadow-2xl">
                        {event.title}
                     </h3>
                     
-                    <div className="flex flex-wrap gap-12 items-center text-gray-300 group-hover:text-white transition-colors duration-500">
+                    <div className="flex flex-wrap gap-12 items-center text-gray-300 dark:text-gray-400 group-hover:text-white dark:group-hover:text-white transition-colors duration-500">
                        <div className="flex items-center gap-4 text-xs font-black uppercase tracking-widest">
                           <Clock className="w-6 h-6 text-indigo-400 dark:text-indigo-500" /> {event.time}
                        </div>
@@ -198,8 +198,8 @@ const EventsPage = () => {
             className="relative h-screen flex items-center justify-center overflow-hidden rounded-[120px] border border-gray-200 dark:border-white/5 transition-colors"
           >
              <div className="absolute inset-0">
-                <img src="/assets/modern_hero.png" className="w-full h-full object-cover opacity-20 dark:opacity-30 grayscale" alt="Background Section" />
-                <div className="absolute inset-0 bg-white/60 dark:bg-black/60 transition-colors" />
+                <img src="/assets/modern_hero.png" className="w-full h-full object-cover opacity-20 dark:opacity-30 grayscale transition-opacity" alt="Background Section" />
+                <div className="absolute inset-0 bg-white/70 dark:bg-black/80 transition-colors" />
              </div>
              
              <div className="relative z-10 text-center px-6 max-w-6xl space-y-20">
@@ -211,7 +211,7 @@ const EventsPage = () => {
                 </motion.div>
                 
                 <h2 className="text-7xl md:text-[160px] font-black text-gray-900 dark:text-white tracking-tighter leading-none mb-12 uppercase italic transition-colors">
-                   ነፍሳትን <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-gray-400 dark:to-white drop-shadow-2xl">ማዳን።</span>
+                   ነፍሳትን <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-600 to-gray-400 dark:to-gray-700 drop-shadow-2xl">ማዳን።</span>
                 </h2>
                 
                 <p className="text-2xl md:text-4xl text-gray-500 dark:text-gray-400 font-medium italic leading-relaxed max-w-4xl mx-auto transition-colors">
@@ -220,13 +220,14 @@ const EventsPage = () => {
                 
                 <div className="pt-12">
                    <Link to="/register">
-                      <button className="px-24 py-12 bg-gray-900 dark:bg-white text-white dark:text-black font-black italic uppercase text-3xl rounded-[50px] shadow-2xl dark:shadow-[0_40px_100px_rgba(255,255,255,0.2)] hover:bg-red-600 hover:text-white transition-all duration-500 scale-100 active:scale-95">
+                      <button className="px-24 py-12 bg-gray-900 dark:bg-white text-white dark:text-black font-black italic uppercase text-3xl rounded-[50px] shadow-2xl dark:shadow-none hover:bg-red-600 dark:hover:bg-red-500 hover:text-white transition-all duration-500 scale-100 active:scale-95">
                          ተሳታፊ ይሁኑ
                       </button>
                    </Link>
                 </div>
              </div>
           </motion.section>
+
 
         </div>
       </main>

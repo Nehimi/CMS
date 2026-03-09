@@ -20,7 +20,8 @@ import {
   Zap,
   Star,
   UserPlus,
-  ArrowRight
+  ArrowRight,
+  Sparkles
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
@@ -106,7 +107,7 @@ const Ministries = () => (
               እንደ መዘምራን፣ ወጣቶችና የጸሎት ቡድን ያሉ የራሳቸው የጋራ መወያያ ቦታ ኖሯቸው አብረው እንዲያገለግሉ በሚያስችል መልኩ የተዘጋጀ።
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-              {['የመዘምራን አገልግሎት', 'የወጣቶች ሚኒስትሪ', 'የጸሎት ተዋጊዎች', 'የልጆች አገልግሎት'].map((item, i) => (
+              {['የመዘምራን አገልግሎት', 'የወጣቶች ሚኒስትሪ', 'የጸሎት ተዋጊዎች', 'የልጆች አገልግሎት', 'የሚዲያ ሚኒስትሪ', 'የሴቶች ሚኒስትሪ', 'የማህበራዊ አገልግሎት', 'የወንጌል ስርጭት'].map((item, i) => (
                 <div key={i} className="flex items-center gap-6 p-8 bg-white dark:bg-white/5 rounded-[35px] shadow-xl border border-gray-50 dark:border-white/5 hover:shadow-2xl transition-all cursor-pointer group">
                   <div className="w-4 h-4 bg-indigo-600 rounded-full group-hover:scale-150 transition-transform" />
                   <span className="text-lg font-black text-gray-800 dark:text-white italic uppercase">{item}</span>
@@ -227,6 +228,33 @@ const LandingPage = () => {
       </section>
 
       <Offerings />
+      
+      {/* Verse of the Day - Premium Section */}
+      <section className="py-48 bg-[#fafafa] dark:bg-black relative overflow-hidden transition-colors duration-300">
+        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-indigo-600/30 to-transparent" />
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            className="space-y-12"
+          >
+            <div className="w-20 h-20 bg-indigo-600 rounded-[30px] flex items-center justify-center mx-auto shadow-2xl shadow-indigo-500/40">
+              <Sparkles className="w-10 h-10 text-white fill-white" />
+            </div>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.6em] text-indigo-600 dark:text-indigo-400">የእለቱ ጥቅስ</h4>
+            <p className="text-4xl md:text-6xl font-black italic text-gray-900 dark:text-white leading-tight tracking-tighter uppercase">
+              "እግዚአብሔር ብርሃኔና መድኃኒቴ ነው፤ የሚያስፈራኝ ማን ነው? እግዚአብሔር የሕይወቴ መታመኛ ነው፤ የሚያስደነግጠኝ ማን ነው?"
+            </p>
+            <div className="flex items-center justify-center gap-6 pt-8">
+              <div className="w-12 h-[1px] bg-gray-300 dark:bg-gray-700" />
+              <span className="text-xl font-black text-gray-500 italic uppercase">መዝሙር 27:1</span>
+              <div className="w-12 h-[1px] bg-gray-300 dark:bg-gray-700" />
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       <CTA />
       <Footer />
     </div>
