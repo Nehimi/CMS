@@ -53,7 +53,8 @@ const Footer = () => (
                 { name: 'የመዘምራን ክፍል', path: '/choir' },
                 { name: 'የወጣቶች ሚኒስትሪ', path: '/youth' },
                 { name: 'የልጆች አገልግሎት', path: '/children' },
-                { name: 'የጸሎት ተቋማት', path: '/prayer' }
+                { name: 'የጸሎት ተቋማት', path: '/prayer' },
+                { name: 'የሚዲያ ሚኒስትሪ', path: '/services' }
               ].map((link, i) => (
                 <li key={i}>
                   <Link to={link.path} className="hover:text-indigo-400 transition-colors flex items-center gap-2 group">

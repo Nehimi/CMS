@@ -17,8 +17,13 @@ const Hero = () => (
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10 text-indigo-700 dark:text-indigo-400 text-[10px] font-black uppercase tracking-[0.5em] mb-12 shadow-sm transition-colors">
-          <Sparkles className="w-4 h-4 animate-pulse" /> ዲጂታል አገልግሎት
+        <div className="flex flex-wrap items-center gap-6 mb-12">
+          <div className="inline-flex items-center gap-4 px-6 py-3 rounded-full bg-indigo-50 dark:bg-white/5 border border-indigo-100 dark:border-white/10 text-indigo-700 dark:text-indigo-400 text-[10px] font-black uppercase tracking-[0.5em] shadow-sm transition-colors">
+            <Sparkles className="w-4 h-4 animate-pulse" /> ዲጂታል አገልግሎት
+          </div>
+          <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 text-red-600 dark:text-red-400 text-[10px] font-black uppercase tracking-[0.5em] transition-colors">
+            <div className="w-2 h-2 bg-red-600 rounded-full animate-ping" /> ቀጥታ ስርጭት
+          </div>
         </div>
         <h1 className="text-7xl md:text-[140px] font-black text-gray-900 dark:text-white tracking-tighter leading-[0.75] mb-16 uppercase italic transition-colors">
           እምነትን <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-300">በዘመናዊ</span> <br/> መልክ።

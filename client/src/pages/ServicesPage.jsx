@@ -14,7 +14,10 @@ import {
   Users,
   Zap,
   Star,
-  ArrowUpRight
+  ArrowUpRight,
+  UserPlus2,
+  Globe2,
+  Home
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
@@ -56,6 +59,38 @@ const ServicesPage = () => {
       color: "bg-pink-600",
       features: ["የሰንበት ትምህርት", "የልጆች መዝሙር", "የስዕል እና ጥበብ ትምህርት"],
       accent: "shadow-pink-500/20"
+    },
+    {
+      icon: Megaphone,
+      title: "የሚዲያ ሚኒስትሪ",
+      desc: "የወንጌልን መልዕክት በቴክኖሎጂ፣ በቪዲዮ እና በማህበራዊ ሚዲያ አማካኝነት ለአለም የምናዳርስበት የቤተክርስቲያናችን ዲጂታል ክንፍ።",
+      color: "bg-blue-600",
+      features: ["የቀጥታ ስርጭት", "የቪዲዮ ኤዲቲንግ", "የግራፊክስ ዲዛይን"],
+      accent: "shadow-blue-500/20"
+    },
+    {
+      icon: HeartHandshake,
+      title: "የማህበራዊ አገልግሎት",
+      desc: "የተቸገሩ ወገኖችን በመርዳት፣ የተራቡትን በመመገብ እና ማህበራዊ ሃላፊነታችንን በክርስቶስ ፍቅር የምንወጣበት ዘርፍ።",
+      color: "bg-emerald-600",
+      features: ["የምግብ ባንክ", "የህክምና እርዳታ", "የትምህርት ድጋፍ"],
+      accent: "shadow-emerald-500/20"
+    },
+    {
+      icon: UserPlus2,
+      title: "የሴቶች ሚኒስትሪ",
+      desc: "ሴቶች በመንፈሳዊ ህይወታቸው እንዲጠነክሩ፣ በቤተሰብ እና በስራ ውጤታማ እንዲሆኑ የምንደግፍበት አገልግሎት።",
+      color: "bg-rose-500",
+      features: ["የሴቶች ጸሎት", "የእጅ ስራ ስልጠና", "የቤተሰብ ምክር"],
+      accent: "shadow-rose-500/20"
+    },
+    {
+      icon: Globe2,
+      title: "የወንጌል ስርጭት",
+      desc: "የወንጌል ብርሃን ላልደረሰባቸው አካባቢዎች በሙሉ በመሄድ እና በማስተማር የጌታን ታላቅ ተልዕኮ የምንፈጽምበት ክፍል።",
+      color: "bg-amber-600",
+      features: ["የገጠር ሚሲዮን", "የከተማ ወንጌል", "የወንጌላውያን ስልጠና"],
+      accent: "shadow-amber-500/20"
     }
   ]
 
