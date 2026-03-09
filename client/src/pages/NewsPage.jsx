@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Share2, 
@@ -23,6 +24,7 @@ const NewsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
   const [activeCategory, setActiveCategory] = useState('ሁሉም')
   const [searchQuery, setSearchQuery] = useState('')
+  const navigate = useNavigate()
 
   const categories = ['ሁሉም', 'ምስክርነት', 'ቤተክርስቲያን', 'መርሃ-ግብር', 'አለም-አቀፍ', 'ትምህርት']
 
@@ -226,22 +228,18 @@ const NewsPage = () => {
           </div>
 
           {/* Pro Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-16 mb-64">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mb-40">
              <AnimatePresence mode="popLayout">
                 {filteredNews.map((item, i) => (
                    <motion.article
                      layout
                      key={item.id}
+                     onClick={() => navigate(`/news/${item.id}`)}
                      initial={{ opacity: 0, y: 30 }}
                      animate={{ opacity: 1, y: 0 }}
                      exit={{ opacity: 0, scale: 0.9 }}
                      transition={{ delay: i * 0.05, duration: 0.8 }}
-                     className={`group relative rounded-[80px] overflow-hidden border border-gray-100 dark:border-white/5 transition-all duration-700 cursor-pointer ${
-                        item.size === 'featured' ? 'md:col-span-12 h-[800px]' : 
-                        item.size === 'portrait' ? 'md:col-span-4 h-[900px]' : 
-                        item.size === 'landscape' ? 'md:col-span-8 h-[600px]' : 
-                        'md:col-span-6 h-[700px]'
-                     }`}
+                     className="group relative rounded-[40px] overflow-hidden border border-gray-100 dark:border-white/5 transition-all duration-700 cursor-pointer h-[550px] md:h-[600px] hover:-translate-y-2 hover:shadow-2xl"
                    >
                      {/* Image Layer */}
                      <div className="absolute inset-0">
@@ -254,7 +252,7 @@ const NewsPage = () => {
                      </div>
 
                      {/* Premium Info Overlay */}
-                     <div className="absolute inset-0 p-12 md:p-20 flex flex-col justify-end text-white">
+                     <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-end text-white">
                         <div className="flex items-center gap-6 mb-10 translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
                            <div className="px-8 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full text-[10px] font-black uppercase tracking-[0.4em]">
                               {item.category}
@@ -264,41 +262,39 @@ const NewsPage = () => {
                            </div>
                         </div>
                         
-                        <h3 className={`font-black tracking-tighter italic uppercase leading-none mb-10 group-hover:text-indigo-400 transition-colors drop-shadow-xl ${
-                           item.size === 'featured' ? 'text-7xl md:text-[120px]' : 'text-4xl md:text-6xl'
-                        }`}>
+                        <h3 className="text-3xl md:text-4xl font-black tracking-tighter italic uppercase leading-none mb-6 group-hover:text-indigo-400 transition-colors drop-shadow-xl line-clamp-3">
                            {item.title}
                         </h3>
                         
-                        <p className="text-2xl text-gray-300 font-medium italic mb-10 max-w-3xl line-clamp-3 opacity-0 group-hover:opacity-100 transition-all duration-700">
+                        <p className="text-lg md:text-xl text-gray-300 font-medium italic mb-8 max-w-3xl line-clamp-2 md:line-clamp-3 opacity-0 group-hover:opacity-100 transition-all duration-700">
                            {item.excerpt}
                         </p>
 
                         <div className="flex justify-between items-center border-t border-white/10 pt-10">
-                           <div className="flex items-center gap-6">
-                              <div className="w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center font-black italic shadow-2xl group-hover:rotate-[360deg] transition-all duration-1000">
+                           <div className="flex items-center gap-4">
+                              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black italic shadow-2xl group-hover:rotate-[360deg] transition-all duration-1000 text-xs">
                                  {item.author[0]}
                               </div>
                               <div>
-                                 <p className="text-sm font-black uppercase tracking-widest">{item.author}</p>
-                                 <div className="flex items-center gap-3 text-[10px] font-bold text-indigo-400 uppercase tracking-widest mt-1">
+                                 <p className="text-[10px] md:text-xs font-black uppercase tracking-widest">{item.author}</p>
+                                 <div className="flex items-center gap-2 text-[8px] md:text-[9px] font-bold text-indigo-400 uppercase tracking-widest mt-1">
                                     <Calendar className="w-3 h-3" /> {item.date}
                                  </div>
                               </div>
                            </div>
                            
-                           <div className="group/btn relative w-16 h-16 rounded-full bg-white text-black flex items-center justify-center hover:w-48 transition-all duration-500 overflow-hidden">
-                              <ArrowRight className="w-8 h-8 group-hover/btn:translate-x-12 absolute transition-all" />
-                              <span className="text-xs font-black uppercase tracking-widest opacity-0 group-hover/btn:opacity-100 transition-opacity pr-6">Open Article</span>
+                           <div className="group/btn relative w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:w-36 transition-all duration-500 overflow-hidden">
+                              <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-12 absolute transition-all" />
+                              <span className="text-[10px] font-black uppercase tracking-widest opacity-0 group-hover/btn:opacity-100 transition-opacity pr-4">Open</span>
                            </div>
                         </div>
                      </div>
 
                      {/* Action Controls */}
-                     <div className="absolute top-12 right-12 flex flex-col gap-4 opacity-0 group-hover:opacity-100 -translate-y-10 group-hover:translate-y-0 transition-all duration-700">
+                     <div className="absolute top-6 right-6 flex flex-col gap-3 opacity-0 group-hover:opacity-100 -translate-y-6 group-hover:translate-y-0 transition-all duration-700 z-10">
                         {[Share2, Bookmark, MessageCircle].map((Icon, idx) => (
-                           <button key={idx} className="w-14 h-14 glass dark:glass-dark rounded-2xl flex items-center justify-center border border-white/20 hover:bg-white hover:text-black hover:scale-110 transition-all">
-                              <Icon className="w-6 h-6" />
+                           <button key={idx} className="w-10 h-10 glass dark:glass-dark rounded-xl flex items-center justify-center border border-white/20 hover:bg-white hover:text-black hover:scale-110 transition-all shadow-xl">
+                              <Icon className="w-4 h-4" />
                            </button>
                         ))}
                      </div>

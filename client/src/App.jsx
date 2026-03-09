@@ -14,6 +14,7 @@ import YouthPage from './pages/YouthPage'
 import ChildrenPage from './pages/ChildrenPage'
 import PrayerPage from './pages/PrayerPage'
 import TestimonyDetailPage from './pages/TestimonyDetailPage'
+import NewsDetailPage from './pages/NewsDetailPage'
 import { Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 
@@ -35,6 +36,7 @@ function App() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/testimonies" element={<TestimoniesPage />} />
         <Route path="/testimonies/:id" element={<TestimonyDetailPage />} />
+        <Route path="/news/:id" element={<NewsDetailPage />} />
         <Route path="/choir" element={<ChoirPage />} />
         <Route path="/youth" element={<YouthPage />} />
         <Route path="/children" element={<ChildrenPage />} />

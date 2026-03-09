@@ -26,7 +26,10 @@ import {
   Volume2,
   Waves,
   ArrowUpRight,
-  Target
+  Target,
+  X,
+  Send,
+  Camera
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
@@ -66,6 +69,7 @@ const TestimoniesPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState('ሁሉም')
   const [searchQuery, setSearchQuery] = useState('')
+  const [isSubmissionOpen, setIsSubmissionOpen] = useState(false)
   
   const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
@@ -128,7 +132,7 @@ const TestimoniesPage = () => {
           
           {/* Section 1: Editorial Pro Header - Mobile Optimized */}
           <section className="relative mb-32 md:mb-64 group">
-             <motion.div style={{ opacity: heroOpacity }} className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-12">
+             <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-12">
                 <div className="max-w-6xl space-y-8 md:space-y-12">
                    <div className="flex items-center gap-4 md:gap-6">
                       <div className="w-12 md:w-16 h-[2px] bg-yellow-500/50" />
@@ -153,7 +157,7 @@ const TestimoniesPage = () => {
                       </div>
                    ))}
                 </div>
-             </motion.div>
+             </div>
           </section>
 
           {/* Section 2: Pro Interactive Navigator */}
@@ -285,7 +289,10 @@ const TestimoniesPage = () => {
                    </div>
                    
                    <div className="flex flex-col gap-6 w-full lg:w-[420px]">
-                      <button className="w-full py-6 md:py-8 bg-black dark:bg-white text-white dark:text-black rounded-[20px] md:rounded-[24px] font-black italic uppercase text-xl md:text-2xl hover:bg-yellow-500 hover:text-black transition-all flex items-center justify-center gap-4 group/btn shadow-xl active:scale-95">
+                      <button 
+                        onClick={() => setIsSubmissionOpen(true)}
+                        className="w-full py-6 md:py-8 bg-black dark:bg-white text-white dark:text-black rounded-[20px] md:rounded-[24px] font-black italic uppercase text-xl md:text-2xl hover:bg-yellow-500 hover:text-black transition-all flex items-center justify-center gap-4 group/btn shadow-xl active:scale-95"
+                      >
                          <span className="tracking-tighter">ታሪኬን ላክ</span>
                          <PlusCircle className="w-6 h-6 md:w-8 md:h-8 group-hover/btn:rotate-90 transition-transform text-yellow-500" />
                       </button>
@@ -314,6 +321,100 @@ const TestimoniesPage = () => {
 
         </div>
       </main>
+
+      {/* Modern Story Submission Modal */}
+      <AnimatePresence>
+        {isSubmissionOpen && (
+          <div className="fixed inset-0 z-[100] flex items-start justify-center pt-10 pb-10 px-4 md:px-6 overflow-y-auto">
+            <motion.div 
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setIsSubmissionOpen(false)}
+              className="fixed inset-0 bg-black/90 backdrop-blur-2xl"
+            />
+            
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.9, y: 30 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 30 }}
+              className="relative w-full max-w-4xl bg-white dark:bg-zinc-900 rounded-[32px] md:rounded-[40px] border border-white/10 shadow-2xl my-auto"
+            >
+              <button 
+                onClick={() => setIsSubmissionOpen(false)}
+                className="absolute top-6 right-6 w-12 h-12 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all z-20"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 min-h-[600px] overflow-hidden rounded-[32px] md:rounded-[40px]">
+                {/* Left Side: Visual/Context */}
+                <div className="relative hidden md:block overflow-hidden bg-black">
+                   <img 
+                    src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800" 
+                    className="w-full h-full object-cover opacity-60 grayscale"
+                   />
+                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
+                   <div className="absolute bottom-12 left-12 right-12 space-y-4">
+                      <Sparkles className="w-12 h-12 text-yellow-500" />
+                      <h2 className="text-4xl font-black italic text-white uppercase leading-tight">ያጋሩን፤ <br/> ሌሎችን ያበርቱ።</h2>
+                      <p className="text-gray-400 font-medium">የእግዚአብሔር ስራ በህይወትዎ ላይ ምን ይመስላል? ይህንን ብርሃን ለሌሎች ያጋሩ።</p>
+                   </div>
+                </div>
+
+                {/* Right Side: Form */}
+                <div className="p-8 md:p-12 overflow-y-auto max-h-[80vh] md:max-h-[700px]">
+                   <div className="space-y-8">
+                      <div className="space-y-2 pr-10">
+                         <h3 className="text-2xl font-black italic uppercase tracking-tighter">ምስክርነትዎን ይላኩ</h3>
+                         <div className="w-12 h-1 bg-yellow-500" />
+                      </div>
+
+                      <div className="space-y-6">
+                         <div className="space-y-2">
+                            <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">ሙሉ ስም</label>
+                            <input type="text" placeholder="ስምዎን እዚህ ይጻፉ" className="w-full bg-gray-50 dark:bg-white/5 border-b border-gray-200 dark:border-white/10 p-4 font-bold outline-none focus:border-yellow-500 transition-colors text-gray-900 dark:text-white" />
+                         </div>
+
+                         <div className="space-y-2">
+                            <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">የምስክርነቱ ርዕስ</label>
+                            <input type="text" placeholder="አጭር እና ማራኪ ርዕስ" className="w-full bg-gray-50 dark:bg-white/5 border-b border-gray-200 dark:border-white/10 p-4 font-bold outline-none focus:border-yellow-500 transition-colors text-gray-900 dark:text-white" />
+                         </div>
+
+                         <div className="space-y-2">
+                            <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">የምስክረነቱ ዓይነት</label>
+                            <div className="flex flex-wrap gap-2">
+                               {categories.filter(c => c !== 'ሁሉም').map(c => (
+                                  <button key={c} className="px-4 py-2 rounded-full border border-gray-200 dark:border-white/10 text-[10px] font-bold uppercase transition-all hover:bg-yellow-500 hover:border-yellow-500 hover:text-black">
+                                     {c}
+                                  </button>
+                               ))}
+                            </div>
+                         </div>
+
+                         <div className="space-y-2">
+                            <label className="text-[10px] font-black uppercase tracking-widest text-gray-400">ሙሉ ታሪክ</label>
+                            <textarea placeholder="እግዚአብሔር ያደረገለዎትን ድንቅ ነገር በዝርዝር ይጻፉ..." className="w-full bg-gray-50 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-2xl p-5 font-medium outline-none focus:border-yellow-500 transition-colors h-36 resize-none text-gray-900 dark:text-white" />
+                         </div>
+
+                         <div className="p-5 rounded-2xl border-2 border-dashed border-gray-200 dark:border-white/10 flex flex-col items-center justify-center gap-3 hover:bg-gray-50 dark:hover:bg-white/5 transition-all cursor-pointer group">
+                            <div className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+                               <Camera className="w-5 h-5 text-gray-400" />
+                            </div>
+                            <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400">ምስል ወይም ቪዲዮ ይጫኑ</p>
+                         </div>
+
+                         <button className="w-full py-5 bg-black dark:bg-yellow-500 text-white dark:text-black rounded-2xl font-black italic uppercase text-lg shadow-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-4">
+                            ምስክርነቱን ላክ <Send className="w-5 h-5" />
+                         </button>
+                      </div>
+                   </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       <Footer />
     </div>
