@@ -90,7 +90,8 @@ const TestimoniesPage = () => {
       const fetchTestimonies = async () => {
          try {
             setLoading(true)
-            const response = await fetch('http://localhost:5000/api/testimonies')
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+            const response = await fetch(`${API_BASE}/api/testimonies`)
             const result = await response.json()
 
             if (result.success) {
@@ -412,8 +413,8 @@ const TestimoniesPage = () => {
                                              type="button"
                                              onClick={() => setFormData({ ...formData, category: c })}
                                              className={`px-4 py-2 rounded-full border text-[10px] font-bold uppercase transition-all ${formData.category === c
-                                                   ? 'bg-yellow-500 border-yellow-500 text-black'
-                                                   : 'border-gray-200 dark:border-white/10 hover:bg-yellow-500/20'
+                                                ? 'bg-yellow-500 border-yellow-500 text-black'
+                                                : 'border-gray-200 dark:border-white/10 hover:bg-yellow-500/20'
                                                 }`}
                                           >
                                              {c}
@@ -451,7 +452,8 @@ const TestimoniesPage = () => {
 
                                        setIsSubmitting(true)
                                        try {
-                                          const response = await fetch('http://localhost:5000/api/testimonies', {
+                                          const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000'
+                                          const response = await fetch(`${API_BASE}/api/testimonies`, {
                                              method: 'POST',
                                              headers: {
                                                 'Content-Type': 'application/json',
