@@ -1,5 +1,5 @@
+import 'dotenv/config';
 import express from 'express';
-import dotenv from 'dotenv';
 import cors from 'cors';
 import mongoose from 'mongoose';
 import { clerkMiddleware, requireAuth } from '@clerk/express';
@@ -9,9 +9,6 @@ import User from './models/User.js';
 import testimonyRoutes from './routes/testimonyRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
-
-// Load env vars
-dotenv.config();
 
 // Connect to MongoDB
 const connectDB = async () => {
@@ -98,7 +95,7 @@ app.use(express.json());
 
 // Enable CORS
 app.use(cors({
-    origin: 'http://localhost:5173', // Vite default port
+    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
     credentials: true
 }));
 
@@ -126,6 +123,10 @@ app.use('/api/transactions', transactionRoutes);
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-});
+if (process.env.NODE_ENV !== 'production') {
+    app.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+}
+
+export default app;
