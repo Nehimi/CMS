@@ -11,17 +11,27 @@ import postRoutes from './routes/postRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
 
 // Connect to MongoDB
+let isConnected = false;
 const connectDB = async () => {
+    if (isConnected) return;
     try {
-        const conn = await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017/church_cms');
+        const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/church_cms';
+        if (!process.env.MONGO_URI && process.env.NODE_ENV === 'production') {
+            console.error('MONGO_URI is missing in production environment');
+        }
+        const conn = await mongoose.connect(mongoUri);
+        isConnected = true;
         console.log(`MongoDB Connected: ${conn.connection.host}`);
     } catch (error) {
-        console.error(`Error: ${error.message}`);
-        process.exit(1);
+        console.error(`MongoDB Connection Error: ${error.message}`);
+        // In serverless, we don't want to exit the process, just let the request fail
     }
 };
 
-connectDB();
+// Initial connection for local dev
+if (process.env.NODE_ENV !== 'production') {
+    connectDB();
+}
 
 const app = express();
 
@@ -101,6 +111,14 @@ app.use(cors({
 
 // Clerk Middleware for Authentication
 app.use(clerkMiddleware());
+
+// Middleware to ensure DB connection
+const ensureDB = async (req, res, next) => {
+    await connectDB();
+    next();
+};
+
+app.use('/api', ensureDB);
 
 // Routes
 app.get('/api/health', (req, res) => {
