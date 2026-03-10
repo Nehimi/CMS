@@ -1,4 +1,5 @@
 import LandingPage from './pages/LandingPage'
+import HomePage from './pages/HomePage'
 import RegistrationPage from './pages/RegistrationPage'
 import VisionPage from './pages/VisionPage'
 import ServicesPage from './pages/ServicesPage'
@@ -15,6 +16,11 @@ import ChildrenPage from './pages/ChildrenPage'
 import PrayerPage from './pages/PrayerPage'
 import TestimonyDetailPage from './pages/TestimonyDetailPage'
 import NewsDetailPage from './pages/NewsDetailPage'
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
+import TermsOfServicePage from './pages/TermsOfServicePage'
+import CookiesPolicyPage from './pages/CookiesPolicyPage'
+import ContactPage from './pages/ContactPage'
+import VerifyEmailPage from './pages/VerifyEmailPage'
 import { Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 
@@ -23,15 +29,16 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/home" element={<HomePage />} />
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/vision" element={<VisionPage />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/events" element={<EventsPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
+        <Route path="/login/*" element={<LoginPage />} />
+        <Route path="/signup/*" element={<SignupPage />} />
         <Route path="/offerings" element={<OfferingsPage />} />
-        
+
         {/* Newly added pages from footer */}
         <Route path="/about" element={<AboutPage />} />
         <Route path="/testimonies" element={<TestimoniesPage />} />
@@ -41,6 +48,10 @@ function App() {
         <Route path="/youth" element={<YouthPage />} />
         <Route path="/children" element={<ChildrenPage />} />
         <Route path="/prayer" element={<PrayerPage />} />
+        <Route path="/privacy" element={<PrivacyPolicyPage />} />
+        <Route path="/terms" element={<TermsOfServicePage />} />
+        <Route path="/cookies" element={<CookiesPolicyPage />} />
+        <Route path="/contact" element={<ContactPage />} />
       </Routes>
       <ScrollToTop />
     </>

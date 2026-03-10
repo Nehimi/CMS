@@ -87,9 +87,9 @@ const Footer = () => (
       <div className="pt-12 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5">
         <p className="text-gray-500 font-bold text-sm">© 2026 በመስቀሉ ስራ የተዋጀን ቤተክርስቲያን። መብቱ በህግ የተጠበቀ ነው።</p>
         <div className="flex gap-8 text-xs font-black uppercase tracking-widest text-gray-500">
-           <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-           <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-           <a href="#" className="hover:text-white transition-colors">Cookies</a>
+           <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
+           <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
+           <Link to="/cookies" className="hover:text-white transition-colors">Cookies</Link>
         </div>
       </div>
     </div>
