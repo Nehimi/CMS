@@ -37,7 +37,7 @@ A visually stunning, full-stack digital platform designed to elevate the church'
 | **Routing** | React Router DOM v7 |
 | **Backend** | Node.js, Express.js |
 | **Database** | MongoDB with Mongoose |
-| **Authentication** | JWT (JSON Web Token), bcrypt.js |
+| **Authentication** | Clerk (Identity and User Management) |
 
 ---
 
@@ -87,7 +87,12 @@ Create a `.env` file in the `server` folder:
 ```text
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_jwt_secret_key
+CLERK_SECRET_KEY=your_clerk_secret_key
+```
+
+And in the `client` folder:
+```text
+VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
 ```
 
 ### 3. Start Development Servers

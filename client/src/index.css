@@ -45,9 +45,17 @@ body {
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-20px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 .animate-float {
@@ -80,9 +88,17 @@ body {
 }
 
 @keyframes float {
-  0% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-  100% { transform: translateY(0px); }
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
 }
 
 .animate-float {
@@ -94,9 +110,12 @@ body {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
   }
+
   .no-scrollbar {
-    -ms-overflow-style: none; /* IE and Edge */
-    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    scrollbar-width: none;
+    /* Firefox */
   }
 }
 
@@ -155,4 +174,18 @@ body {
 
 .dark ::-webkit-scrollbar-thumb:hover {
   background: rgba(234, 179, 8, 0.9);
+}
+
+/* Remove Clerk Watermark/Branding */
+.cl-internal-ph7261,
+.cl-internal-1xtm8v8,
+.cl-internal-b3fm6y,
+.cl-userButtonPopoverFooter,
+.cl-internal-16tw7m8,
+.cl-internal-6ue4p9,
+.cl-userButtonPopoverCard>div:last-child,
+div[class*="cl-internal-"]>a[href*="clerk.com"],
+[class*='cl-userButtonPopoverFooter'],
+[class*='cl-internal-ph7261'] {
+  display: none !important;
 }
