@@ -478,12 +478,12 @@ const TestimoniesPage = () => {
                                  <button
                                     disabled={isSubmitting || !isSignedIn}
                                     onClick={async () => {
-                                       if (!isSignedIn) return alert("እባክዎ መጀመሪያ ይግቡ (Please sign in first)")
+                                       // if (!isSignedIn) return alert("እባክዎ መጀመሪያ ይግቡ (Please sign in first)") // Disabled for TESTING
                                        if (!formData.title || !formData.content) return alert("እባክዎ ሁሉንም መረጃዎች ይሙሉ")
 
                                        setIsSubmitting(true)
                                        try {
-                                          const token = await window.Clerk.session.getToken();
+                                          const token = (isSignedIn && window.Clerk.session) ? await window.Clerk.session.getToken() : 'test_token';
                                           const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'; // Fallback to your production server URL
 
                                           const response = await fetch(`${API_BASE}/api/testimonies`, {

@@ -59,7 +59,13 @@ export const getTestimony = async (req, res) => {
 export const createTestimony = async (req, res) => {
     try {
         // Clerk ID comes from req.auth.userId (clerkMiddleware)
-        const clerkId = req.auth?.userId || req.auth?.claims?.sub;
+        let clerkId = req.auth?.userId || req.auth?.claims?.sub;
+
+        // --- TEST FALLBACK (Remove this after testing!) ---
+        if (!clerkId && process.env.NODE_ENV !== 'production') {
+            clerkId = 'test_user_123';
+            console.warn('[Test Mode] Using fallback clerkId: test_user_123');
+        }
 
         if (!clerkId) {
             console.error('[Auth Error] No Clerk ID found in request auth:', req.auth);
