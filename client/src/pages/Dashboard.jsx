@@ -89,7 +89,15 @@ const Dashboard = () => {
                     limit: pagination.limit,
                     ...filters
                 });
-                const res = await fetch(`${API_BASE}/api/contacts?${queryParams}`);
+                
+                const token = await getToken();
+                const res = await fetch(`${API_BASE}/api/contacts?${queryParams}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        ...(token && { 'Authorization': `Bearer ${token}` })
+                    }
+                });
                 const data = await res.json();
                 if (data.success) {
                     setContacts(data.data);
@@ -155,10 +163,12 @@ const Dashboard = () => {
     const updateContactStatus = async (id, updates) => {
         try {
             const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const token = await getToken();
             const res = await fetch(`${API_BASE}/api/contacts/${id}/status`, {
                 method: 'PATCH',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
                 },
                 body: JSON.stringify(updates)
             });
@@ -176,10 +186,12 @@ const Dashboard = () => {
         
         try {
             const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const token = await getToken();
             const res = await fetch(`${API_BASE}/api/contacts/${selectedContact._id}/response`, {
                 method: 'POST',
                 headers: {
-                    'Content-Type': 'application/json'
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
                 },
                 body: JSON.stringify({ 
                     message: responseText, 
@@ -203,8 +215,13 @@ const Dashboard = () => {
         if (!window.confirm("Are you sure you want to permanently delete this contact?")) return;
         try {
             const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const token = await getToken();
             const res = await fetch(`${API_BASE}/api/contacts/${id}`, {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                }
             });
             const data = await res.json();
             if (data.success) {
