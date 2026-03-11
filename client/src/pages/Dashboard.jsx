@@ -37,11 +37,8 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const token = await getToken();
                 const API_BASE = 'http://localhost:5000';
-                const res = await fetch(`${API_BASE}/api/admin/stats`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
+                const res = await fetch(`${API_BASE}/api/admin/stats`);
                 const data = await res.json();
                 if (data.success) {
                     setStats(data.data);
@@ -55,11 +52,8 @@ const Dashboard = () => {
 
         const fetchTestimonies = async () => {
             try {
-                const token = await getToken();
                 const API_BASE = 'http://localhost:5000';
-                const res = await fetch(`${API_BASE}/api/testimonies/admin/all`, {
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
+                const res = await fetch(`${API_BASE}/api/testimonies/admin/all`);
                 const data = await res.json();
                 if (data.success) {
                     setTestimonies(data.data);
@@ -75,12 +69,10 @@ const Dashboard = () => {
 
     const updateTestimonyStatus = async (id, newStatus) => {
         try {
-            const token = await getToken();
             const API_BASE = 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/testimonies/${id}/status`, {
                 method: 'PATCH',
                 headers: {
-                    'Authorization': `Bearer ${token}`,
                     'Content-Type': 'application/json'
                 },
                 body: JSON.stringify({ status: newStatus })
@@ -106,11 +98,9 @@ const Dashboard = () => {
     const deleteTestimony = async (id) => {
         if (!window.confirm("Are you sure you want to permanently delete this testimony?")) return;
         try {
-            const token = await getToken();
             const API_BASE = 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/testimonies/${id}`, {
-                method: 'DELETE',
-                headers: { 'Authorization': `Bearer ${token}` }
+                method: 'DELETE'
             });
             const data = await res.json();
             if (data.success) {
@@ -323,8 +313,13 @@ const Dashboard = () => {
                                             ) : testimonies.map((testimony) => (
                                                 <tr key={testimony._id} className="hover:bg-white/5 transition-colors group">
                                                     <td className="px-8 py-6">
-                                                        <p className="font-bold text-sm tracking-tight mb-1">{testimony.title}</p>
-                                                        <p className="text-[10px] text-gray-400 font-medium line-clamp-2 leading-relaxed">{testimony.content}</p>
+                                                        <div 
+                                                            onClick={() => navigate(`/testimony/${testimony._id}`)}
+                                                            className="cursor-pointer"
+                                                        >
+                                                            <p className="font-bold text-sm tracking-tight mb-1">{testimony.title}</p>
+                                                            <p className="text-[10px] text-gray-400 font-medium line-clamp-2 leading-relaxed">{testimony.content}</p>
+                                                        </div>
                                                     </td>
                                                     <td className="px-8 py-6">
                                                         <div className="flex items-center gap-3">

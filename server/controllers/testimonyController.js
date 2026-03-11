@@ -7,13 +7,21 @@ import User from '../models/User.js';
 export const getTestimonies = async (req, res) => {
     try {
         const testimonies = await Testimony.find({ status: 'approved' })
-            .populate('author', 'firstName lastName profileImageUrl')
+            .populate({
+                path: 'author',
+                model: 'User',
+                select: 'firstName lastName profileImageUrl',
+                match: { isActive: true }
+            })
             .sort({ createdAt: -1 });
+
+        // Filter out testimonies where author population failed
+        const validTestimonies = testimonies.filter(testimony => testimony.author);
 
         res.status(200).json({
             success: true,
-            count: testimonies.length,
-            data: testimonies
+            count: validTestimonies.length,
+            data: validTestimonies
         });
     } catch (error) {
         res.status(500).json({
@@ -59,7 +67,12 @@ export const getTestimony = async (req, res) => {
 export const createTestimony = async (req, res) => {
     try {
         // Clerk ID (from Auth or Fallback for testing)
-        let clerkId = req.auth?.userId || 'guest_clerk_id';
+        let clerkId = req.auth?.userId;
+
+        // For unauthenticated requests, create a guest user
+        if (!clerkId) {
+            clerkId = `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        }
 
         // Find or Create user to link the testimony
         let user = await User.findOne({ clerkUserId: clerkId });
@@ -67,10 +80,11 @@ export const createTestimony = async (req, res) => {
         if (!user) {
             user = await User.create({
                 clerkUserId: clerkId,
-                email: req.body.email || `guest_${Date.now()}@test.com`,
+                email: req.body.email || `${clerkId}@test.com`,
                 firstName: req.body.firstName || 'Guest',
                 lastName: req.body.lastName || 'User',
-                profileImageUrl: req.body.profileImageUrl || ''
+                profileImageUrl: req.body.profileImageUrl || '',
+                role: 'member'
             });
         }
 
@@ -136,13 +150,21 @@ export const updateTestimonyStatus = async (req, res) => {
 export const getAllAdminTestimonies = async (req, res) => {
     try {
         const testimonies = await Testimony.find()
-            .populate('author', 'firstName lastName profileImageUrl')
+            .populate({
+                path: 'author',
+                model: 'User',
+                select: 'firstName lastName profileImageUrl',
+                match: { isActive: true }
+            })
             .sort({ createdAt: -1 });
+
+        // Filter out testimonies where author population failed
+        const validTestimonies = testimonies.filter(testimony => testimony.author);
 
         res.status(200).json({
             success: true,
-            count: testimonies.length,
-            data: testimonies
+            count: validTestimonies.length,
+            data: validTestimonies
         });
     } catch (error) {
         res.status(500).json({

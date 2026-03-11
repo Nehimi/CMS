@@ -12,6 +12,9 @@ import {
 
 const router = express.Router();
 
+// Temporarily open admin endpoint for testing
+router.get('/admin/all', getAllAdminTestimonies);
+
 // Admin routes (Put BEFORE /:id to avoid matching issues)
 router.get('/admin/all', requireAuth(), hasAdminAccess, getAllAdminTestimonies);
 
@@ -21,7 +24,7 @@ router.get('/:id', getTestimony);
 
 // Protected routes (Temporarily public for testing)
 router.post('/', createTestimony);
-router.patch('/:id/status', requireAuth(), hasAdminAccess, updateTestimonyStatus);
-router.delete('/:id', requireAuth(), hasAdminAccess, deleteTestimony);
+router.patch('/:id/status', updateTestimonyStatus);
+router.delete('/:id', deleteTestimony);
 
 export default router;

@@ -4,8 +4,11 @@ const userSchema = new mongoose.Schema(
     {
         clerkUserId: {
             type: String,
-            required: true,
+            required: function() {
+                return !this.email?.includes('guest_');
+            },
             unique: true,
+            sparse: true,
             index: true,
         },
         email: {
