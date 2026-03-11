@@ -151,12 +151,14 @@ const HomePage = () => {
           </div>
 
           <div className="flex-1 w-full">
-            <div className="relative rounded-[50px] overflow-hidden border-8 border-white dark:border-white/10 shadow-2xl h-[600px]">
+            <div className="relative rounded-[30px] overflow-hidden border-4 border-white dark:border-white/10 shadow-xl h-[400px] group">
               <img
-                src="https://images.unsplash.com/photo-1548625361-195fe576b550?auto=format&fit=crop&q=80&w=1000"
-                alt="Church Building"
-                className="w-full h-full object-cover"
+                src="https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/608900630_1232141335471242_7087667444874608103_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEl-at5smEUMboiLc2jMY2FajtfyqOQ_25qO1_Ko5D_bhTvF-ZJzonDmT7T8Y_9ATi-2CjfbwJGmjuhdVn70XKM&_nc_ohc=wL2O3j74ATcQ7kNvwE9axXU&_nc_oc=AdkvePxSjBEMO6KakYazV3YZW56U26lQf6HfqGG1So2BZMkTjxYyH6KT_lSwAo5mhfw&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=SQNZBGKWBZ6DhFBrXWfoXA&_nc_ss=8&oh=00_Afzm3GaaFplgvoJrYHP_NXSC4OGULgtOMZJU3g1cKjb7NA&oe=69B7C55C"
+                alt="Church Service Times"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                loading="lazy"
               />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </div>
           </div>
         </div>
