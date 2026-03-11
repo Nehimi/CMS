@@ -36,6 +36,14 @@ export const createContact = async (req, res) => {
 
 export const getContacts = async (req, res) => {
     try {
+        // Debug logging
+        console.log('[getContacts] Request received');
+        console.log('[getContacts] Auth object:', req.auth);
+        console.log('[getContacts] Headers:', {
+            authorization: req.headers.authorization,
+            contentType: req.headers['content-type']
+        });
+        
         const { 
             page = 1, 
             limit = 10, 

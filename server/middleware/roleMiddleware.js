@@ -6,14 +6,25 @@ import User from '../models/User.js';
  */
 export const hasAdminAccess = async (req, res, next) => {
     try {
+        // Debug logging
+        console.log('[hasAdminAccess] Middleware called');
+        console.log('[hasAdminAccess] Auth object:', req.auth);
+        console.log('[hasAdminAccess] Headers:', {
+            authorization: req.headers.authorization,
+            contentType: req.headers['content-type']
+        });
+        
         const clerkId = req.auth.userId;
 
         if (!clerkId) {
+            console.log('[hasAdminAccess] No clerkId found in req.auth.userId');
             return res.status(401).json({
                 success: false,
                 message: 'No auth ID found. Access denied.'
             });
         }
+
+        console.log('[hasAdminAccess] ClerkId found:', clerkId);
 
         let user = await User.findOne({ clerkUserId: clerkId });
 
