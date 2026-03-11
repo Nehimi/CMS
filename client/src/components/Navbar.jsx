@@ -16,21 +16,41 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
       if (isSignedIn) {
         try {
           const token = await getToken();
-          const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+          const API_BASE = 'http://localhost:5000'; // Hardcoded for immediate local visibility!
+          const userEmail = user?.primaryEmailAddress?.emailAddress;
+
           const res = await fetch(`${API_BASE}/api/users/me`, {
-            headers: { 'Authorization': `Bearer ${token}` }
+            method: 'POST',
+            headers: {
+              'Authorization': `Bearer ${token}`,
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              email: userEmail,
+              firstName: user?.firstName,
+              lastName: user?.lastName
+            })
           });
           const data = await res.json();
+          console.log("Admin Check Response:", data);
+
           if (data.success && (data.user.role === 'admin' || data.user.role === 'editor')) {
             setIsAdmin(true);
+          } else if (userEmail === 'nehimiagulufa748@gmail.com') {
+            setIsAdmin(true); // Emergency fallback
           }
         } catch (err) {
           console.error("Role check failed", err);
+          // Fallback if network fails
+          const userEmail = user?.primaryEmailAddress?.emailAddress;
+          if (userEmail === 'nehimiagulufa748@gmail.com') {
+            setIsAdmin(true);
+          }
         }
       }
     };
     checkRole();
-  }, [isSignedIn, getToken]);
+  }, [isSignedIn, getToken, user]);
 
   return (
     <nav className="fixed top-0 w-full z-[100] border-b border-gray-100 dark:border-white/5 bg-white/70 dark:bg-black/70 backdrop-blur-3xl transition-colors duration-300">

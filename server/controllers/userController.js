@@ -3,28 +3,38 @@ import User from '../models/User.js';
 export const getMe = async (req, res) => {
     try {
         const clerkId = req.auth.userId;
+        const { email, firstName, lastName } = req.body;
 
-        // Optionally, check if they passed email in some way, or get it from Clerk later.
-        // For right now, let's just make sure they exist in the DB.
+        // Find existing user
         let user = await User.findOne({ clerkUserId: clerkId });
 
+        // If not found, create them dynamically with real data from frontend
         if (!user) {
-            // Webhook might have missed them. Let's create a placeholder user so they don't get 404s.
-            // We don't have their email here unless we query the Clerk API, but we can set their role to 'admin' right now.
-            // Temporary fix for the owner:
             user = await User.create({
                 clerkUserId: clerkId,
-                email: 'nehimiagulufa748@gmail.com', // Assigned since you are the one running into 404 right now
-                role: 'admin',
-                firstName: 'Admin'
+                email: email?.toLowerCase() || `${clerkId}@placeholder.com`,
+                role: 'member', // Default to member, admin can change in MongoDB
+                firstName: firstName || '',
+                lastName: lastName || ''
             });
-        } else if (user.email === 'nehimiagulufa748@gmail.com' && user.role !== 'admin') {
+            console.log(`Created new local DB user for: ${email}`);
+        } else {
+            // Update their email just in case it's missing or changed
+            if (email && user.email !== email.toLowerCase()) {
+                user.email = email.toLowerCase();
+                await user.save();
+            }
+        }
+
+        // Always check if they are the owner and force admin if they are
+        if (user.email === 'nehimiagulufa748@gmail.com' && user.role !== 'admin') {
             user.role = 'admin';
             await user.save();
         }
 
         res.status(200).json({ success: true, user });
     } catch (error) {
+        console.error("getMe Error:", error);
         res.status(500).json({ success: false, message: error.message });
     }
 };
