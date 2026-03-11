@@ -55,7 +55,7 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const API_BASE = 'http://localhost:5000';
+                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
                 const res = await fetch(`${API_BASE}/api/admin/stats`);
                 const data = await res.json();
                 if (data.success) {
@@ -70,7 +70,7 @@ const Dashboard = () => {
 
         const fetchTestimonies = async () => {
             try {
-                const API_BASE = 'http://localhost:5000';
+                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
                 const res = await fetch(`${API_BASE}/api/testimonies/admin/all`);
                 const data = await res.json();
                 if (data.success) {
@@ -83,7 +83,7 @@ const Dashboard = () => {
 
         const fetchContacts = async () => {
             try {
-                const API_BASE = 'http://localhost:5000';
+                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
                 const queryParams = new URLSearchParams({
                     page: pagination.page,
                     limit: pagination.limit,
@@ -110,7 +110,7 @@ const Dashboard = () => {
 
     const updateTestimonyStatus = async (id, newStatus) => {
         try {
-            const API_BASE = 'http://localhost:5000';
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/testimonies/${id}/status`, {
                 method: 'PATCH',
                 headers: {
@@ -139,7 +139,7 @@ const Dashboard = () => {
     const deleteTestimony = async (id) => {
         if (!window.confirm("Are you sure you want to permanently delete this testimony?")) return;
         try {
-            const API_BASE = 'http://localhost:5000';
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/testimonies/${id}`, {
                 method: 'DELETE'
             });
@@ -154,7 +154,7 @@ const Dashboard = () => {
 
     const updateContactStatus = async (id, updates) => {
         try {
-            const API_BASE = 'http://localhost:5000';
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/contacts/${id}/status`, {
                 method: 'PATCH',
                 headers: {
@@ -175,7 +175,7 @@ const Dashboard = () => {
         if (!selectedContact || !responseText.trim()) return;
         
         try {
-            const API_BASE = 'http://localhost:5000';
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/contacts/${selectedContact._id}/response`, {
                 method: 'POST',
                 headers: {
@@ -202,7 +202,7 @@ const Dashboard = () => {
     const deleteContact = async (id) => {
         if (!window.confirm("Are you sure you want to permanently delete this contact?")) return;
         try {
-            const API_BASE = 'http://localhost:5000';
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/contacts/${id}`, {
                 method: 'DELETE'
             });
