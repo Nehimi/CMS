@@ -90,15 +90,12 @@ const Dashboard = () => {
                     ...filters
                 });
                 
-                const token = await getToken();
-                console.log('Fetching contacts with token:', token ? 'Token present' : 'No token');
                 console.log('API URL:', `${API_BASE}/api/contacts?${queryParams}`);
                 
                 const res = await fetch(`${API_BASE}/api/contacts?${queryParams}`, {
                     method: 'GET',
                     headers: {
-                        'Content-Type': 'application/json',
-                        ...(token && { 'Authorization': `Bearer ${token}` })
+                        'Content-Type': 'application/json'
                     }
                 });
                 
@@ -123,7 +120,7 @@ const Dashboard = () => {
         if (activeTab === 'contacts') {
             fetchContacts();
         }
-    }, [getToken, activeTab, pagination.page, filters]);
+    }, [activeTab, pagination.page, filters]);
 
     const updateTestimonyStatus = async (id, newStatus) => {
         try {
