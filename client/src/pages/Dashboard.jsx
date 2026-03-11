@@ -26,6 +26,7 @@ const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('overview');
     const [stats, setStats] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { getToken } = useAuth();
 
     useEffect(() => {
@@ -67,7 +68,7 @@ const Dashboard = () => {
 
     return (
         <div className="min-h-screen bg-[#050505] text-white selection:bg-yellow-500 selection:text-black">
-            <Navbar />
+            <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
             <div className="pt-24 flex h-screen overflow-hidden">
                 {/* --- Sidebar --- */}
@@ -80,8 +81,8 @@ const Dashboard = () => {
                                     key={item.id}
                                     onClick={() => setActiveTab(item.id)}
                                     className={`w-full flex items-center justify-between px-4 py-4 rounded-2xl transition-all group ${activeTab === item.id
-                                            ? 'bg-yellow-500 text-black shadow-lg shadow-yellow-500/10'
-                                            : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                                        ? 'bg-yellow-500 text-black shadow-lg shadow-yellow-500/10'
+                                        : 'text-gray-400 hover:bg-white/5 hover:text-white'
                                         }`}
                                 >
                                     <div className="flex items-center gap-4">

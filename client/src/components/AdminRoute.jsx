@@ -3,7 +3,7 @@ import { useUser, useAuth } from '@clerk/clerk-react';
 import { Navigate } from 'react-router-dom';
 
 const AdminRoute = ({ children }) => {
-    const { isLoaded, isSignedIn } = useUser();
+    const { isLoaded, isSignedIn, user } = useUser();
     const { getToken } = useAuth();
     const [isAdmin, setIsAdmin] = useState(null);
 
