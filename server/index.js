@@ -9,6 +9,7 @@ import User from './models/User.js';
 import testimonyRoutes from './routes/testimonyRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
+import contactRoutes from './routes/contactRoutes.js';
 
 // Connect to MongoDB
 let isConnected = false;
@@ -139,6 +140,7 @@ app.get('/api/protected', requireAuth(), (req, res) => {
 app.use('/api/testimonies', testimonyRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/transactions', transactionRoutes);
+app.use('/api/contacts', contactRoutes);
 
 const PORT = process.env.PORT || 5000;
 
