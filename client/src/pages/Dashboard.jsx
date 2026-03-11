@@ -423,7 +423,9 @@ const Dashboard = () => {
                         {/* --- Testimonies Tab --- */}
                         {/* --- Contacts/Interactions Tab --- */}
                         {activeTab === 'contacts' && (
-                            <div className="space-y-6">
+                            <>
+                                {console.log('Rendering contacts tab, contacts:', contacts, 'loading:', contactsLoading)}
+                                <div className="space-y-6">
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-1">
                                         <h3 className="text-2xl font-black italic uppercase tracking-tight">Manage Interactions</h3>
@@ -621,6 +623,7 @@ const Dashboard = () => {
                                     </div>
                                 )}
                             </div>
+                            </>
                         )}
 
                         {/* Response Modal */}
