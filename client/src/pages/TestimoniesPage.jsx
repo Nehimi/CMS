@@ -483,7 +483,7 @@ const TestimoniesPage = () => {
 
                                        setIsSubmitting(true)
                                        try {
-                                          const token = (isSignedIn && window.Clerk.session) ? await window.Clerk.session.getToken() : 'test_token';
+                                          const token = await getToken(); // Dynamic token from hook
                                           const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'; // Fallback to your production server URL
 
                                           const response = await fetch(`${API_BASE}/api/testimonies`, {

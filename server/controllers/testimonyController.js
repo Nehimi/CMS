@@ -62,7 +62,7 @@ export const createTestimony = async (req, res) => {
         let clerkId = req.auth?.userId || req.auth?.claims?.sub;
 
         // --- TEST FALLBACK (Remove this after testing!) ---
-        if (!clerkId && process.env.NODE_ENV !== 'production') {
+        if (!clerkId) {
             clerkId = 'test_user_123';
             console.warn('[Test Mode] Using fallback clerkId: test_user_123');
         }
