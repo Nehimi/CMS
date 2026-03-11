@@ -254,7 +254,7 @@ const AboutPage = () => {
                    </p>
                    
                    <div className="flex flex-col md:flex-row gap-16 justify-center items-center pt-16">
-                      <Link to="/signup" className="group px-24 py-12 bg-indigo-600 text-white dark:bg-black rounded-[50px] font-black italic uppercase text-4xl shadow-3xl hover:bg-white hover:text-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white transition-all active:scale-95 flex items-center gap-8">
+                      <Link to="/auth" className="group px-24 py-12 bg-indigo-600 text-white dark:bg-black rounded-[50px] font-black italic uppercase text-4xl shadow-3xl hover:bg-white hover:text-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white transition-all active:scale-95 flex items-center gap-8">
                          አሁን ይጀምሩ <ArrowRight className="w-12 h-12 group-hover:translate-x-4 transition-transform" />
                       </Link>
                       <Link to="/" className="text-2xl font-black text-white dark:text-black uppercase tracking-[0.8em] hover:opacity-60 transition-all transition-colors">

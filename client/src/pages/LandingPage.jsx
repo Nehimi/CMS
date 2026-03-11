@@ -139,7 +139,7 @@ const CTA = () => (
           <p className="text-2xl md:text-4xl text-gray-400 font-medium leading-relaxed italic max-w-4xl mx-auto">በመጋቢነት ስራችንን ለማቀላጠፍ እና በእምነት ተልዕኮአችን ላይ የበለጠ ትኩረት ለማድረግ ዘመናዊ መንገዶችን እንጠቀማለን።</p>
           
           <div className="flex flex-col sm:flex-row gap-10 justify-center pt-10">
-            <Link to="/signup" className="w-full sm:w-auto">
+            <Link to="/auth" className="w-full sm:w-auto">
               <button className="w-full px-20 py-10 bg-white dark:bg-white text-gray-900 font-black rounded-[40px] hover:bg-indigo-600 hover:text-white transition-all shadow-3xl active:scale-95 text-2xl italic uppercase flex items-center justify-center gap-4">
                 <UserPlus className="w-8 h-8" /> አሁን ይመዝገቡ
               </button>

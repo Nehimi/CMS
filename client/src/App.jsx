@@ -5,8 +5,7 @@ import VisionPage from './pages/VisionPage'
 import ServicesPage from './pages/ServicesPage'
 import NewsPage from './pages/NewsPage'
 import EventsPage from './pages/EventsPage'
-import LoginPage from './pages/LoginPage'
-import SignupPage from './pages/SignupPage'
+import AuthPage from './pages/AuthPage'
 import OfferingsPage from './pages/OfferingsPage'
 import AboutPage from './pages/AboutPage'
 import TestimoniesPage from './pages/TestimoniesPage'
@@ -36,8 +35,7 @@ function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/events" element={<EventsPage />} />
-        <Route path="/login/*" element={<LoginPage />} />
-        <Route path="/signup/*" element={<SignupPage />} />
+        <Route path="/auth/*" element={<AuthPage />} />
         <Route path="/offerings" element={<OfferingsPage />} />
 
         {/* Newly added pages from footer */}

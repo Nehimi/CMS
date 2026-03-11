@@ -33,7 +33,7 @@ const Hero = () => (
         </p>
         
         <div className="flex flex-col sm:flex-row gap-8">
-          <Link to="/signup" className="w-full sm:w-auto">
+          <Link to="/auth" className="w-full sm:w-auto">
             <button className="w-full px-16 py-9 bg-gray-900 dark:bg-white text-white dark:text-black font-black rounded-[40px] hover:bg-indigo-600 dark:hover:bg-indigo-400 transition-all shadow-3xl hover:-translate-y-2 active:scale-95 text-2xl flex items-center justify-center gap-4 group italic uppercase">
               አሁን ይጀምሩ <ArrowRight className="w-8 h-8 group-hover:translate-x-2 transition-transform" />
             </button>

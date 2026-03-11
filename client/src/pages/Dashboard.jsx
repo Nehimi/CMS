@@ -10,7 +10,6 @@ import {
     Search,
     TrendingUp,
     Clock,
-    ShieldCheck,
     CheckCircle2,
     XCircle,
     Eye,
@@ -289,10 +288,17 @@ const Dashboard = () => {
         setMembersLoading(true);
         try {
             const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            
+            // Only include filters that have values
+            const filters = {};
+            if (memberFilters.search) filters.search = memberFilters.search;
+            if (memberFilters.role) filters.role = memberFilters.role;
+            if (memberFilters.isActive !== '') filters.isActive = memberFilters.isActive;
+            
             const queryParams = new URLSearchParams({
                 page: memberPagination.page,
                 limit: memberPagination.limit,
-                ...memberFilters
+                ...filters
             });
             
             const token = await getToken();
@@ -429,7 +435,7 @@ const Dashboard = () => {
                 {/* --- Sidebar --- */}
                 <aside className="w-80 border-r border-white/5 bg-black/40 backdrop-blur-3xl hidden lg:flex flex-col p-6 space-y-8">
                     <div className="space-y-2">
-                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 px-4">Management</p>
+                        <p className="text-xs font-bold uppercase tracking-wide text-gray-400 px-4">Management</p>
                         <nav className="space-y-1">
                             {sidebarItems.map(item => (
                                 <button
@@ -442,10 +448,10 @@ const Dashboard = () => {
                                 >
                                     <div className="flex items-center gap-4">
                                         <item.icon className={`w-5 h-5 ${activeTab === item.id ? 'text-black' : 'group-hover:text-yellow-500 transition-colors'}`} />
-                                        <span className="font-bold tracking-tight italic">{item.label}</span>
+                                        <span className="font-semibold tracking-normal">{item.label}</span>
                                     </div>
                                     {item.count > 0 && (
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${activeTab === item.id ? 'bg-black text-yellow-500' : 'bg-yellow-500 text-black'
+                                        <span className={`px-2 py-1 rounded-full text-xs font-bold ${activeTab === item.id ? 'bg-black text-yellow-500' : 'bg-yellow-500 text-black'
                                             }`}>
                                             {item.count}
                                         </span>
@@ -455,12 +461,7 @@ const Dashboard = () => {
                         </nav>
                     </div>
 
-                    <div className="mt-auto p-6 rounded-3xl bg-gradient-to-br from-yellow-500/10 to-transparent border border-yellow-500/10">
-                        <ShieldCheck className="w-8 h-8 text-yellow-500 mb-4" />
-                        <h4 className="font-black italic uppercase text-xs tracking-widest mb-2">Admin Security</h4>
-                        <p className="text-[10px] text-gray-500 leading-relaxed font-medium">Your session is protected with end-to-end encryption and biometric-compatible auth.</p>
-                    </div>
-                </aside>
+                                    </aside>
 
                 {/* --- Main Content --- */}
                 <main className="flex-1 overflow-y-auto no-scrollbar p-8 md:p-12">
@@ -488,9 +489,9 @@ const Dashboard = () => {
                                                 <card.icon className="w-12 h-12 text-white/5 group-hover:text-white/10 transition-all scale-150 rotate-12" />
                                             </div>
                                             <div className="relative z-10 space-y-4">
-                                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">{card.label}</p>
-                                                <h3 className="text-5xl font-black italic tracking-tighter">{card.value}</h3>
-                                                <div className="flex items-center gap-2 text-xs font-bold text-yellow-500 italic">
+                                                <p className="text-xs font-bold uppercase tracking-wide text-gray-400">{card.label}</p>
+                                                <h3 className="text-4xl font-bold tracking-tight">{card.value}</h3>
+                                                <div className="flex items-center gap-2 text-sm font-semibold text-yellow-500">
                                                     Manage Now <ChevronRight className="w-4 h-4" />
                                                 </div>
                                             </div>
@@ -502,10 +503,10 @@ const Dashboard = () => {
                                 <div className="space-y-6">
                                     <div className="flex items-center justify-between">
                                         <div className="space-y-1">
-                                            <h3 className="text-2xl font-black italic uppercase tracking-tight">Recent Activity Stream</h3>
-                                            <p className="text-xs text-gray-500 font-medium">Real-time update from core data nodes.</p>
+                                            <h3 className="text-xl font-bold uppercase tracking-normal">Recent Activity Stream</h3>
+                                            <p className="text-sm text-gray-400">Real-time update from core data nodes.</p>
                                         </div>
-                                        <button className="px-6 py-3 rounded-xl bg-white/5 border border-white/5 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all">
+                                        <button className="px-4 py-2 rounded-lg bg-white/5 border border-white/5 text-xs font-bold uppercase tracking-wide hover:bg-white/10 transition-all">
                                             View Archive
                                         </button>
                                     </div>
@@ -514,42 +515,42 @@ const Dashboard = () => {
                                         <table className="w-full text-left">
                                             <thead className="bg-white/5 border-b border-white/5">
                                                 <tr>
-                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Event Signature</th>
-                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Entity</th>
-                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Status</th>
-                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Time</th>
+                                                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400">Event Signature</th>
+                                                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400">Entity</th>
+                                                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400">Status</th>
+                                                    <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400">Time</th>
                                                     <th className="px-8 py-6"></th>
                                                 </tr>
                                             </thead>
                                             <tbody className="divide-y divide-white/5">
                                                 {[1, 2, 3, 4].map((_, i) => (
                                                     <tr key={i} className="hover:bg-white/5 transition-colors group">
-                                                        <td className="px-8 py-6">
-                                                            <div className="flex items-center gap-4">
-                                                                <div className="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
-                                                                    <Layers className="w-5 h-5 text-yellow-500" />
+                                                        <td className="px-6 py-4">
+                                                            <div className="flex items-center gap-3">
+                                                                <div className="w-8 h-8 rounded-lg bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+                                                                    <Layers className="w-4 h-4 text-yellow-500" />
                                                                 </div>
                                                                 <div>
-                                                                    <p className="font-bold text-sm tracking-tight">System Integrity Check</p>
-                                                                    <p className="text-[10px] text-gray-500 font-medium">Node: Alpha-Core-01</p>
+                                                                    <p className="font-semibold text-sm">System Integrity Check</p>
+                                                                    <p className="text-xs text-gray-400">Node: Alpha-Core-01</p>
                                                                 </div>
                                                             </div>
                                                         </td>
-                                                        <td className="px-8 py-6">
-                                                            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/5">Core-Sys</span>
+                                                        <td className="px-6 py-4">
+                                                            <span className="text-xs font-bold uppercase tracking-wide text-gray-300 bg-white/5 px-2 py-1 rounded-full border border-white/5">Core-Sys</span>
                                                         </td>
-                                                        <td className="px-8 py-6">
-                                                            <div className="flex items-center gap-2 text-emerald-500">
+                                                        <td className="px-6 py-4">
+                                                            <div className="flex items-center gap-2 text-emerald-400">
                                                                 <CheckCircle2 className="w-4 h-4" />
-                                                                <span className="text-[10px] font-black uppercase tracking-widest">Active</span>
+                                                                <span className="text-xs font-bold uppercase tracking-wide">Active</span>
                                                             </div>
                                                         </td>
-                                                        <td className="px-8 py-6 text-xs font-medium text-gray-500">
+                                                        <td className="px-6 py-4 text-sm text-gray-400">
                                                             2 min ago
                                                         </td>
-                                                        <td className="px-8 py-6 text-center">
-                                                            <button className="p-3 opacity-0 group-hover:opacity-100 transition-all hover:bg-white/10 rounded-xl">
-                                                                <ArrowUpRight className="w-5 h-5" />
+                                                        <td className="px-6 py-4 text-center">
+                                                            <button className="p-2 opacity-0 group-hover:opacity-100 transition-all hover:bg-white/10 rounded-lg">
+                                                                <ArrowUpRight className="w-4 h-4" />
                                                             </button>
                                                         </td>
                                                     </tr>
@@ -566,8 +567,8 @@ const Dashboard = () => {
                             <div className="space-y-6">
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-1">
-                                        <h3 className="text-2xl font-black italic uppercase tracking-tight">Manage Interactions</h3>
-                                        <p className="text-xs text-gray-500 font-medium">Review and respond to contact submissions.</p>
+                                        <h3 className="text-xl font-bold uppercase tracking-normal">Manage Interactions</h3>
+                                        <p className="text-sm text-gray-400">Review and respond to contact submissions.</p>
                                     </div>
                                 </div>
 
@@ -600,7 +601,7 @@ const Dashboard = () => {
                                             <div className="relative bg-gradient-to-br from-gray-900/80 via-gray-800/60 to-gray-900/80 backdrop-blur-sm rounded-2xl border border-gray-800/50 p-6 hover:border-yellow-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-yellow-500/20 transform hover:-translate-y-1">
                                                 {/* Status Badge */}
                                                 <div className="absolute top-4 right-4">
-                                                    <span className={`text-xs font-bold px-3 py-1 rounded-full border backdrop-blur-sm ${
+                                            <span className={`text-xs font-bold px-2 py-1 rounded-full border backdrop-blur-sm ${
                                                         contact.status === 'new' ? 'bg-gradient-to-r from-blue-500/30 to-blue-600/30 text-blue-300 border-blue-400/30 shadow-blue-500/20' :
                                                         contact.status === 'read' ? 'bg-gradient-to-r from-gray-500/30 to-gray-600/30 text-gray-300 border-gray-400/30' :
                                                         contact.status === 'responded' ? 'bg-gradient-to-r from-green-500/30 to-green-600/30 text-green-300 border-green-400/30 shadow-green-500/20' :
@@ -620,8 +621,8 @@ const Dashboard = () => {
                                                             <span className="text-lg">👤</span>
                                                         </div>
                                                         <div className="flex-1">
-                                                            <h4 className="font-bold text-white text-lg">{contact.name || 'Unknown'}</h4>
-                                                            <div className="text-xs text-gray-500">Contact</div>
+                                                            <h4 className="font-bold text-white text-base">{contact.name || 'Unknown'}</h4>
+                                                            <div className="text-xs text-gray-400">Contact</div>
                                                         </div>
                                                     </div>
                                                     <p className="text-gray-300 text-sm leading-relaxed line-clamp-2" title={contact.subject || 'No subject'}>
@@ -636,7 +637,7 @@ const Dashboard = () => {
                                                             <span className="text-xs">📧</span>
                                                         </div>
                                                         <div className="flex-1">
-                                                            <div className="text-xs text-gray-500">Email</div>
+                                                                <div className="text-xs text-gray-400">Email</div>
                                                             <div className="text-gray-300 truncate">{contact.email || 'No email'}</div>
                                                         </div>
                                                     </div>
@@ -645,7 +646,7 @@ const Dashboard = () => {
                                                             <span className="text-xs">📱</span>
                                                         </div>
                                                         <div className="flex-1">
-                                                            <div className="text-xs text-gray-500">Phone</div>
+                                                            <div className="text-xs text-gray-400">Phone</div>
                                                             <div className="text-gray-300">{contact.phone || 'No phone'}</div>
                                                         </div>
                                                     </div>
@@ -654,7 +655,7 @@ const Dashboard = () => {
                                                             <span className="text-xs">📅</span>
                                                         </div>
                                                         <div className="flex-1">
-                                                            <div className="text-xs text-gray-500">Date</div>
+                                                            <div className="text-xs text-gray-400">Date</div>
                                                             <div className="text-gray-300">{contact.createdAt ? new Date(contact.createdAt).toLocaleDateString() : 'No date'}</div>
                                                         </div>
                                                     </div>
@@ -698,8 +699,8 @@ const Dashboard = () => {
                             <div className="space-y-6">
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-1">
-                                        <h3 className="text-2xl font-black italic uppercase tracking-tight">Manage Testimonies</h3>
-                                        <p className="text-xs text-gray-500 font-medium">Review, approve, or reject user testimonies.</p>
+                                        <h3 className="text-xl font-bold uppercase tracking-normal">Manage Testimonies</h3>
+                                        <p className="text-sm text-gray-400">Review, approve, or reject user testimonies.</p>
                                     </div>
                                 </div>
 
@@ -707,24 +708,24 @@ const Dashboard = () => {
                                     <table className="w-full text-left">
                                         <thead className="bg-white/5 border-b border-white/5">
                                             <tr>
-                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 w-1/3">Content</th>
-                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Author</th>
-                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Status</th>
-                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 text-right">Actions</th>
+                                                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400 w-1/3">Content</th>
+                                                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400">Author</th>
+                                                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400">Status</th>
+                                                <th className="px-6 py-4 text-xs font-bold uppercase tracking-wide text-gray-400 text-right">Actions</th>
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-white/5">
                                             {testimonies.length === 0 ? (
-                                                <tr><td colSpan="4" className="px-8 py-10 text-center text-gray-500 text-sm italic font-medium">No testimonies found.</td></tr>
+                                                <tr><td colSpan="4" className="px-6 py-8 text-center text-gray-400 text-sm italic">No testimonies found.</td></tr>
                                             ) : testimonies.map((testimony) => (
                                                 <tr key={testimony._id} className="hover:bg-white/5 transition-colors group">
-                                                    <td className="px-8 py-6">
+                                                    <td className="px-6 py-4">
                                                         <div>
-                                                            <p className="font-bold text-sm tracking-tight mb-1">{testimony.title}</p>
-                                                            <p className="text-[10px] text-gray-400 font-medium line-clamp-2 leading-relaxed">{testimony.content}</p>
+                                                            <p className="font-semibold text-sm mb-1">{testimony.title}</p>
+                                                            <p className="text-xs text-gray-300 leading-relaxed">{testimony.content}</p>
                                                         </div>
                                                     </td>
-                                                    <td className="px-8 py-6">
+                                                    <td className="px-6 py-4">
                                                         <div className="flex items-center gap-3">
                                                             <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden">
                                                                 {testimony.author?.profileImageUrl ? (
@@ -734,20 +735,20 @@ const Dashboard = () => {
                                                                 )}
                                                             </div>
                                                             <div>
-                                                                <p className="text-xs font-bold">{testimony.isAnonymous ? "Anonymous" : `${testimony.author?.firstName || 'Unknown'} ${testimony.author?.lastName || ''}`}</p>
-                                                                <p className="text-[9px] text-gray-500 uppercase tracking-widest">{testimony.category}</p>
+                                                                <p className="text-sm font-semibold">{testimony.isAnonymous ? "Anonymous" : `${testimony.author?.firstName || 'Unknown'} ${testimony.author?.lastName || ''}`}</p>
+                                                                <p className="text-xs text-gray-400 uppercase tracking-wide">{testimony.category}</p>
                                                             </div>
                                                         </div>
                                                     </td>
-                                                    <td className="px-8 py-6">
-                                                        <span className={`text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full border ${testimony.status === 'pending' ? 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20' :
-                                                            testimony.status === 'approved' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
-                                                                'bg-red-500/10 text-red-500 border-red-500/20'
+                                                    <td className="px-6 py-4">
+                                                        <span className={`text-xs font-bold uppercase tracking-wide px-2 py-1 rounded-full border ${testimony.status === 'pending' ? 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20' :
+                                                            testimony.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' :
+                                                                'bg-red-500/10 text-red-400 border-red-500/20'
                                                             }`}>
                                                             {testimony.status}
                                                         </span>
                                                     </td>
-                                                    <td className="px-8 py-6 text-center">
+                                                    <td className="px-6 py-4 text-center">
                                                         <div className="flex items-center justify-end gap-2">
                                                             {testimony.status !== 'approved' && (
                                                                 <button
@@ -800,21 +801,31 @@ const Dashboard = () => {
                                                 placeholder="Search members by name or email..."
                                                 value={memberFilters.search}
                                                 onChange={(e) => setMemberFilters(prev => ({ ...prev, search: e.target.value }))}
-                                                className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                                                        className="flex-1 bg-gray-800/50 border border-gray-700/50 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                                             />
                                         </div>
                                         
                                         <div className="relative">
-                                            <select
-                                                value={memberFilters.role}
-                                                onChange={(e) => setMemberFilters(prev => ({ ...prev, role: e.target.value }))}
-                                                className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl px-4 py-3 text-white focus:border-purple-500 focus:outline-none appearance-none cursor-pointer"
-                                            >
-                                                <option value="">🎭 All Roles</option>
-                                                <option value="member">👤 Member</option>
-                                                <option value="editor">✏️ Editor</option>
-                                                <option value="admin">👑 Admin</option>
-                                            </select>
+                                            <div className="relative">
+                                                <select
+                                                    value={memberFilters.role}
+                                                    onChange={(e) => setMemberFilters(prev => ({ ...prev, role: e.target.value }))}
+                                                    className="w-full bg-gradient-to-br from-gray-800/60 to-gray-700/40 border border-gray-600/50 rounded-xl px-4 py-3 text-white focus:border-purple-500 focus:outline-none appearance-none cursor-pointer backdrop-blur-sm transition-all duration-200 hover:border-purple-400/60"
+                                                >
+                                                    <option value="" className="text-purple-300">🎭 All Roles</option>
+                                                    <option value="member" className="text-gray-300">👤 Member</option>
+                                                    <option value="editor" className="text-blue-300">✏️ Editor</option>
+                                                    <option value="admin" className="text-red-300">👑 Admin</option>
+                                                    <option value="pastore" className="text-yellow-300">🎤 pastore</option>
+                                                    <option value="singeer" className="text-green-300">🎤 singeer</option>
+                                                    <option value="choir" className="text-pink-300">🎤 choir</option>
+                                                </select>
+                                                <div className="absolute right-3 top-1/2 transform -translate-y-1/2 pointer-events-none">
+                                                    <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7 7" />
+                                                    </svg>
+                                                </div>
+                                            </div>
                                         </div>
                                         
                                         <div className="relative">
@@ -871,8 +882,8 @@ const Dashboard = () => {
                                                 <div className="mb-6">
                                                     <div className="flex items-start gap-4 mb-6">
                                                         <div className="relative flex-shrink-0">
-                                                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/40 via-pink-500/30 to-purple-600/40 flex items-center justify-center backdrop-blur-sm border border-purple-500/20">
-                                                                <span className="text-3xl">👤</span>
+                                                            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500/20 via-pink-500/15 to-purple-600/20 flex items-center justify-center backdrop-blur-sm border border-purple-500/20">
+                                                                <span className="text-2xl">👤</span>
                                                             </div>
                                                             <div className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-3 border-gray-900 transition-all duration-300 ${
                                                                 member.isActive 
@@ -885,12 +896,12 @@ const Dashboard = () => {
                                                             </div>
                                                         </div>
                                                         <div className="flex-1 min-w-0">
-                                                            <h4 className="font-bold text-white text-2xl mb-2 leading-tight">
+                                                            <h4 className="font-bold text-white text-lg mb-2 leading-tight">
                                                                 {member.firstName || 'Unknown'} {member.lastName || ''}
                                                             </h4>
                                                             <div className="flex items-center gap-3 mb-3">
                                                                 <div className="h-px bg-gradient-to-r from-purple-500/50 to-transparent flex-1"></div>
-                                                                <span className="text-xs text-purple-300 font-medium tracking-wider uppercase">Team Member</span>
+                                                                <span className="text-xs text-gray-400 font-medium tracking-wide uppercase">Team Member</span>
                                                                 <div className="h-px bg-gradient-to-l from-purple-500/50 to-transparent flex-1"></div>
                                                             </div>
                                                             <div className="flex items-center gap-2">
@@ -970,8 +981,8 @@ const Dashboard = () => {
                             <div className="min-h-[400px] flex flex-col items-center justify-center text-center space-y-6">
                                 <Activity className="w-16 h-16 text-yellow-500/20 animate-pulse" />
                                 <div className="space-y-2">
-                                    <h3 className="text-2xl font-black italic uppercase tracking-tight text-gray-400">Section Under Encryption</h3>
-                                    <p className="max-w-md text-sm text-gray-600 font-medium">This module is currently establishing a secure handshake with the primary database. Access will be granted shortly.</p>
+                                    <h3 className="text-xl font-bold uppercase tracking-normal text-gray-400">Section Under Encryption</h3>
+                                    <p className="max-w-md text-sm text-gray-500">This module is currently establishing a secure handshake with the primary database. Access will be granted shortly.</p>
                                 </div>
                             </div>
                         )}
@@ -998,7 +1009,7 @@ const Dashboard = () => {
                             onClick={(e) => e.stopPropagation()}
                         >
                             <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-2xl font-black italic uppercase tracking-tight">Respond to Contact</h3>
+                                <h3 className="text-xl font-bold uppercase tracking-normal">Respond to Contact</h3>
                                 <button
                                     onClick={() => setShowResponseModal(false)}
                                     className="p-2 hover:bg-white/10 rounded-xl transition-all"
@@ -1009,14 +1020,14 @@ const Dashboard = () => {
 
                             <div className="space-y-6">
                                 <div className="bg-white/5 rounded-xl p-4">
-                                    <h4 className="text-sm font-bold text-yellow-500 mb-2">Original Message</h4>
+                                    <h4 className="text-sm font-bold text-yellow-400 mb-2">Original Message</h4>
                                     <p className="text-sm text-gray-300 mb-2"><strong>From:</strong> {selectedContact.name} ({selectedContact.email})</p>
                                     <p className="text-sm text-gray-300 mb-2"><strong>Subject:</strong> {selectedContact.subject}</p>
                                     <p className="text-sm text-gray-300">{selectedContact.message}</p>
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-bold tracking-widest uppercase mb-2 text-gray-400">Your Response</label>
+                                    <label className="block text-sm font-bold tracking-wide uppercase mb-2 text-gray-400">Your Response</label>
                                     <textarea
                                         value={responseText}
                                         onChange={(e) => setResponseText(e.target.value)}
@@ -1034,7 +1045,7 @@ const Dashboard = () => {
                                         onChange={(e) => setSendEmail(e.target.checked)}
                                         className="w-4 h-4 rounded border-white/10 bg-white/5 text-yellow-500 focus:ring-yellow-500"
                                     />
-                                    <label htmlFor="sendEmail" className="text-sm text-gray-300">
+                                    <label htmlFor="sendEmail" className="text-sm text-gray-400">
                                         Send response via email
                                     </label>
                                 </div>

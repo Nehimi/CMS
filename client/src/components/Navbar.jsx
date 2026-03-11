@@ -120,12 +120,9 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
 
             <SignedOut>
-              <Link to="/login" className="text-[10px] font-black text-gray-400 uppercase tracking-widest hover:text-indigo-600 transition-colors">
-                መግቢያ
-              </Link>
-              <Link to="/signup">
-                <button className="px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-black text-[10px] font-black rounded-2xl hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-400 transition-all active:scale-95 uppercase tracking-widest flex items-center gap-2">
-                  <UserPlus className="w-4 h-4" /> ይመዝገቡ
+              <Link to="/auth">
+                <button className="px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 dark:from-indigo-500 dark:to-purple-500 text-white text-[9px] font-black rounded-2xl hover:from-indigo-700 hover:to-purple-700 dark:hover:from-indigo-600 dark:hover:to-purple-600 transition-all duration-300 active:scale-95 uppercase tracking-[0.2em] flex items-center gap-2 shadow-md shadow-indigo-500/20 dark:shadow-indigo-500/15 hover:shadow-lg hover:shadow-indigo-500/25 border border-indigo-500/20">
+                  <UserPlus className="w-3.5 h-3.5" /> ይመዝገቡ
                 </button>
               </Link>
             </SignedOut>
@@ -199,7 +196,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                 ))}
                 <div className="h-px bg-gray-100 dark:bg-white/10 w-full my-4" />
                 <Link
-                  to="/login"
+                  to="/auth"
                   onClick={() => setIsMenuOpen(false)}
                   className="text-xl font-black text-gray-900 dark:text-white uppercase tracking-widest text-left"
                 >
@@ -232,7 +229,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
                 <div className="mt-4">
                   <SignedOut>
-                    <Link to="/signup" onClick={() => setIsMenuOpen(false)}>
+                    <Link to="/auth" onClick={() => setIsMenuOpen(false)}>
                       <button className="w-full py-6 bg-gray-900 dark:bg-white text-white dark:text-black font-black rounded-3xl text-xl uppercase tracking-widest flex items-center justify-center gap-3">
                         <UserPlus className="w-6 h-6" /> ይመዝገቡ
                       </button>
