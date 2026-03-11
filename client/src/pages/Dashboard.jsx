@@ -91,6 +91,9 @@ const Dashboard = () => {
                 });
                 
                 const token = await getToken();
+                console.log('Fetching contacts with token:', token ? 'Token present' : 'No token');
+                console.log('API URL:', `${API_BASE}/api/contacts?${queryParams}`);
+                
                 const res = await fetch(`${API_BASE}/api/contacts?${queryParams}`, {
                     method: 'GET',
                     headers: {
@@ -98,11 +101,17 @@ const Dashboard = () => {
                         ...(token && { 'Authorization': `Bearer ${token}` })
                     }
                 });
+                
+                console.log('Response status:', res.status);
                 const data = await res.json();
+                console.log('Response data:', data);
+                
                 if (data.success) {
                     setContacts(data.data);
                     setPagination(data.pagination);
                     setContactStats(data.stats || []);
+                } else {
+                    console.error('API returned error:', data.message);
                 }
             } catch (err) {
                 console.error("Failed to fetch contacts", err);
