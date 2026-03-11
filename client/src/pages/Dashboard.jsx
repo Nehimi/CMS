@@ -104,9 +104,11 @@ const Dashboard = () => {
                 console.log('Response data:', data);
                 
                 if (data.success) {
+                    console.log('Setting contacts state:', data.data);
                     setContacts(data.data);
                     setPagination(data.pagination);
                     setContactStats(data.stats || []);
+                    console.log('Contacts state updated');
                 } else {
                     console.error('API returned error:', data.message);
                 }
@@ -504,7 +506,7 @@ const Dashboard = () => {
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-white/5">
-                                            {contacts.length === 0 ? (
+                                            {console.log('About to render contacts, length:', contacts.length) || contacts.length === 0 ? (
                                                 <tr><td colSpan="6" className="px-8 py-10 text-center text-gray-500 text-sm italic font-medium">No contacts found.</td></tr>
                                             ) : contacts.map((contact) => (
                                                 <tr key={contact._id} className="hover:bg-white/5 transition-colors group">
