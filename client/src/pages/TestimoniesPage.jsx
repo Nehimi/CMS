@@ -483,11 +483,14 @@ const TestimoniesPage = () => {
 
                                        setIsSubmitting(true)
                                        try {
-                                          const API_BASE = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || 'http://localhost:5000'
+                                          const token = await window.Clerk.session.getToken();
+                                          const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'; // Fallback to your production server URL
+
                                           const response = await fetch(`${API_BASE}/api/testimonies`, {
                                              method: 'POST',
                                              headers: {
                                                 'Content-Type': 'application/json',
+                                                'Authorization': `Bearer ${token}`
                                              },
                                              body: JSON.stringify({
                                                 ...formData,
@@ -505,7 +508,8 @@ const TestimoniesPage = () => {
                                              alert(`ምስክርነቱን መላክ አልተቻለም: ${result.message || 'ያልታወቀ ስህተት'}`)
                                           }
                                        } catch (err) {
-                                          alert("ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ።")
+                                          console.error("Submission Error:", err);
+                                          alert("ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ። (Hint: Check image size)");
                                        } finally {
                                           setIsSubmitting(false)
                                        }

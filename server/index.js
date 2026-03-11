@@ -100,8 +100,9 @@ app.post('/api/webhooks/clerk', bodyParser.raw({ type: 'application/json' }), as
     return res.status(200).json({ success: true });
 });
 
-// Body parser for standard routes
-app.use(express.json());
+// Body parser for standard routes with increased limit for images
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // Enable CORS
 app.use(cors({
