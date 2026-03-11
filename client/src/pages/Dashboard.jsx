@@ -33,6 +33,19 @@ const Dashboard = () => {
     const [contacts, setContacts] = useState([]);
     const [contactStats, setContactStats] = useState([]);
     const [contactsLoading, setContactsLoading] = useState(false);
+    const [members, setMembers] = useState([]);
+    const [membersLoading, setMembersLoading] = useState(false);
+    const [memberFilters, setMemberFilters] = useState({
+        search: '',
+        role: '',
+        isActive: ''
+    });
+    const [memberPagination, setMemberPagination] = useState({
+        page: 1,
+        limit: 10,
+        total: 0,
+        pages: 0
+    });
     const [loading, setLoading] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [selectedContact, setSelectedContact] = useState(null);
@@ -127,7 +140,10 @@ const Dashboard = () => {
         if (activeTab === 'contacts') {
             fetchContacts();
         }
-    }, [activeTab, pagination.page, filters]);
+        if (activeTab === 'members') {
+            fetchMembers();
+        }
+    }, [activeTab, pagination.page, filters, memberPagination.page, memberFilters]);
 
     const updateTestimonyStatus = async (id, newStatus) => {
         try {
@@ -268,6 +284,91 @@ const Dashboard = () => {
         }
     };
 
+    // Member management functions
+    const fetchMembers = async () => {
+        setMembersLoading(true);
+        try {
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const queryParams = new URLSearchParams({
+                page: memberPagination.page,
+                limit: memberPagination.limit,
+                ...memberFilters
+            });
+            
+            const token = await getToken();
+            const res = await fetch(`${API_BASE}/api/users?${queryParams}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                }
+            });
+            
+            const data = await res.json();
+            if (data.success) {
+                setMembers(data.data);
+                setMemberPagination(prev => ({
+                    ...prev,
+                    total: data.pagination.total,
+                    pages: data.pagination.pages
+                }));
+            }
+        } catch (err) {
+            console.error('Failed to fetch members:', err);
+        } finally {
+            setMembersLoading(false);
+        }
+    };
+
+    const updateMemberRole = async (memberId, updates) => {
+        try {
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const token = await getToken();
+            const res = await fetch(`${API_BASE}/api/users/${memberId}`, {
+                method: 'PATCH',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                },
+                body: JSON.stringify(updates)
+            });
+            
+            const data = await res.json();
+            if (data.success) {
+                setMembers(prev => 
+                    prev.map(member => 
+                        member._id === memberId ? data.data : member
+                    )
+                );
+            }
+        } catch (err) {
+            console.error('Failed to update member:', err);
+        }
+    };
+
+    const deleteMember = async (memberId) => {
+        if (!window.confirm("Are you sure you want to delete this member?")) return;
+        
+        try {
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const token = await getToken();
+            const res = await fetch(`${API_BASE}/api/users/${memberId}`, {
+                method: 'DELETE',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                }
+            });
+            
+            const data = await res.json();
+            if (data.success) {
+                setMembers(prev => prev.filter(member => member._id !== memberId));
+            }
+        } catch (err) {
+            console.error('Failed to delete member:', err);
+        }
+    };
+
     const toggleContactSelection = (contactId) => {
         setSelectedContacts(prev => 
             prev.includes(contactId) 
@@ -366,27 +467,7 @@ const Dashboard = () => {
                     <div className="max-w-7xl mx-auto space-y-12 pb-24">
 
                         {/* Header Area */}
-                        <header className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-                            <div className="space-y-4">
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-[2px] bg-yellow-500" />
-                                    <span className="text-[10px] font-black uppercase tracking-[0.5em] text-yellow-500">System Core</span>
-                                </div>
-                                <h1 className="text-5xl md:text-7xl font-black italic tracking-tighter uppercase leading-none">
-                                    Admin <span className="text-gray-400/20">Control.</span>
-                                </h1>
-                            </div>
-                            <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/5">
-                                <div className="p-4 bg-black rounded-xl border border-white/5">
-                                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1">Total Members</p>
-                                    <p className="text-2xl font-black italic">{stats?.stats?.totalUsers || 0}</p>
-                                </div>
-                                <button className="p-4 hover:bg-white/5 rounded-xl transition-all">
-                                    <Bell className="w-6 h-6 text-gray-400" />
-                                </button>
-                            </div>
-                        </header>
-
+                        
                         {/* --- Overview Grid --- */}
                         {activeTab === 'overview' && (
                             <div className="space-y-12">
@@ -703,8 +784,189 @@ const Dashboard = () => {
                             </div>
                         )}
 
+                        {/* --- Members Tab --- */}
+                        {activeTab === 'members' && (
+                            <div className="space-y-8">
+                                
+                                {/* Advanced Filters */}
+                                <div className="bg-gradient-to-br from-gray-900/50 to-gray-800/30 backdrop-blur-sm rounded-2xl border border-gray-700/50 p-6">
+                                    <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
+                                        <div className="relative">
+                                            <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-purple-400">
+                                                <span className="text-sm">🔍</span>
+                                            </div>
+                                            <input
+                                                type="text"
+                                                placeholder="Search members by name or email..."
+                                                value={memberFilters.search}
+                                                onChange={(e) => setMemberFilters(prev => ({ ...prev, search: e.target.value }))}
+                                                className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-500 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                                            />
+                                        </div>
+                                        
+                                        <div className="relative">
+                                            <select
+                                                value={memberFilters.role}
+                                                onChange={(e) => setMemberFilters(prev => ({ ...prev, role: e.target.value }))}
+                                                className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl px-4 py-3 text-white focus:border-purple-500 focus:outline-none appearance-none cursor-pointer"
+                                            >
+                                                <option value="">🎭 All Roles</option>
+                                                <option value="member">👤 Member</option>
+                                                <option value="editor">✏️ Editor</option>
+                                                <option value="admin">👑 Admin</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <div className="relative">
+                                            <select
+                                                value={memberFilters.isActive}
+                                                onChange={(e) => setMemberFilters(prev => ({ ...prev, isActive: e.target.value }))}
+                                                className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl px-4 py-3 text-white focus:border-purple-500 focus:outline-none appearance-none cursor-pointer"
+                                            >
+                                                <option value="">⚡ All Status</option>
+                                                <option value="true">✅ Active</option>
+                                                <option value="false">❌ Inactive</option>
+                                            </select>
+                                        </div>
+                                        
+                                        <button
+                                            onClick={fetchMembers}
+                                            className="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-3 px-6 rounded-xl transition-all duration-200 shadow-lg shadow-purple-500/20 hover:shadow-purple-500/30"
+                                        >
+                                            <span className="flex items-center justify-center gap-2">
+                                                <span>🔍</span>
+                                                <span>Search</span>
+                                            </span>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                {/* Members Showcase */}
+                                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                                    {membersLoading ? (
+                                        <div className="col-span-full flex flex-col items-center justify-center py-32">
+                                            <div className="relative">
+                                                <div className="w-16 h-16 border-4 border-purple-500/30 border-t-purple-500 rounded-full animate-spin"></div>
+                                                <div className="absolute inset-0 w-16 h-16 border-4 border-transparent border-t-purple-500/20 rounded-full animate-spin animation-delay-150"></div>
+                                            </div>
+                                            <span className="mt-6 text-purple-300 font-medium">Loading amazing members...</span>
+                                        </div>
+                                    ) : members.length === 0 ? (
+                                        <div className="col-span-full flex flex-col items-center justify-center py-32">
+                                            <div className="w-24 h-24 mx-auto mb-6 rounded-full bg-gradient-to-br from-purple-500/20 to-pink-600/20 flex items-center justify-center">
+                                                <span className="text-4xl opacity-50">👥</span>
+                                            </div>
+                                            <div className="text-purple-300 font-medium text-lg">No members found</div>
+                                            <div className="text-gray-500 text-sm mt-2">Try adjusting your search filters</div>
+                                        </div>
+                                    ) : members.map((member, index) => (
+                                        <div key={member._id || index} className="group relative">
+                                            {/* Glow Effect */}
+                                            <div className="absolute inset-0 bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-purple-500/10 rounded-3xl opacity-0 group-hover:opacity-50 transition-all duration-400 blur-xl transform scale-105"></div>
+                                            
+                                            {/* Card */}
+                                            <div className="relative bg-gradient-to-br from-gray-900/90 via-purple-900/20 to-gray-900/90 backdrop-blur-xl rounded-3xl border border-purple-500/20 p-8 hover:border-purple-400/30 transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/20 transform hover:-translate-y-1">
+
+                                                {/* Profile Section */}
+                                                <div className="mb-6">
+                                                    <div className="flex items-start gap-4 mb-6">
+                                                        <div className="relative flex-shrink-0">
+                                                            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-500/40 via-pink-500/30 to-purple-600/40 flex items-center justify-center backdrop-blur-sm border border-purple-500/20">
+                                                                <span className="text-3xl">👤</span>
+                                                            </div>
+                                                            <div className={`absolute -bottom-1 -right-1 w-6 h-6 rounded-full border-3 border-gray-900 transition-all duration-300 ${
+                                                                member.isActive 
+                                                                    ? 'bg-gradient-to-br from-emerald-400 to-emerald-600 shadow-lg shadow-emerald-500/50' 
+                                                                    : 'bg-gradient-to-br from-red-400 to-red-600 shadow-lg shadow-red-500/50'
+                                                            }`}>
+                                                                {member.isActive && (
+                                                                    <div className="absolute inset-1 bg-emerald-300 rounded-full animate-pulse"></div>
+                                                                )}
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex-1 min-w-0">
+                                                            <h4 className="font-bold text-white text-2xl mb-2 leading-tight">
+                                                                {member.firstName || 'Unknown'} {member.lastName || ''}
+                                                            </h4>
+                                                            <div className="flex items-center gap-3 mb-3">
+                                                                <div className="h-px bg-gradient-to-r from-purple-500/50 to-transparent flex-1"></div>
+                                                                <span className="text-xs text-purple-300 font-medium tracking-wider uppercase">Team Member</span>
+                                                                <div className="h-px bg-gradient-to-l from-purple-500/50 to-transparent flex-1"></div>
+                                                            </div>
+                                                            <div className="flex items-center gap-2">
+                                                                <span className={`text-sm font-bold px-3 py-1.5 rounded-xl border backdrop-blur-sm transition-all duration-300 ${
+                                                                    member.role === 'admin' ? 'bg-gradient-to-r from-red-500/30 to-red-600/30 text-red-300 border-red-400/30 shadow-red-500/20' :
+                                                                    member.role === 'editor' ? 'bg-gradient-to-r from-blue-500/30 to-blue-600/30 text-blue-300 border-blue-400/30 shadow-blue-500/20' :
+                                                                    'bg-gradient-to-r from-gray-500/30 to-gray-600/30 text-gray-300 border-gray-400/30 shadow-gray-500/20'
+                                                                }`}>
+                                                                    {member.role === 'admin' ? '👑' : member.role === 'editor' ? '✏️' : '👤'} {member.role}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    
+                                                    <div className="space-y-2">
+                                                        <div className="flex items-center text-gray-300 text-sm">
+                                                            <span className="text-purple-400 mr-3">📧</span>
+                                                            <span className="truncate">{member.email}</span>
+                                                        </div>
+                                                        <div className="flex items-center text-gray-400 text-sm">
+                                                            <span className="text-purple-400 mr-3">📅</span>
+                                                            <span>Joined {new Date(member.createdAt).toLocaleDateString()}</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                {/* Action Panel */}
+                                                <div className="space-y-3">
+                                                    {/* Role Selector */}
+                                                    <div>
+                                                        <select
+                                                            value={member.role}
+                                                            onChange={(e) => updateMemberRole(member._id, { role: e.target.value })}
+                                                            className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl px-4 py-3 text-sm text-white focus:border-purple-500 focus:outline-none appearance-none cursor-pointer"
+                                                        >
+                                                            <option value="member">👤 Member</option>
+                                                            <option value="editor">✏️ Editor</option>
+                                                            <option value="admin">👑 Admin</option>
+                                                        </select>
+                                                    </div>
+                                                    
+                                                    {/* Compact Actions */}
+                                                    <div className="flex items-center gap-2">
+                                                        <button
+                                                            onClick={() => updateMemberRole(member._id, { isActive: !member.isActive })}
+                                                            className={`flex-1 py-2.5 rounded-xl text-sm font-bold transition-all duration-200 ${
+                                                                member.isActive 
+                                                                    ? 'bg-gradient-to-r from-red-500/20 to-red-600/20 hover:from-red-500/30 hover:to-red-600/30 text-red-400 border border-red-500/30 hover:border-red-400/40' 
+                                                                    : 'bg-gradient-to-r from-emerald-500/20 to-emerald-600/20 hover:from-emerald-500/30 hover:to-emerald-600/30 text-emerald-400 border border-emerald-500/30 hover:border-emerald-400/40'
+                                                            }`}
+                                                        >
+                                                            <span className="flex items-center justify-center gap-2">
+                                                                <span className="text-xs">{member.isActive ? 'Deactivate' : 'Activate'}</span>
+                                                            </span>
+                                                        </button>
+                                                        
+                                                        <button
+                                                            onClick={() => deleteMember(member._id)}
+                                                            className="bg-gradient-to-r from-red-500/20 to-red-600/20 hover:from-red-500/30 hover:to-red-600/30 text-red-400 py-2.5 px-4 rounded-xl text-sm font-bold transition-all duration-200 border border-red-500/30 hover:border-red-400/40"
+                                                        >
+                                                            <span className="flex items-center justify-center gap-2">
+                                                                <span>🗑️</span>
+                                                                <span className="text-xs">Remove</span>
+                                                            </span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+
                         {/* Additional tabs would be implemented here */}
-                        {activeTab !== 'overview' && activeTab !== 'testimonies' && activeTab !== 'contacts' && (
+                        {activeTab !== 'overview' && activeTab !== 'testimonies' && activeTab !== 'contacts' && activeTab !== 'members' && (
                             <div className="min-h-[400px] flex flex-col items-center justify-center text-center space-y-6">
                                 <Activity className="w-16 h-16 text-yellow-500/20 animate-pulse" />
                                 <div className="space-y-2">
