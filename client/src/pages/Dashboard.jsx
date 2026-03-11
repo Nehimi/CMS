@@ -423,6 +423,14 @@ const Dashboard = () => {
                         {/* --- Contacts/Interactions Tab --- */}
                         {activeTab === 'contacts' && (
                             <div className="space-y-6">
+                                {/* DEBUG: Show raw data */}
+                                <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-xl p-4">
+                                    <h4 className="text-yellow-500 font-bold mb-2">DEBUG INFO:</h4>
+                                    <p className="text-white text-sm">Loading: {contactsLoading ? 'YES' : 'NO'}</p>
+                                    <p className="text-white text-sm">Contacts Count: {contacts.length}</p>
+                                    <p className="text-white text-sm">Contacts Data: {JSON.stringify(contacts, null, 2)}</p>
+                                </div>
+                                
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-1">
                                         <h3 className="text-2xl font-black italic uppercase tracking-tight">Manage Interactions</h3>
