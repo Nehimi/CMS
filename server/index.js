@@ -133,9 +133,7 @@ app.get('/api/protected', requireAuth(), (req, res) => {
         userId: req.auth.userId
     });
 });
-app.get("/", (req, res) => {
-    res.send("Hello World!")
-})
+
 // API Routes
 app.use('/api/testimonies', testimonyRoutes);
 app.use('/api/posts', postRoutes);

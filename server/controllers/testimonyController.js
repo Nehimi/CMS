@@ -71,13 +71,14 @@ export const createTestimony = async (req, res) => {
             });
         }
 
-        const { title, content, isAnonymous, tags } = req.body;
+        const { title, content, isAnonymous, tags, image } = req.body;
 
         const testimony = await Testimony.create({
             title,
             content,
             isAnonymous,
             tags,
+            image,
             author: user._id
         });
 
@@ -100,9 +101,6 @@ export const createTestimony = async (req, res) => {
 export const updateTestimonyStatus = async (req, res) => {
     try {
         const { status } = req.body;
-
-        // Authorization check would go here (checking user role)
-        // For now, let's assume the middleware handles basic auth
 
         const testimony = await Testimony.findByIdAndUpdate(
             req.params.id,
