@@ -420,12 +420,9 @@ const Dashboard = () => {
                             </div>
                         )}
 
-                        {/* --- Testimonies Tab --- */}
                         {/* --- Contacts/Interactions Tab --- */}
                         {activeTab === 'contacts' && (
-                            <>
-                                {console.log('Rendering contacts tab, contacts:', contacts, 'loading:', contactsLoading)}
-                                <div className="space-y-6">
+                            <div className="space-y-6">
                                 <div className="flex items-center justify-between">
                                     <div className="space-y-1">
                                         <h3 className="text-2xl font-black italic uppercase tracking-tight">Manage Interactions</h3>
@@ -481,23 +478,6 @@ const Dashboard = () => {
                                     </div>
                                 </div>
 
-                                {/* Contact Analytics */}
-                                {contactStats.length > 0 && (
-                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                        {contactStats.map((stat, i) => (
-                                            <div key={i} className="bg-black/40 rounded-[32px] p-6 border border-white/5">
-                                                <h4 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-2">
-                                                    {stat._id.replace('_', ' ')}
-                                                </h4>
-                                                <p className="text-3xl font-black italic">{stat.count}</p>
-                                                <p className="text-xs text-gray-500 mt-2">
-                                                    Avg Response: {stat.avgResponseTime ? Math.round(stat.avgResponseTime / (1000 * 60 * 60)) + 'h' : 'N/A'}
-                                                </p>
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-
                                 {/* Contacts Table */}
                                 <div className="rounded-[40px] border border-white/5 overflow-hidden bg-black/40">
                                     <table className="w-full text-left">
@@ -521,13 +501,13 @@ const Dashboard = () => {
                                                 </td></tr>
                                             ) : contacts.length === 0 ? (
                                                 <tr><td colSpan="6" className="px-8 py-10 text-center text-gray-500 text-sm italic font-medium">No contacts found.</td></tr>
-                                            ) : contacts.map((contact) => (
-                                                <tr key={contact._id} className="hover:bg-white/5 transition-colors group">
+                                            ) : contacts.map((contact, index) => (
+                                                <tr key={contact._id || index} className="hover:bg-white/5 transition-colors group">
                                                     <td className="px-8 py-6">
                                                         <div>
-                                                            <p className="font-bold text-sm tracking-tight mb-1">{contact.name}</p>
-                                                            <p className="text-[10px] text-gray-400 font-medium">{contact.email}</p>
-                                                            <p className="text-[10px] text-gray-500 font-medium mt-1 line-clamp-2">{contact.subject}</p>
+                                                            <p className="font-bold text-sm tracking-tight mb-1">{contact.name || 'Unknown'}</p>
+                                                            <p className="text-[10px] text-gray-400 font-medium">{contact.email || 'No email'}</p>
+                                                            <p className="text-[10px] text-gray-500 font-medium mt-1 line-clamp-2">{contact.subject || 'No subject'}</p>
                                                         </div>
                                                     </td>
                                                     <td className="px-8 py-6">
@@ -538,7 +518,7 @@ const Dashboard = () => {
                                                             contact.category === 'partnership' ? 'bg-green-500/10 text-green-500 border-green-500/20' :
                                                             'bg-gray-500/10 text-gray-500 border-gray-500/20'
                                                         }`}>
-                                                            {contact.category.replace('_', ' ')}
+                                                            {contact.category?.replace('_', ' ') || 'general'}
                                                         </span>
                                                     </td>
                                                     <td className="px-8 py-6">
@@ -548,7 +528,7 @@ const Dashboard = () => {
                                                             contact.priority === 'medium' ? 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20' :
                                                             'bg-green-500/10 text-green-500 border-green-500/20'
                                                         }`}>
-                                                            {contact.priority}
+                                                            {contact.priority || 'medium'}
                                                         </span>
                                                     </td>
                                                     <td className="px-8 py-6">
@@ -558,11 +538,11 @@ const Dashboard = () => {
                                                             contact.status === 'responded' ? 'bg-green-500/10 text-green-500 border-green-500/20' :
                                                             'bg-gray-500/10 text-gray-500 border-gray-500/20'
                                                         }`}>
-                                                            {contact.status}
+                                                            {contact.status || 'new'}
                                                         </span>
                                                     </td>
                                                     <td className="px-8 py-6 text-xs font-medium text-gray-500">
-                                                        {new Date(contact.createdAt).toLocaleDateString()}
+                                                        {contact.createdAt ? new Date(contact.createdAt).toLocaleDateString() : 'No date'}
                                                     </td>
                                                     <td className="px-8 py-6 text-right">
                                                         <div className="flex items-center justify-end gap-2">
@@ -623,88 +603,9 @@ const Dashboard = () => {
                                     </div>
                                 )}
                             </div>
-                            </>
                         )}
 
-                        {/* Response Modal */}
-                        <AnimatePresence>
-                            {showResponseModal && selectedContact && (
-                                <motion.div
-                                    initial={{ opacity: 0 }}
-                                    animate={{ opacity: 1 }}
-                                    exit={{ opacity: 0 }}
-                                    className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6"
-                                    onClick={() => setShowResponseModal(false)}
-                                >
-                                    <motion.div
-                                        initial={{ scale: 0.95, opacity: 0 }}
-                                        animate={{ scale: 1, opacity: 1 }}
-                                        exit={{ scale: 0.95, opacity: 0 }}
-                                        className="bg-black/90 border border-white/10 rounded-[40px] p-8 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
-                                        onClick={(e) => e.stopPropagation()}
-                                    >
-                                        <div className="flex items-center justify-between mb-6">
-                                            <h3 className="text-2xl font-black italic uppercase tracking-tight">Respond to Contact</h3>
-                                            <button
-                                                onClick={() => setShowResponseModal(false)}
-                                                className="p-2 hover:bg-white/10 rounded-xl transition-all"
-                                            >
-                                                <XIcon className="w-5 h-5" />
-                                            </button>
-                                        </div>
-
-                                        <div className="space-y-6">
-                                            <div className="bg-white/5 rounded-xl p-4">
-                                                <h4 className="text-sm font-bold text-yellow-500 mb-2">Original Message</h4>
-                                                <p className="text-sm text-gray-300 mb-2"><strong>From:</strong> {selectedContact.name} ({selectedContact.email})</p>
-                                                <p className="text-sm text-gray-300 mb-2"><strong>Subject:</strong> {selectedContact.subject}</p>
-                                                <p className="text-sm text-gray-300">{selectedContact.message}</p>
-                                            </div>
-
-                                            <div>
-                                                <label className="block text-sm font-bold tracking-widest uppercase mb-2 text-gray-400">Your Response</label>
-                                                <textarea
-                                                    value={responseText}
-                                                    onChange={(e) => setResponseText(e.target.value)}
-                                                    rows={6}
-                                                    className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white placeholder-gray-500 focus:border-yellow-500 focus:outline-none resize-none"
-                                                    placeholder="Type your response here..."
-                                                />
-                                            </div>
-
-                                            <div className="flex items-center gap-3">
-                                                <input
-                                                    type="checkbox"
-                                                    id="sendEmail"
-                                                    checked={sendEmail}
-                                                    onChange={(e) => setSendEmail(e.target.checked)}
-                                                    className="w-4 h-4 rounded border-white/10 bg-white/5 text-yellow-500 focus:ring-yellow-500"
-                                                />
-                                                <label htmlFor="sendEmail" className="text-sm text-gray-300">
-                                                    Send response via email
-                                                </label>
-                                            </div>
-
-                                            <div className="flex items-center gap-4">
-                                                <button
-                                                    onClick={sendContactResponse}
-                                                    disabled={!responseText.trim()}
-                                                    className="flex-1 py-3 bg-yellow-500 hover:bg-yellow-600 text-black font-black italic uppercase text-sm tracking-[0.2em] rounded-xl transition-all disabled:opacity-50"
-                                                >
-                                                    Send Response
-                                                </button>
-                                                <button
-                                                    onClick={() => setShowResponseModal(false)}
-                                                    className="px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-black uppercase text-sm tracking-widest rounded-xl transition-all"
-                                                >
-                                                    Cancel
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </motion.div>
-                                </motion.div>
-                            )}
-                        </AnimatePresence>
+                        {/* --- Testimonies Tab --- */}
                         {activeTab === 'testimonies' && (
                             <div className="space-y-6">
                                 <div className="flex items-center justify-between">
@@ -730,10 +631,7 @@ const Dashboard = () => {
                                             ) : testimonies.map((testimony) => (
                                                 <tr key={testimony._id} className="hover:bg-white/5 transition-colors group">
                                                     <td className="px-8 py-6">
-                                                        <div 
-                                                            onClick={() => navigate(`/testimony/${testimony._id}`)}
-                                                            className="cursor-pointer"
-                                                        >
+                                                        <div>
                                                             <p className="font-bold text-sm tracking-tight mb-1">{testimony.title}</p>
                                                             <p className="text-[10px] text-gray-400 font-medium line-clamp-2 leading-relaxed">{testimony.content}</p>
                                                         </div>
@@ -748,7 +646,7 @@ const Dashboard = () => {
                                                                 )}
                                                             </div>
                                                             <div>
-                                                                <p className="text-xs font-bold">{testimony.isAnonymous ? "ግለሰብ (Anonymous)" : `${testimony.author?.firstName || 'Unknown'} ${testimony.author?.lastName || ''}`}</p>
+                                                                <p className="text-xs font-bold">{testimony.isAnonymous ? "Anonymous" : `${testimony.author?.firstName || 'Unknown'} ${testimony.author?.lastName || ''}`}</p>
                                                                 <p className="text-[9px] text-gray-500 uppercase tracking-widest">{testimony.category}</p>
                                                             </div>
                                                         </div>
@@ -799,7 +697,7 @@ const Dashboard = () => {
                         )}
 
                         {/* Additional tabs would be implemented here */}
-                        {activeTab !== 'overview' && activeTab !== 'testimonies' && (
+                        {activeTab !== 'overview' && activeTab !== 'testimonies' && activeTab !== 'contacts' && (
                             <div className="min-h-[400px] flex flex-col items-center justify-center text-center space-y-6">
                                 <Activity className="w-16 h-16 text-yellow-500/20 animate-pulse" />
                                 <div className="space-y-2">
@@ -812,6 +710,86 @@ const Dashboard = () => {
                     </div>
                 </main>
             </div>
+
+            {/* Response Modal */}
+            <AnimatePresence>
+                {showResponseModal && selectedContact && (
+                    <motion.div
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-6"
+                        onClick={() => setShowResponseModal(false)}
+                    >
+                        <motion.div
+                            initial={{ scale: 0.95, opacity: 0 }}
+                            animate={{ scale: 1, opacity: 1 }}
+                            exit={{ scale: 0.95, opacity: 0 }}
+                            className="bg-black/90 border border-white/10 rounded-[40px] p-8 max-w-2xl w-full max-h-[80vh] overflow-y-auto"
+                            onClick={(e) => e.stopPropagation()}
+                        >
+                            <div className="flex items-center justify-between mb-6">
+                                <h3 className="text-2xl font-black italic uppercase tracking-tight">Respond to Contact</h3>
+                                <button
+                                    onClick={() => setShowResponseModal(false)}
+                                    className="p-2 hover:bg-white/10 rounded-xl transition-all"
+                                >
+                                    <XIcon className="w-5 h-5" />
+                                </button>
+                            </div>
+
+                            <div className="space-y-6">
+                                <div className="bg-white/5 rounded-xl p-4">
+                                    <h4 className="text-sm font-bold text-yellow-500 mb-2">Original Message</h4>
+                                    <p className="text-sm text-gray-300 mb-2"><strong>From:</strong> {selectedContact.name} ({selectedContact.email})</p>
+                                    <p className="text-sm text-gray-300 mb-2"><strong>Subject:</strong> {selectedContact.subject}</p>
+                                    <p className="text-sm text-gray-300">{selectedContact.message}</p>
+                                </div>
+
+                                <div>
+                                    <label className="block text-sm font-bold tracking-widest uppercase mb-2 text-gray-400">Your Response</label>
+                                    <textarea
+                                        value={responseText}
+                                        onChange={(e) => setResponseText(e.target.value)}
+                                        rows={6}
+                                        className="w-full bg-white/5 border border-white/10 rounded-xl p-4 text-white placeholder-gray-500 focus:border-yellow-500 focus:outline-none resize-none"
+                                        placeholder="Type your response here..."
+                                    />
+                                </div>
+
+                                <div className="flex items-center gap-3">
+                                    <input
+                                        type="checkbox"
+                                        id="sendEmail"
+                                        checked={sendEmail}
+                                        onChange={(e) => setSendEmail(e.target.checked)}
+                                        className="w-4 h-4 rounded border-white/10 bg-white/5 text-yellow-500 focus:ring-yellow-500"
+                                    />
+                                    <label htmlFor="sendEmail" className="text-sm text-gray-300">
+                                        Send response via email
+                                    </label>
+                                </div>
+
+                                <div className="flex items-center gap-4">
+                                    <button
+                                        onClick={sendContactResponse}
+                                        disabled={!responseText.trim()}
+                                        className="flex-1 py-3 bg-yellow-500 hover:bg-yellow-600 text-black font-black italic uppercase text-sm tracking-[0.2em] rounded-xl transition-all disabled:opacity-50"
+                                    >
+                                        Send Response
+                                    </button>
+                                    <button
+                                        onClick={() => setShowResponseModal(false)}
+                                        className="px-6 py-3 bg-white/5 hover:bg-white/10 text-white font-black uppercase text-sm tracking-widest rounded-xl transition-all"
+                                    >
+                                        Cancel
+                                    </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </motion.div>
+                )}
+            </AnimatePresence>
         </div>
     );
 };
