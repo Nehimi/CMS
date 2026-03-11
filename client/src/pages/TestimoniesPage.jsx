@@ -476,7 +476,7 @@ const TestimoniesPage = () => {
                                  </div>
 
                                  <button
-                                    disabled={isSubmitting || !isSignedIn}
+                                    disabled={isSubmitting}
                                     onClick={async () => {
                                        // if (!isSignedIn) return alert("እባክዎ መጀመሪያ ይግቡ (Please sign in first)") // Disabled for TESTING
                                        if (!formData.title || !formData.content) return alert("እባክዎ ሁሉንም መረጃዎች ይሙሉ")
