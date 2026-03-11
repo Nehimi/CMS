@@ -12,6 +12,10 @@ const contactSchema = new mongoose.Schema({
         trim: true,
         lowercase: true
     },
+    phone: {
+        type: String,
+        trim: true
+    },
     subject: {
         type: String,
         required: true,
@@ -21,22 +25,12 @@ const contactSchema = new mongoose.Schema({
         type: String,
         required: true
     },
-    category: {
-        type: String,
-        enum: ['general', 'prayer_request', 'feedback', 'support', 'partnership', 'other'],
-        default: 'general'
-    },
-    status: {
+            status: {
         type: String,
         enum: ['new', 'read', 'responded', 'archived'],
         default: 'new'
     },
-    priority: {
-        type: String,
-        enum: ['low', 'medium', 'high', 'urgent'],
-        default: 'medium'
-    },
-    assignedTo: {
+        assignedTo: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'
     },

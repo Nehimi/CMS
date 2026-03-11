@@ -2,7 +2,7 @@ import Contact from '../models/Contact.js';
 
 export const createContact = async (req, res) => {
     try {
-        const { name, email, subject, message, category = 'general', priority = 'medium' } = req.body;
+        const { name, email, phone, subject, message } = req.body;
 
         if (!name || !email || !subject || !message) {
             return res.status(400).json({
@@ -14,10 +14,9 @@ export const createContact = async (req, res) => {
         const newContact = await Contact.create({
             name,
             email,
+            phone,
             subject,
-            message,
-            category,
-            priority
+            message
         });
 
         res.status(201).json({
@@ -173,9 +172,8 @@ export const addContactResponse = async (req, res) => {
             message,
             respondedBy: userId,
             respondedAt: new Date(),
-            emailSent: sendEmail
         };
-        
+
         contact.status = 'responded';
         await contact.save();
 
@@ -259,6 +257,38 @@ export const deleteContact = async (req, res) => {
         res.status(500).json({
             success: false,
             message: error.message
+        });
+    }
+};
+
+
+export const markContactsAsSeen = async (req, res) => {
+    try {
+        const { contactIds } = req.body;
+        
+        if (!contactIds || !Array.isArray(contactIds) || contactIds.length === 0) {
+            return res.status(400).json({
+                success: false,
+                message: 'Please provide valid contact IDs'
+            });
+        }
+
+        const result = await Contact.updateMany(
+            { _id: { $in: contactIds } },
+            { status: 'read' },
+            { runValidators: false }
+        );
+
+        res.status(200).json({
+            success: true,
+            message: `${result.modifiedCount} contacts marked as seen`,
+            data: result
+        });
+    } catch (error) {
+        console.error('Mark as seen error:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Server error'
         });
     }
 };

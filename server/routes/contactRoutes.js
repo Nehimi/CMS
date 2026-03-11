@@ -2,10 +2,8 @@ import express from 'express';
 import { 
     createContact, 
     getContacts, 
-    updateContactStatus, 
-    addContactResponse, 
-    addContactNote, 
-    deleteContact 
+    deleteContact,
+    markContactsAsSeen
 } from '../controllers/contactController.js';
 import { requireAuth } from '@clerk/express';
 import { hasAdminAccess } from '../middleware/roleMiddleware.js';
@@ -17,9 +15,8 @@ router.post('/', createContact);
 
 // Admin routes - temporarily open for testing
 router.get('/', getContacts);
-router.patch('/:id/status', requireAuth(), hasAdminAccess, updateContactStatus);
-router.post('/:id/response', requireAuth(), hasAdminAccess, addContactResponse);
-router.post('/:id/notes', requireAuth(), hasAdminAccess, addContactNote);
-router.delete('/:id', requireAuth(), hasAdminAccess, deleteContact);
+router.post('/', createContact);
+router.patch('/mark-seen', markContactsAsSeen);
+router.delete('/:id', deleteContact);
 
 export default router;

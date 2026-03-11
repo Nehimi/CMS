@@ -7,7 +7,7 @@ import Footer from '../components/Footer'
 const ContactPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
+  const [formData, setFormData] = useState({ name: '', email: '', phone: '', subject: '', message: '' })
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -24,7 +24,7 @@ const ContactPage = () => {
       const result = await response.json()
       if (result.success) {
         alert("መልእክትዎ በተሳካ ሁኔታ ተልኳል! እናመሰግናለን። (Message sent successfully!)")
-        setFormData({ name: '', email: '', subject: '', message: '' })
+        setFormData({ name: '', email: '', phone: '', subject: '', message: '' })
       } else {
         alert("ስህተት አጋጥሟል: " + result.message)
       }
@@ -148,6 +148,17 @@ const ContactPage = () => {
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-2xl p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all"
                   placeholder="ሙሉ ስምዎን ያስገቡ"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-bold tracking-widest uppercase mb-2 text-gray-500">ስልክ / Phone (Optional)</label>
+                <input
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-2xl p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all"
+                  placeholder="+251 9XX XXX XXX"
                 />
               </div>
 
