@@ -59,7 +59,15 @@ export const getTestimony = async (req, res) => {
 export const createTestimony = async (req, res) => {
     try {
         // Clerk ID comes from req.auth.userId (clerkMiddleware)
-        const clerkId = req.auth.userId;
+        const clerkId = req.auth?.userId || req.auth?.claims?.sub;
+
+        if (!clerkId) {
+            console.error('[Auth Error] No Clerk ID found in request auth:', req.auth);
+            return res.status(401).json({
+                success: false,
+                message: 'Unauthorized: No valid Clerk user ID found'
+            });
+        }
 
         // Find our MongoDB user
         let user = await User.findOne({ clerkUserId: clerkId });
