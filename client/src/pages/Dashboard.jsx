@@ -17,7 +17,11 @@ import {
     ChevronRight,
     ArrowUpRight,
     Layers,
-    Activity
+    Activity,
+    Trash2,
+    Check,
+    X as XIcon,
+    User
 } from 'lucide-react';
 import { useAuth } from '@clerk/clerk-react';
 import Navbar from '../components/Navbar';
@@ -25,6 +29,7 @@ import Navbar from '../components/Navbar';
 const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('overview');
     const [stats, setStats] = useState(null);
+    const [testimonies, setTestimonies] = useState([]);
     const [loading, setLoading] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const { getToken } = useAuth();
@@ -47,8 +52,74 @@ const Dashboard = () => {
                 setLoading(false);
             }
         };
+
+        const fetchTestimonies = async () => {
+            try {
+                const token = await getToken();
+                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+                const res = await fetch(`${API_BASE}/api/testimonies/admin/all`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    setTestimonies(data.data);
+                }
+            } catch (err) {
+                console.error("Failed to fetch testimonies", err);
+            }
+        };
+
         fetchStats();
+        fetchTestimonies();
     }, [getToken]);
+
+    const updateTestimonyStatus = async (id, newStatus) => {
+        try {
+            const token = await getToken();
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+            const res = await fetch(`${API_BASE}/api/testimonies/${id}/status`, {
+                method: 'PATCH',
+                headers: {
+                    'Authorization': `Bearer ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const data = await res.json();
+            if (data.success) {
+                setTestimonies(testimonies.map(t => t._id === id ? { ...t, status: newStatus } : t));
+                setStats(prev => ({
+                    ...prev,
+                    stats: {
+                        ...prev.stats,
+                        pendingTestimonies: newStatus === 'approved' || newStatus === 'rejected'
+                            ? prev.stats.pendingTestimonies - 1
+                            : prev.stats.pendingTestimonies
+                    }
+                }));
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    };
+
+    const deleteTestimony = async (id) => {
+        if (!window.confirm("Are you sure you want to permanently delete this testimony?")) return;
+        try {
+            const token = await getToken();
+            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+            const res = await fetch(`${API_BASE}/api/testimonies/${id}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${token}` }
+            });
+            const data = await res.json();
+            if (data.success) {
+                setTestimonies(testimonies.filter(t => t._id !== id));
+            }
+        } catch (err) {
+            console.error(err);
+        }
+    };
 
     const sidebarItems = [
         { id: 'overview', label: 'Overview', icon: LayoutDashboard },
@@ -226,8 +297,97 @@ const Dashboard = () => {
                             </div>
                         )}
 
+                        {/* --- Testimonies Tab --- */}
+                        {activeTab === 'testimonies' && (
+                            <div className="space-y-6">
+                                <div className="flex items-center justify-between">
+                                    <div className="space-y-1">
+                                        <h3 className="text-2xl font-black italic uppercase tracking-tight">Manage Testimonies</h3>
+                                        <p className="text-xs text-gray-500 font-medium">Review, approve, or reject user testimonies.</p>
+                                    </div>
+                                </div>
+
+                                <div className="rounded-[40px] border border-white/5 overflow-hidden bg-black/40">
+                                    <table className="w-full text-left">
+                                        <thead className="bg-white/5 border-b border-white/5">
+                                            <tr>
+                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 w-1/3">Content</th>
+                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Author</th>
+                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Status</th>
+                                                <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500 text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-white/5">
+                                            {testimonies.length === 0 ? (
+                                                <tr><td colSpan="4" className="px-8 py-10 text-center text-gray-500 text-sm italic font-medium">No testimonies found.</td></tr>
+                                            ) : testimonies.map((testimony) => (
+                                                <tr key={testimony._id} className="hover:bg-white/5 transition-colors group">
+                                                    <td className="px-8 py-6">
+                                                        <p className="font-bold text-sm tracking-tight mb-1">{testimony.title}</p>
+                                                        <p className="text-[10px] text-gray-400 font-medium line-clamp-2 leading-relaxed">{testimony.content}</p>
+                                                    </td>
+                                                    <td className="px-8 py-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <div className="w-8 h-8 rounded-full bg-indigo-500/20 flex items-center justify-center overflow-hidden">
+                                                                {testimony.author?.profileImageUrl ? (
+                                                                    <img src={testimony.author.profileImageUrl} alt="Author" className="w-full h-full object-cover" />
+                                                                ) : (
+                                                                    <User className="w-4 h-4 text-indigo-400" />
+                                                                )}
+                                                            </div>
+                                                            <div>
+                                                                <p className="text-xs font-bold">{testimony.isAnonymous ? "ግለሰብ (Anonymous)" : `${testimony.author?.firstName || 'Unknown'} ${testimony.author?.lastName || ''}`}</p>
+                                                                <p className="text-[9px] text-gray-500 uppercase tracking-widest">{testimony.category}</p>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td className="px-8 py-6">
+                                                        <span className={`text-[9px] font-black uppercase tracking-widest px-3 py-1 rounded-full border ${testimony.status === 'pending' ? 'bg-yellow-500/10 text-yellow-500 border-yellow-500/20' :
+                                                            testimony.status === 'approved' ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' :
+                                                                'bg-red-500/10 text-red-500 border-red-500/20'
+                                                            }`}>
+                                                            {testimony.status}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-8 py-6 text-right">
+                                                        <div className="flex items-center justify-end gap-2">
+                                                            {testimony.status !== 'approved' && (
+                                                                <button
+                                                                    title="Approve"
+                                                                    onClick={() => updateTestimonyStatus(testimony._id, 'approved')}
+                                                                    className="p-2 border border-emerald-500/20 text-emerald-500 hover:bg-emerald-500/10 rounded-xl transition-all"
+                                                                >
+                                                                    <Check className="w-4 h-4" />
+                                                                </button>
+                                                            )}
+                                                            {testimony.status !== 'rejected' && (
+                                                                <button
+                                                                    title="Reject"
+                                                                    onClick={() => updateTestimonyStatus(testimony._id, 'rejected')}
+                                                                    className="p-2 border border-orange-500/20 text-orange-500 hover:bg-orange-500/10 rounded-xl transition-all"
+                                                                >
+                                                                    <XIcon className="w-4 h-4" />
+                                                                </button>
+                                                            )}
+                                                            <button
+                                                                title="Delete"
+                                                                onClick={() => deleteTestimony(testimony._id)}
+                                                                className="p-2 border border-red-500/20 text-red-500 hover:bg-red-500/10 rounded-xl transition-all"
+                                                            >
+                                                                <Trash2 className="w-4 h-4" />
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
                         {/* Additional tabs would be implemented here */}
-                        {activeTab !== 'overview' && (
+                        {activeTab !== 'overview' && activeTab !== 'testimonies' && (
                             <div className="min-h-[400px] flex flex-col items-center justify-center text-center space-y-6">
                                 <Activity className="w-16 h-16 text-yellow-500/20 animate-pulse" />
                                 <div className="space-y-2">

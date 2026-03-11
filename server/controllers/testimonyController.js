@@ -129,3 +129,51 @@ export const updateTestimonyStatus = async (req, res) => {
         });
     }
 };
+
+// @desc    Get ALL testimonies (Admin only)
+// @route   GET /api/testimonies/admin/all
+// @access  Private (Admin)
+export const getAllAdminTestimonies = async (req, res) => {
+    try {
+        const testimonies = await Testimony.find()
+            .populate('author', 'firstName lastName profileImageUrl')
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            count: testimonies.length,
+            data: testimonies
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+// @desc    Delete a testimony
+// @route   DELETE /api/testimonies/:id
+// @access  Private (Admin)
+export const deleteTestimony = async (req, res) => {
+    try {
+        const testimony = await Testimony.findByIdAndDelete(req.params.id);
+
+        if (!testimony) {
+            return res.status(404).json({
+                success: false,
+                message: 'Testimony not found'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            data: {}
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
