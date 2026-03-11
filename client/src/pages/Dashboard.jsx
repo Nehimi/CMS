@@ -38,7 +38,7 @@ const Dashboard = () => {
         const fetchStats = async () => {
             try {
                 const token = await getToken();
-                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+                const API_BASE = 'http://localhost:5000';
                 const res = await fetch(`${API_BASE}/api/admin/stats`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -56,7 +56,7 @@ const Dashboard = () => {
         const fetchTestimonies = async () => {
             try {
                 const token = await getToken();
-                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+                const API_BASE = 'http://localhost:5000';
                 const res = await fetch(`${API_BASE}/api/testimonies/admin/all`, {
                     headers: { 'Authorization': `Bearer ${token}` }
                 });
@@ -76,7 +76,7 @@ const Dashboard = () => {
     const updateTestimonyStatus = async (id, newStatus) => {
         try {
             const token = await getToken();
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+            const API_BASE = 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/testimonies/${id}/status`, {
                 method: 'PATCH',
                 headers: {
@@ -107,7 +107,7 @@ const Dashboard = () => {
         if (!window.confirm("Are you sure you want to permanently delete this testimony?")) return;
         try {
             const token = await getToken();
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+            const API_BASE = 'http://localhost:5000';
             const res = await fetch(`${API_BASE}/api/testimonies/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
