@@ -29,6 +29,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             { name: 'አገልግሎቶች', path: '/services', type: 'link' },
             { name: 'ዜና', path: '/news', type: 'link' },
             { name: 'ኩነቶች', path: '/events', type: 'link' },
+            { name: 'ምስክርነቶች', path: '/testimonies', type: 'link' },
             { name: 'ያግኙን', path: '/contact', type: 'link' }
           ].map((item, i) => (
             item.type === 'link' ? (
@@ -108,6 +109,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                   { name: 'አገልግሎቶች', path: '/services', type: 'link' },
                   { name: 'ዜና', path: '/news', type: 'link' },
                   { name: 'ኩነቶች', path: '/events', type: 'link' },
+                  { name: 'ምስክርነቶች', path: '/testimonies', type: 'link' },
                   { name: 'ያግኙን', path: '/contact', type: 'link' }
                 ].map((item, i) => (
                   item.type === 'link' ? (
