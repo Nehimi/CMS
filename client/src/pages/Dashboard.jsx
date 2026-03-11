@@ -32,6 +32,7 @@ const Dashboard = () => {
     const [testimonies, setTestimonies] = useState([]);
     const [contacts, setContacts] = useState([]);
     const [contactStats, setContactStats] = useState([]);
+    const [contactsLoading, setContactsLoading] = useState(false);
     const [loading, setLoading] = useState(true);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const [selectedContact, setSelectedContact] = useState(null);
@@ -82,6 +83,7 @@ const Dashboard = () => {
         };
 
         const fetchContacts = async () => {
+            setContactsLoading(true);
             try {
                 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
                 const queryParams = new URLSearchParams({
@@ -114,6 +116,8 @@ const Dashboard = () => {
                 }
             } catch (err) {
                 console.error("Failed to fetch contacts", err);
+            } finally {
+                setContactsLoading(false);
             }
         };
 
@@ -506,7 +510,14 @@ const Dashboard = () => {
                                             </tr>
                                         </thead>
                                         <tbody className="divide-y divide-white/5">
-                                            {console.log('About to render contacts, length:', contacts.length) || contacts.length === 0 ? (
+                                            {contactsLoading ? (
+                                                <tr><td colSpan="6" className="px-8 py-10 text-center text-gray-500 text-sm italic font-medium">
+                                                    <div className="flex items-center justify-center gap-2">
+                                                        <div className="w-4 h-4 border-2 border-yellow-500 border-t-transparent rounded-full animate-spin" />
+                                                        Loading contacts...
+                                                    </div>
+                                                </td></tr>
+                                            ) : contacts.length === 0 ? (
                                                 <tr><td colSpan="6" className="px-8 py-10 text-center text-gray-500 text-sm italic font-medium">No contacts found.</td></tr>
                                             ) : contacts.map((contact) => (
                                                 <tr key={contact._id} className="hover:bg-white/5 transition-colors group">
