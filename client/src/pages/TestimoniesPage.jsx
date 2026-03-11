@@ -75,7 +75,7 @@ const TestimoniesPage = () => {
    const [loading, setLoading] = useState(true)
    const [error, setError] = useState(null)
 
-   const { user, isSignedIn } = useUser()
+   const { user } = useUser()
 
    // Form State
    const [formData, setFormData] = useState({
@@ -448,21 +448,24 @@ const TestimoniesPage = () => {
                                  </div>
 
                                  <button
-                                    disabled={isSubmitting || !isSignedIn}
+                                    disabled={isSubmitting}
                                     onClick={async () => {
-                                       if (!isSignedIn) return alert("እባክዎ መጀመሪያ ይግቡ (Please sign in first)")
-                                       if (!formData.title || !formData.content) return alert("እባክዎ ሁሉንም መረጃዎች ይሙሉ")
-
                                        setIsSubmitting(true)
                                        try {
-                                          const token = await getToken(); // Dynamic token from hook
-                                          const API_BASE = 'https://alpha-cms-server.vercel.app'; // Fallback to your production server URL
+                                          let token = null;
+                                          try {
+                                             token = await getToken();
+                                          } catch (e) {
+                                             console.log("No token available, proceeding as guest");
+                                          }
+
+                                          const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
 
                                           const response = await fetch(`${API_BASE}/api/testimonies`, {
                                              method: 'POST',
                                              headers: {
                                                 'Content-Type': 'application/json',
-                                                'Authorization': `Bearer ${token}`
+                                                ...(token && { 'Authorization': `Bearer ${token}` })
                                              },
                                              body: JSON.stringify({
                                                 ...formData,
