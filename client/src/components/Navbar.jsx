@@ -1,12 +1,36 @@
-import React from 'react'
-import { ShieldCheck, Menu, X, UserPlus, Heart as HeaderHeart, Sun, Moon } from 'lucide-react'
+import React, { useState, useEffect } from 'react'
+import { ShieldCheck, Menu, X, UserPlus, Heart as HeaderHeart, Sun, Moon, LayoutDashboard } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
-import { SignedIn, SignedOut, UserButton } from '@clerk/clerk-react'
+import { SignedIn, SignedOut, UserButton, useUser, useAuth } from '@clerk/clerk-react'
 
 const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
   const { theme, toggleTheme } = useTheme();
+  const { user, isSignedIn } = useUser();
+  const { getToken } = useAuth();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    const checkRole = async () => {
+      if (isSignedIn) {
+        try {
+          const token = await getToken();
+          const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+          const res = await fetch(`${API_BASE}/api/users/me`, {
+            headers: { 'Authorization': `Bearer ${token}` }
+          });
+          const data = await res.json();
+          if (data.success && (data.user.role === 'admin' || data.user.role === 'editor')) {
+            setIsAdmin(true);
+          }
+        } catch (err) {
+          console.error("Role check failed", err);
+        }
+      }
+    };
+    checkRole();
+  }, [isSignedIn, getToken]);
 
   return (
     <nav className="fixed top-0 w-full z-[100] border-b border-gray-100 dark:border-white/5 bg-white/70 dark:bg-black/70 backdrop-blur-3xl transition-colors duration-300">
@@ -54,6 +78,16 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             <HeaderHeart className="w-4 h-4 fill-current group-hover:scale-125 transition-transform" />
             ለመርዳት
           </Link>
+
+          {isAdmin && (
+            <Link
+              to="/admin"
+              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 border border-indigo-100 dark:border-indigo-900/30 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 dark:hover:text-white transition-all duration-300 group"
+            >
+              <LayoutDashboard className="w-4 h-4" />
+              ዳሽቦርድ
+            </Link>
+          )}
 
           <div className="h-4 w-px bg-gray-200 dark:bg-white/10 mx-2" />
           <div className="flex items-center gap-4">
@@ -165,6 +199,16 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                 >
                   <HeaderHeart className="w-6 h-6 fill-current" /> በገንዘብ ለመርዳት
                 </Link>
+
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="text-xl font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest text-left flex items-center gap-3"
+                  >
+                    <LayoutDashboard className="w-6 h-6" /> ዳሽቦርድ (Admin)
+                  </Link>
+                )}
 
                 <div className="mt-4">
                   <SignedOut>

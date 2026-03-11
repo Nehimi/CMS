@@ -10,6 +10,8 @@ import testimonyRoutes from './routes/testimonyRoutes.js';
 import postRoutes from './routes/postRoutes.js';
 import transactionRoutes from './routes/transactionRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
+import adminRoutes from './routes/adminRoutes.js';
+import userRoutes from './routes/userRoutes.js';
 
 // Connect to MongoDB
 let isConnected = false;
@@ -141,6 +143,8 @@ app.use('/api/testimonies', testimonyRoutes);
 app.use('/api/posts', postRoutes);
 app.use('/api/transactions', transactionRoutes);
 app.use('/api/contacts', contactRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/users', userRoutes);
 
 const PORT = process.env.PORT || 5000;
 

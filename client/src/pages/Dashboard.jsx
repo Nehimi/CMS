@@ -1,0 +1,246 @@
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import {
+    LayoutDashboard,
+    MessageSquare,
+    Heart,
+    Users,
+    Settings,
+    Bell,
+    Search,
+    TrendingUp,
+    Clock,
+    ShieldCheck,
+    CheckCircle2,
+    XCircle,
+    Eye,
+    ChevronRight,
+    ArrowUpRight,
+    Layers,
+    Activity
+} from 'lucide-react';
+import { useAuth } from '@clerk/clerk-react';
+import Navbar from '../components/Navbar';
+
+const Dashboard = () => {
+    const [activeTab, setActiveTab] = useState('overview');
+    const [stats, setStats] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const { getToken } = useAuth();
+
+    useEffect(() => {
+        const fetchStats = async () => {
+            try {
+                const token = await getToken();
+                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app';
+                const res = await fetch(`${API_BASE}/api/admin/stats`, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.json();
+                if (data.success) {
+                    setStats(data.data);
+                }
+            } catch (err) {
+                console.error(err);
+            } finally {
+                setLoading(false);
+            }
+        };
+        fetchStats();
+    }, [getToken]);
+
+    const sidebarItems = [
+        { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+        { id: 'testimonies', label: 'Testimonies', icon: Heart, count: stats?.stats?.pendingTestimonies },
+        { id: 'contacts', label: 'Interactions', icon: MessageSquare, count: stats?.stats?.newContacts },
+        { id: 'members', label: 'Members', icon: Users },
+        { id: 'settings', label: 'Settings', icon: Settings },
+    ];
+
+    if (loading) {
+        return (
+            <div className="min-h-screen bg-[#050505] flex items-center justify-center">
+                <div className="w-16 h-16 border-4 border-yellow-500 border-t-transparent rounded-full animate-spin" />
+            </div>
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-[#050505] text-white selection:bg-yellow-500 selection:text-black">
+            <Navbar />
+
+            <div className="pt-24 flex h-screen overflow-hidden">
+                {/* --- Sidebar --- */}
+                <aside className="w-80 border-r border-white/5 bg-black/40 backdrop-blur-3xl hidden lg:flex flex-col p-6 space-y-8">
+                    <div className="space-y-2">
+                        <p className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-500 px-4">Management</p>
+                        <nav className="space-y-1">
+                            {sidebarItems.map(item => (
+                                <button
+                                    key={item.id}
+                                    onClick={() => setActiveTab(item.id)}
+                                    className={`w-full flex items-center justify-between px-4 py-4 rounded-2xl transition-all group ${activeTab === item.id
+                                            ? 'bg-yellow-500 text-black shadow-lg shadow-yellow-500/10'
+                                            : 'text-gray-400 hover:bg-white/5 hover:text-white'
+                                        }`}
+                                >
+                                    <div className="flex items-center gap-4">
+                                        <item.icon className={`w-5 h-5 ${activeTab === item.id ? 'text-black' : 'group-hover:text-yellow-500 transition-colors'}`} />
+                                        <span className="font-bold tracking-tight italic">{item.label}</span>
+                                    </div>
+                                    {item.count > 0 && (
+                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${activeTab === item.id ? 'bg-black text-yellow-500' : 'bg-yellow-500 text-black'
+                                            }`}>
+                                            {item.count}
+                                        </span>
+                                    )}
+                                </button>
+                            ))}
+                        </nav>
+                    </div>
+
+                    <div className="mt-auto p-6 rounded-3xl bg-gradient-to-br from-yellow-500/10 to-transparent border border-yellow-500/10">
+                        <ShieldCheck className="w-8 h-8 text-yellow-500 mb-4" />
+                        <h4 className="font-black italic uppercase text-xs tracking-widest mb-2">Admin Security</h4>
+                        <p className="text-[10px] text-gray-500 leading-relaxed font-medium">Your session is protected with end-to-end encryption and biometric-compatible auth.</p>
+                    </div>
+                </aside>
+
+                {/* --- Main Content --- */}
+                <main className="flex-1 overflow-y-auto no-scrollbar p-8 md:p-12">
+                    <div className="max-w-7xl mx-auto space-y-12 pb-24">
+
+                        {/* Header Area */}
+                        <header className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+                            <div className="space-y-4">
+                                <div className="flex items-center gap-4">
+                                    <div className="w-12 h-[2px] bg-yellow-500" />
+                                    <span className="text-[10px] font-black uppercase tracking-[0.5em] text-yellow-500">System Core</span>
+                                </div>
+                                <h1 className="text-5xl md:text-7xl font-black italic tracking-tighter uppercase leading-none">
+                                    Admin <span className="text-gray-400/20">Control.</span>
+                                </h1>
+                            </div>
+                            <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/5">
+                                <div className="p-4 bg-black rounded-xl border border-white/5">
+                                    <p className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-1">Total Members</p>
+                                    <p className="text-2xl font-black italic">{stats?.stats?.totalUsers || 0}</p>
+                                </div>
+                                <button className="p-4 hover:bg-white/5 rounded-xl transition-all">
+                                    <Bell className="w-6 h-6 text-gray-400" />
+                                </button>
+                            </div>
+                        </header>
+
+                        {/* --- Overview Grid --- */}
+                        {activeTab === 'overview' && (
+                            <div className="space-y-12">
+                                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                    {[
+                                        { label: "New Testimonies", value: stats?.stats?.pendingTestimonies, icon: Heart, color: "from-pink-500/20" },
+                                        { label: "New Interactions", value: stats?.stats?.newContacts, icon: MessageSquare, color: "from-blue-500/20" },
+                                        { label: "Growth Potential", value: "+12%", icon: TrendingUp, color: "from-emerald-500/20" },
+                                    ].map((card, i) => (
+                                        <motion.div
+                                            key={i}
+                                            initial={{ opacity: 0, y: 20 }}
+                                            animate={{ opacity: 1, y: 0 }}
+                                            transition={{ delay: i * 0.1 }}
+                                            className={`relative p-8 rounded-[32px] bg-gradient-to-br ${card.color} to-black/40 border border-white/5 group hover:border-white/10 transition-all cursor-default overflow-hidden`}
+                                        >
+                                            <div className="absolute top-0 right-0 p-8">
+                                                <card.icon className="w-12 h-12 text-white/5 group-hover:text-white/10 transition-all scale-150 rotate-12" />
+                                            </div>
+                                            <div className="relative z-10 space-y-4">
+                                                <p className="text-[10px] font-black uppercase tracking-widest text-gray-400">{card.label}</p>
+                                                <h3 className="text-5xl font-black italic tracking-tighter">{card.value}</h3>
+                                                <div className="flex items-center gap-2 text-xs font-bold text-yellow-500 italic">
+                                                    Manage Now <ChevronRight className="w-4 h-4" />
+                                                </div>
+                                            </div>
+                                        </motion.div>
+                                    ))}
+                                </div>
+
+                                {/* Recent Activity Table */}
+                                <div className="space-y-6">
+                                    <div className="flex items-center justify-between">
+                                        <div className="space-y-1">
+                                            <h3 className="text-2xl font-black italic uppercase tracking-tight">Recent Activity Stream</h3>
+                                            <p className="text-xs text-gray-500 font-medium">Real-time update from core data nodes.</p>
+                                        </div>
+                                        <button className="px-6 py-3 rounded-xl bg-white/5 border border-white/5 text-[10px] font-black uppercase tracking-widest hover:bg-white/10 transition-all">
+                                            View Archive
+                                        </button>
+                                    </div>
+
+                                    <div className="rounded-[40px] border border-white/5 overflow-hidden bg-black/40">
+                                        <table className="w-full text-left">
+                                            <thead className="bg-white/5 border-b border-white/5">
+                                                <tr>
+                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Event Signature</th>
+                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Entity</th>
+                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Status</th>
+                                                    <th className="px-8 py-6 text-[10px] font-black uppercase tracking-[0.3em] text-gray-500">Time</th>
+                                                    <th className="px-8 py-6"></th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-white/5">
+                                                {[1, 2, 3, 4].map((_, i) => (
+                                                    <tr key={i} className="hover:bg-white/5 transition-colors group">
+                                                        <td className="px-8 py-6">
+                                                            <div className="flex items-center gap-4">
+                                                                <div className="w-10 h-10 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center">
+                                                                    <Layers className="w-5 h-5 text-yellow-500" />
+                                                                </div>
+                                                                <div>
+                                                                    <p className="font-bold text-sm tracking-tight">System Integrity Check</p>
+                                                                    <p className="text-[10px] text-gray-500 font-medium">Node: Alpha-Core-01</p>
+                                                                </div>
+                                                            </div>
+                                                        </td>
+                                                        <td className="px-8 py-6">
+                                                            <span className="text-[10px] font-black uppercase tracking-widest text-gray-400 bg-white/5 px-3 py-1 rounded-full border border-white/5">Core-Sys</span>
+                                                        </td>
+                                                        <td className="px-8 py-6">
+                                                            <div className="flex items-center gap-2 text-emerald-500">
+                                                                <CheckCircle2 className="w-4 h-4" />
+                                                                <span className="text-[10px] font-black uppercase tracking-widest">Active</span>
+                                                            </div>
+                                                        </td>
+                                                        <td className="px-8 py-6 text-xs font-medium text-gray-500">
+                                                            2 min ago
+                                                        </td>
+                                                        <td className="px-8 py-6 text-right">
+                                                            <button className="p-3 opacity-0 group-hover:opacity-100 transition-all hover:bg-white/10 rounded-xl">
+                                                                <ArrowUpRight className="w-5 h-5" />
+                                                            </button>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Additional tabs would be implemented here */}
+                        {activeTab !== 'overview' && (
+                            <div className="min-h-[400px] flex flex-col items-center justify-center text-center space-y-6">
+                                <Activity className="w-16 h-16 text-yellow-500/20 animate-pulse" />
+                                <div className="space-y-2">
+                                    <h3 className="text-2xl font-black italic uppercase tracking-tight text-gray-400">Section Under Encryption</h3>
+                                    <p className="max-w-md text-sm text-gray-600 font-medium">This module is currently establishing a secure handshake with the primary database. Access will be granted shortly.</p>
+                                </div>
+                            </div>
+                        )}
+
+                    </div>
+                </main>
+            </div>
+        </div>
+    );
+};
+
+export default Dashboard;

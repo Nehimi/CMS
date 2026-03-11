@@ -20,7 +20,8 @@ import PrivacyPolicyPage from './pages/PrivacyPolicyPage'
 import TermsOfServicePage from './pages/TermsOfServicePage'
 import CookiesPolicyPage from './pages/CookiesPolicyPage'
 import ContactPage from './pages/ContactPage'
-import VerifyEmailPage from './pages/VerifyEmailPage'
+import Dashboard from './pages/Dashboard'
+import AdminRoute from './components/AdminRoute'
 import { Routes, Route } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 
@@ -52,6 +53,7 @@ function App() {
         <Route path="/terms" element={<TermsOfServicePage />} />
         <Route path="/cookies" element={<CookiesPolicyPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/admin" element={<AdminRoute><Dashboard /></AdminRoute>} />
       </Routes>
       <ScrollToTop />
     </>
