@@ -62,12 +62,17 @@ export const createTestimony = async (req, res) => {
         const clerkId = req.auth.userId;
 
         // Find our MongoDB user
-        const user = await User.findOne({ clerkUserId: clerkId });
+        let user = await User.findOne({ clerkUserId: clerkId });
 
+        // If user not found, create them (fallback if webhook missed)
         if (!user) {
-            return res.status(404).json({
-                success: false,
-                message: 'User matching Clerk ID not found in database'
+            console.log(`[Sync] Creating user on-the-fly for clerkId: ${clerkId}`);
+            user = await User.create({
+                clerkUserId: clerkId,
+                email: req.body.email || `user_${clerkId}@temp.com`, // We'll try to get email from body if possible
+                firstName: req.body.firstName || '',
+                lastName: req.body.lastName || '',
+                profileImageUrl: req.body.profileImageUrl || ''
             });
         }
 

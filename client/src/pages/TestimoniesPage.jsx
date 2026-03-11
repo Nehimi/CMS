@@ -494,7 +494,12 @@ const TestimoniesPage = () => {
                                              },
                                              body: JSON.stringify({
                                                 ...formData,
-                                                tags: [formData.category]
+                                                tags: [formData.category],
+                                                // Include user details from Clerk so the server can sync if needed
+                                                firstName: user?.firstName,
+                                                lastName: user?.lastName,
+                                                email: user?.primaryEmailAddress?.emailAddress,
+                                                profileImageUrl: user?.imageUrl
                                              })
                                           })
 
