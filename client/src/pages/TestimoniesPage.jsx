@@ -82,10 +82,8 @@ const TestimoniesPage = () => {
       title: '',
       content: '',
       category: 'የህይወት ለውጥ',
-      isAnonymous: false,
-      image: ''
+      isAnonymous: false
    })
-   const [imagePreview, setImagePreview] = useState(null)
    const [isSubmitting, setIsSubmitting] = useState(false)
 
    useEffect(() => {
@@ -223,9 +221,9 @@ const TestimoniesPage = () => {
                         <div className="absolute inset-0">
                            <motion.img
                               style={{ scale: 1.1 }}
-                              src={story.image || story.author?.profileImageUrl || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200"}
+                              src={story.author?.profileImageUrl || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200"}
                               className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-100 transition-all duration-[2000ms] brightness-[0.5] dark:brightness-[0.3]"
-                              alt={story.title}
+                              alt={story.author?.firstName}
                            />
                            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent" />
                         </div>
@@ -373,36 +371,10 @@ const TestimoniesPage = () => {
                         {/* Left Side: Visual/Context */}
                         <div className="relative hidden md:block overflow-hidden bg-black">
                            <img
-                              src={imagePreview || "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800"}
+                              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=800"
                               className="w-full h-full object-cover opacity-60 grayscale"
                            />
-                           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent shadow-inner" />
-
-                           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-6">
-                              <label className="cursor-pointer group/upload">
-                                 <input
-                                    type="file"
-                                    accept="image/*"
-                                    className="hidden"
-                                    onChange={(e) => {
-                                       const file = e.target.files[0]
-                                       if (file) {
-                                          const reader = new FileReader()
-                                          reader.onloadend = () => {
-                                             setImagePreview(reader.result)
-                                             setFormData({ ...formData, image: reader.result })
-                                          }
-                                          reader.readAsDataURL(file)
-                                       }
-                                    }}
-                                 />
-                                 <div className="w-24 h-24 rounded-full bg-yellow-500/20 backdrop-blur-3xl border-2 border-yellow-500/50 flex items-center justify-center group-hover/upload:scale-110 group-hover/upload:bg-yellow-500 transition-all">
-                                    <Camera className="w-10 h-10 text-yellow-500 group-hover/upload:text-black transition-colors" />
-                                 </div>
-                                 <p className="mt-4 text-[10px] font-black uppercase tracking-[0.3em] text-white/50 text-center">ፎቶ ይምረጡ</p>
-                              </label>
-                           </div>
-
+                           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
                            <div className="absolute bottom-12 left-12 right-12 space-y-4">
                               <Sparkles className="w-12 h-12 text-yellow-500" />
                               <h2 className="text-4xl font-black italic text-white uppercase leading-tight">ያጋሩን፤ <br /> ሌሎችን ያበርቱ።</h2>
@@ -476,15 +448,15 @@ const TestimoniesPage = () => {
                                  </div>
 
                                  <button
-                                    disabled={isSubmitting}
+                                    disabled={isSubmitting || !isSignedIn}
                                     onClick={async () => {
-                                       // if (!isSignedIn) return alert("እባክዎ መጀመሪያ ይግቡ (Please sign in first)") // Disabled for TESTING
+                                       if (!isSignedIn) return alert("እባክዎ መጀመሪያ ይግቡ (Please sign in first)")
                                        if (!formData.title || !formData.content) return alert("እባክዎ ሁሉንም መረጃዎች ይሙሉ")
 
                                        setIsSubmitting(true)
                                        try {
                                           const token = await getToken(); // Dynamic token from hook
-                                          const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'; // Fallback to your production server URL
+                                          const API_BASE = 'https://alpha-cms-server.vercel.app'; // Fallback to your production server URL
 
                                           const response = await fetch(`${API_BASE}/api/testimonies`, {
                                              method: 'POST',
@@ -507,14 +479,13 @@ const TestimoniesPage = () => {
                                           if (result.success) {
                                              alert("ምስክርነትዎ በተሳካ ሁኔታ ተልኳል። በሚገባ ታይቶ ይለቀቃል።")
                                              setIsSubmissionOpen(false)
-                                             setFormData({ title: '', content: '', category: 'የህይወት ለውጥ', isAnonymous: false, image: '' })
-                                             setImagePreview(null)
+                                             setFormData({ title: '', content: '', category: 'የህይወት ለውጥ', isAnonymous: false })
                                           } else {
                                              alert(`ምስክርነቱን መላክ አልተቻለም: ${result.message || 'ያልታወቀ ስህተት'}`)
                                           }
                                        } catch (err) {
                                           console.error("Submission Error:", err);
-                                          alert("ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ። (Hint: Check image size)");
+                                          alert("ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ።");
                                        } finally {
                                           setIsSubmitting(false)
                                        }

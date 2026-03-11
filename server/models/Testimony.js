@@ -36,10 +36,6 @@ const testimonySchema = new mongoose.Schema(
                 trim: true,
             },
         ],
-        image: {
-            type: String,
-            default: '', // Optional image for the testimony
-        },
         views: {
             type: Number,
             default: 0,

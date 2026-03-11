@@ -59,16 +59,9 @@ export const getTestimony = async (req, res) => {
 export const createTestimony = async (req, res) => {
     try {
         // Clerk ID comes from req.auth.userId (clerkMiddleware)
-        let clerkId = req.auth?.userId || req.auth?.claims?.sub;
-
-        // --- TEST FALLBACK (Remove this after testing!) ---
-        if (!clerkId) {
-            clerkId = 'test_user_123';
-            console.warn('[Test Mode] Using fallback clerkId: test_user_123');
-        }
+        const clerkId = req.auth?.userId;
 
         if (!clerkId) {
-            console.error('[Auth Error] No Clerk ID found in request auth:', req.auth);
             return res.status(401).json({
                 success: false,
                 message: 'Unauthorized: No valid Clerk user ID found'
@@ -78,26 +71,24 @@ export const createTestimony = async (req, res) => {
         // Find our MongoDB user
         let user = await User.findOne({ clerkUserId: clerkId });
 
-        // If user not found, create them (fallback if webhook missed)
+        // If user not found, create them (sync)
         if (!user) {
-            console.log(`[Sync] Creating user on-the-fly for clerkId: ${clerkId}`);
             user = await User.create({
                 clerkUserId: clerkId,
-                email: req.body.email || `user_${clerkId}@temp.com`, // We'll try to get email from body if possible
+                email: req.body.email || `user_${clerkId}@temp.com`,
                 firstName: req.body.firstName || '',
                 lastName: req.body.lastName || '',
                 profileImageUrl: req.body.profileImageUrl || ''
             });
         }
 
-        const { title, content, isAnonymous, tags, image } = req.body;
+        const { title, content, isAnonymous, tags } = req.body;
 
         const testimony = await Testimony.create({
             title,
             content,
             isAnonymous,
-            tags,
-            image,
+            tags: tags || [],
             author: user._id
         });
 
