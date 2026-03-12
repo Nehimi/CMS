@@ -112,8 +112,7 @@ app.use(cors({
     origin: [
         process.env.FRONTEND_URL || 'http://localhost:5173',
         'https://alpha-woad-five.vercel.app',
-        'https://alpha-cms.vercel.app',
-        'https://cms-api-beta.vercel.app'
+        'https://alpha-backend-psi.vercel.app'
     ],
     credentials: true
 }));
