@@ -801,7 +801,7 @@ const Dashboard = () => {
                                                 placeholder="Search members by name or email..."
                                                 value={memberFilters.search}
                                                 onChange={(e) => setMemberFilters(prev => ({ ...prev, search: e.target.value }))}
-                                                        className="flex-1 bg-gray-800/50 border border-gray-700/50 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
+                                                className="w-full bg-gray-800/50 border border-gray-700/50 rounded-xl pl-10 pr-4 py-3 text-white placeholder-gray-400 focus:border-purple-500 focus:outline-none focus:ring-2 focus:ring-purple-500/20 transition-all"
                                             />
                                         </div>
                                         
