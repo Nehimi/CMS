@@ -6,7 +6,7 @@ const router = express.Router();
 
 // User management routes
 router.post('/me', requireAuth(), getMe);
-router.get('/', getUsers); // Temporarily removed auth for testing
+router.get('/',requireAuth(), getUsers);
 router.patch('/:id', requireAuth(), updateUserRole);
 router.delete('/:id', requireAuth(), deleteUser);
 
