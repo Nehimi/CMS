@@ -109,7 +109,12 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 // Enable CORS
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: [
+        process.env.FRONTEND_URL || 'http://localhost:5173',
+        'https://alpha-woad-five.vercel.app',
+        'https://alpha-cms.vercel.app',
+        'https://cms-api-beta.vercel.app'
+    ],
     credentials: true
 }));
 
