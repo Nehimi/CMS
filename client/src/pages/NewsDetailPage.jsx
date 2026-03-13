@@ -100,6 +100,32 @@ const NewsDetailPage = () => {
       author: "ትምህርት ዘርፍ",
       readTime: "8 min",
       views: "920"
+    },
+    {
+      id: 6,
+      category: "መንፈሳዊ ህይወት",
+      title: "በልባዊ አምልኮ እና በምልጃ የተሞላ ድንቅ ቆይታ",
+      content: `ዕድሜና ጾታ ሳይለይ መላው ማህበረሰብ በአንድነት ተሰብስቦ የእግዚአብሔርን ፊት የፈለገበትና በመለኮታዊ ኃይል የታደሰበት ልዩ የአምልኮ ጊዜ ነበር።
+
+በዚህ የልባዊ አምልኮ ጊዜ፣ ሁሉሉን በመገንባት የተሳተፉትን ሰዎታት እግዚአብሔር በፍቅር አሳደግናል። በአማኛውም ጊዜ የተለመደው መንፈሳዊ ስግኅ ለብዙሃን እድሜዎች መሰደጥ ጀመረ።`,
+      date: "መጋቢት 04, 2018", 
+      image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/517098430_1098557355496308_2072175900409964977_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE05K2cRlqzLm1d6K9UUATjDV9-stXLQkkNX36y1ctCSZ0tLFA0ItRnph9S6HAlToh1oMWjNB2oB-sknhSnBrAf&_nc_ohc=uszCZkAxS68Q7kNvwEfE-Tq&_nc_oc=AdnryZJ31jZIlJBcyzoc5KJ-5mB2OmPg3wdAFVffDsZR5W6UGBEb0W8ywknG60RdS6Q&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=TzhwMArLAgx3rjZoVPrzRw&_nc_ss=8&oh=00_Afw_o2vWjq9bMiA339xsk875cFNqKffoj-cnayMcds3wTg&oe=69BA1F86",
+      author: "የሚዲያ ክፍል",
+      readTime: "4 min",
+      views: "1,240"
+    },
+    {
+      id: 7,
+      category: "ልዩ መርሃ-ግብር",
+      title: "የምስጋና እና የክብር ምሽት በደመቀ ሁኔታ ተከበረ",
+      content: `በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላችን እና የለጣቶች ተሳትፎ የታየበት ነበር።
+
+በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላችን እና የለጣቶች ተሳትፎ የታየበት ነበር።`,
+      date: "መጋቢት 05, 2026",
+      image: "https://z-p3-scontent.fadd1-1.fna.fbcdn.net/v/t39.30808-6/648979882_1284646546887387_8914988923508547750_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEO3Y6v86qLXopnsxEG0Yauz-h7e_vdBWrP6Ht7-90Fav-UY31_qp7f9eiNQ25sGwIPBTAO6L0hLYj8wztcGYA6&_nc_ohc=Y4S-tvkrKIkQ7kNvwGEHcSn&_nc_oc=Adk9GLeZHW3UTjtOGSXOa4i-fcae8dXpxJVwF4w-dneIv-tC6KRc5SNjBcPiVopJ3O4&_nc_zt=23&_nc_ht=z-p3-scontent.fadd1-1.fna&_nc_gid=gLmQmAjZ-kFwfrgswnHeNQ&_nc_ss=8&oh=00_AfxqH1KMgxh5XIzLp6waU75uWb0eC7r2hDTAUxkEp_FM_g&oe=69BA1FFC",
+      author: "የሚዲያ ክፍል",
+      readTime: "5 min",
+      views: "1,850"
     }
   ]
 
