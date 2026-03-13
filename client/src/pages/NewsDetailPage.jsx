@@ -51,28 +51,26 @@ const NewsDetailPage = () => {
     },
     {
       id: 2,
-      category: "ቤተክርስቲያን",
-      title: "የአዲሱ ህንፃ ግንባታ መጠናቀቂያ ደረጃ ላይ ደረሰ",
-      content: `የመቅደሱ ግንባታ በቅርቡ ተጠናቆ ለምእመናን አገልግሎት ክፍት ይሆናል ተብሎ ይጠበቃል።
+      category: "ስልጠና",
+      title: "ለወጣቶች የሚሰጠው የክህሎት ማበልጸጊያ ስልጠና ተጀመረ",
+      content: `ማዕከሉ በህንፃው ውስጥ ባዘጋጀው ዘመናዊ ክፍል ለወጣቶች የቴክኖሎጂ እና የመንፈሳዊ ህይወት ስልጠና መስጠት ጀምሯል።
 
-በአምላክ ቸርነት እና በምእመናን ጠንካራ ተሳትፎ ይህ ትልቅ ፕሮጀክት እውን ሊሆን ችሏል። አዲሱ ህንፃ እጅግ ዘመናዊ የሆኑ የድምፅ እና የምስል ቴክኖሎጂዎችን ያካተተ ሲሆን፣ ለሁሉም አይነት አገልግሎቶች ምቹ ሆኖ ነው የተገነባው።
-
-በቀጣዮቹ ጥቂት ወራት ውስጥ የማጠናቀቂያ ስራዎች እና የውስጥ ዝግጅቶች ሲያልቁ በይፋ ይመረቃል።`,
+ይህ ስልጠና ወጣቶችን በዘመናዊ ቴክኖሎጂ እንዲያውቁ እና በመንፈሳዊ ህይወታቸው እንዲሳደጉ ይረዳቸዋል። በማዕከሉ የሚሰጡት ትምህርቶች ለወጣቶች በጣም ጠቃሚ ናቸው።`,
       date: "Mar 08, 2026",
-      image: "https://images.unsplash.com/photo-1548625361-195fe576b550?auto=format&fit=crop&q=80&w=1000",
-      author: "የቤተክርስቲያን አስተዳደር",
-      readTime: "3 min",
+      image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/546103461_1146420504043326_8434275950020022883_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEOY6ulJnYL0iQOiGV93e05LlA4PiOeBvMuUDg-I54G8_vVETDsejOK237WDn1o4-bUcEL1e6pBpG38ZoQByvIl&_nc_ohc=Wf0_sX-Ir1EQ7kNvwH2Jmap&_nc_oc=AdlhbS2oRVSZq2kEgLMO3kupDMkJ-pZWIAWXOBCix6331ioiLfUznN43C_QPNlfYgbE&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=s_6z1zViHwXqmR_nWLZnOQ&_nc_ss=8&oh=00_Afxo8dBOpwFidUKkz0V3X9RVA2Bf2Hy9DO3e2oaB6wvazQ&oe=69BA1D71",
+      author: "የወጣቶች አገልግሎት",
+      readTime: "2 min",
       views: "850"
     },
     {
       id: 3,
       category: "መርሃ-ግብር",
       title: "የወጣቶች የጸሎት ምሽት ልዩ መርሃ-ግብር",
-      content: `በሚመጣው አርብ ልዩ የሆነ የምስጋና እና የጸሎት ምሽት ለወጣቶች ብቻ ተዘጋጅቷል። 
+      content: `በሚመጣው የወጣቶች አገልግሎት እና ጸሎት ልዩ የሆነ የምስጋና እና የጸሎት ምሽት ተዘጋጅቷል። 
 
 ይህ ምሽት በእግዚአብሔር ፊት ጊዜን ለማሳለፍ፣ ለመጸለይ እና በቃሉ ለመታነፅ ልዩ እድል ነው። ሁሉም ወጣቶች በዚህ የጸጋ ጊዜ እንዲካፈሉ ተጋብዘዋል።`,
       date: "Mar 07, 2026",
-      image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=1000",
+      image: "https://z-p3-scontent.fadd1-1.fna.fbcdn.net/v/t39.30808-6/651275746_122103621051261629_2761068081207510669_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFOESRI5GjLEKxMuOOrFbDFWlme2t_uqzxaWZ7a3-6rPFhcNSdfZYRiMmFHzwmAlqzCFJKKauIaHSqPqZ5mh9GM&_nc_ohc=F8guDpkMpZcQ7kNvwHwGNQc&_nc_oc=Adl54-KyIybmShp19AUMHceFDBoeHQgbVP6Q0M5gD_y_aYPZbcJfFqhyuCPGhW-6MwM&_nc_zt=23&_nc_ht=z-p3-scontent.fadd1-1.fna&_nc_gid=-aCF19UXpFHdEECh32dk2g&_nc_ss=8&oh=00_AfyHw7tEdFnGsSXIRKiSL3LtxQiHuRMNeoV5ohTabwjUPw&oe=69BA18A8",
       author: "የወጣቶች ዘርፍ",
       readTime: "4 min",
       views: "2.1k"
@@ -80,12 +78,12 @@ const NewsDetailPage = () => {
     {
       id: 4,
       category: "ቤተክርስቲያን",
-      title: "የዲጂታል አገልግሎት ማዕከል በይፋ ተመረቀ",
-      content: `ወንጌልን በዘመናዊ ቴክኖሎጂ ለማድረስ የታቀደው ማዕከል ስራውን በይፋ ጀምሯል። 
+      title: "የአካባቢያችንን የቴክኖሎጂ ተጠቃሚነት ለማሳደግ የሚረዳው የዲጂታል አገልግሎት ማዕከል ግንባታ በከፍተኛ ፍጥነት እየተከናወነ ይገኛል። በቅርቡ ተጠናቆ ለአገልግሎት ክፍት ይሆናል።",
+      content: `የዘመኑን ቴክኖሎጂ በመጠቀም ወንጌልን ለዓለም ለማድረስ የተቋቋመው ማዕከላችን ስራውን ለመጀመር በመጨረሻው ምዕራፍ ላይ ይገኛል። 
 
 በዚህ ማዕከል አማካኝነት በርካታ መንፈሳዊ ትምህርቶች፣ ስልጠናዎች እና ምስክርነቶች በመላው አለም ለሚገኙ ምእመናን በዲጂታል መንገድ ይደርሳሉ። ይህ ቴክኖሎጂ ወንጌልን በፍጥነት ለማዳረስ ትልቅ አስተዋፅኦ ይኖረዋል።`,
       date: "Mar 05, 2026",
-      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&q=80&w=1000",
+      image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/649049934_1285164960168879_1558058704694922733_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeFOzND4Ga4axEbko9d_3EYTzsXtXSw5lobOxe1dLDmWhvLaSrJdZ6QJLtf8srzOIb9eLrhnt__LRpDeS5tDFSJr&_nc_ohc=gAFJvxWYoRoQ7kNvwE1MdQ9&_nc_oc=Admc-Xb089aZm4qmyV-Gk_hzMfqVG58p7pb6OlkZK1oCWpp6ZCJ95rFI00OU5zrk7jI&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=kR9CynVnPWfPGQN_aXBkXA&_nc_ss=8&oh=00_AfwXCjok1Yh0DnhtRIFoCnc5gT_ssf4nMfw7drcR2FnC_w&oe=69BA2A85",
       author: "ቴክኖሎጂ ክፍል",
       readTime: "6 min",
       views: "3.4k"
