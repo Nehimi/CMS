@@ -13,11 +13,13 @@ const Footer = () => (
                 <ShieldCheck className="w-7 h-7 text-indigo-600" />
               </div>
               <div className="flex flex-col">
-                <span className="text-xl font-black tracking-tighter text-white leading-none uppercase">በመስቀሉ ስራ</span>
+                <span className="text-xl font-black tracking-tighter text-white leading-none uppercase">በመስቀሉ ስራ
+የተዋጀች</span>
                 <span className="text-xs font-bold text-indigo-400 uppercase tracking-widest mt-1">ቤተክርስቲያን</span>
               </div>
            </div>
-           <p className="text-gray-400 leading-relaxed font-medium">በመስቀሉ ስራ የተዋጀን ቤተክርስቲያን መንፈሳዊ እድገትን እና የዲጂታል ዘመንን በማጣመር ምእመናንን ለማገልገል የቆመች ናት።</p>
+           <p className="text-gray-400 leading-relaxed font-medium">በመስቀሉ ስራ
+የተዋጀች ቤተክርስቲያን መንፈሳዊ እድገትን እና የዲጂታል ዘመንን በማጣመር ምእመናንን ለማገልገል የቆመች ናት።</p>
            <div className="flex gap-4">
               {[Facebook, Instagram, Twitter, Mail].map((Icon, i) => (
                 <a key={i} href="#" className="w-10 h-10 bg-white/5 hover:bg-white/10 rounded-xl flex items-center justify-center transition-all hover:-translate-y-1">
@@ -72,20 +74,21 @@ const Footer = () => (
                 <div className="w-10 h-10 bg-indigo-600/20 rounded-xl flex items-center justify-center flex-shrink-0">
                   <Globe className="w-5 h-5 text-indigo-400" />
                 </div>
-                <p className="text-gray-400 font-medium">አዲስ አበባ፣ ኢትዮጵያ <br/> ፒያሳ፣ መስቀል አደባባይ</p>
+                <p className="text-gray-400 font-medium">አማሮ ከለ (ከዶንሶ ትምህርት ቤት)<br/>  ወረድ ብሎ</p>
               </div>
               <div className="flex gap-4">
                 <div className="w-10 h-10 bg-indigo-600/20 rounded-xl flex items-center justify-center flex-shrink-0">
                   <Mail className="w-5 h-5 text-indigo-400" />
                 </div>
-                <p className="text-gray-400 font-medium">contact@crosschurch.org <br/> +251 911 00 00 00</p>
+                <p className="text-gray-400 font-medium">nehimigulufa748@gmail.com<br/> +251 964174098</p>
               </div>
            </div>
         </div>
       </div>
 
       <div className="pt-12 flex flex-col md:flex-row justify-between items-center gap-8 border-t border-white/5">
-        <p className="text-gray-500 font-bold text-sm">© 2026 በመስቀሉ ስራ የተዋጀን ቤተክርስቲያን። መብቱ በህግ የተጠበቀ ነው።</p>
+        <p className="text-gray-500 font-bold text-sm">© 2026 በመስቀሉ ስራ
+የተዋጀች ዓለም አቀፍ  ቤተክርስቲያን። መብቱ በህግ የተጠበቀ ነው።</p>
         <div className="flex gap-8 text-xs font-black uppercase tracking-widest text-gray-500">
            <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
            <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

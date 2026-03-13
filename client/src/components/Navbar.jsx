@@ -61,8 +61,9 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             <ShieldCheck className="w-8 h-8 text-white" />
           </div>
           <div className="flex flex-col">
-            <span className="text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-none">በመስቀሉ ስራ የተዋጀን</span>
-            <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.3em] mt-2">ቤተክርስቲያን</span>
+            <span className="text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-none">በመስቀሉ ስራ
+የተዋጀች</span>
+            <span className="text-xs font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-[0.3em] mt-2">ዓለም አቀፍ  ቤተክርስቲያን</span>
           </div>
         </Link>
 
