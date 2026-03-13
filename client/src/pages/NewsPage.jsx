@@ -133,217 +133,143 @@ const NewsPage = () => {
         </div>
       </div>
 
-      <main className="pt-48 md:pt-72 pb-40">
-        <div className="max-w-[1700px] mx-auto px-6 md:px-12">
+      <main className="pt-16 md:pt-48 pb-16 md:pb-40 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 to-black">
+        <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-2 md:px-6 md:px-12">
           
-          {/* Pro Hero Section - Immersive Featured Story */}
-          <section className="mb-48 group">
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="relative h-[800px] rounded-[80px] overflow-hidden border border-gray-100 dark:border-white/5 shadow-3xl"
-            >
-              <div className="absolute inset-0">
-                <img 
-                  src="https://images.unsplash.com/photo-1544427928-c49cdfebf49c?auto=format&fit=crop&q=80&w=2000" 
-                  alt="Featured Story" 
-                  className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[4000ms]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
-              </div>
-
-              <div className="absolute inset-0 p-12 md:p-32 flex flex-col justify-end">
-                <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="space-y-12 max-w-5xl"
-                >
-                  <div className="inline-flex items-center gap-4 px-8 py-3 bg-indigo-600 rounded-full text-xs font-black uppercase tracking-[0.4em] text-white">
-                    <TrendingUp className="w-4 h-4" /> Top Story Today
+          
+          {/* Professional Filter Bar */}
+          <div className="mb-8 md:mb-16">
+            <div className="bg-white dark:bg-gray-900 rounded-2xl md:rounded-3xl border border-gray-200/50 dark:border-white/10 shadow-lg p-3 md:p-4">
+              <div className="flex flex-col md:flex-row gap-3 md:gap-4 items-center">
+                <div className="flex items-center gap-2 md:gap-3 overflow-x-auto no-scrollbar">
+                  <div className="flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-900/20 dark:to-purple-900/20 rounded-full border border-indigo-200/50 dark:border-indigo-800/30">
+                    <Hash className="w-3 h-3 md:w-4 md:h-4 text-indigo-600 dark:text-indigo-400" />
+                    <span className="text-[8px] md:text-xs font-semibold text-indigo-600 dark:text-indigo-400">Filter</span>
                   </div>
-                  
-                  <h1 className="text-7xl md:text-[140px] font-black text-white leading-[0.85] tracking-tighter uppercase italic drop-shadow-2xl">
-                    የለውጥ <br /> <span className="text-indigo-400">ድምፅ</span> በከተማችን።
-                  </h1>
-                  
-                  <p className="text-2xl md:text-4xl text-gray-300 font-medium italic leading-relaxed max-w-3xl">
-                     በቤተክርስቲያናችን እየተካሄደ ያለው መንፈሳዊ መነቃቃት በሺዎች ለሚቆጠሩ ወጣቶች አዲስ ተስፋ እና ራዕይ እየሰጠ ይገኛል።
-                  </p>
-                  
-                  <div className="flex gap-12 items-center pt-8">
-                     <button className="group px-12 py-6 bg-white text-black font-black italic uppercase text-xl rounded-full hover:bg-indigo-600 hover:text-white transition-all shadow-2xl flex items-center gap-4">
-                        Read Story <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
-                     </button>
-                     <div className="flex items-center gap-6">
-                        <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 flex items-center justify-center">
-                           <Eye className="w-6 h-6 text-white" />
+                  {categories.map(cat => (
+                    <button 
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className={`px-3 md:px-5 py-1.5 md:py-2 rounded-full text-[8px] md:text-xs font-semibold transition-all whitespace-nowrap ${
+                        activeCategory === cat 
+                        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white shadow-md scale-105' 
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 border border-transparent hover:border-gray-300 dark:hover:border-gray-600'
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+                <div className="relative flex-1 max-w-xs md:max-w-sm">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3 h-3 md:w-4 md:h-4 text-gray-400" />
+                  <input 
+                    type="text" 
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder="Search news..." 
+                    className="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 pl-9 md:pl-12 pr-3 md:pr-4 py-2 md:py-2.5 rounded-xl text-xs md:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Professional Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-12 md:mb-32">
+             {filteredNews.map((item, i) => (
+                <article
+                  key={item.id}
+                  onClick={() => navigate(`/news/${item.id}`)}
+                  className="group bg-white dark:bg-gray-900 rounded-2xl md:rounded-3xl border border-gray-200/50 dark:border-white/10 shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer hover:-translate-y-1"
+                >
+                  <div className="relative h-[140px] md:h-[200px] lg:h-[250px] overflow-hidden">
+                    <img 
+                       src={item.image} 
+                       alt={item.title} 
+                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                    <div className="absolute top-3 right-3">
+                      <div className="px-2 md:px-3 py-1 bg-white/90 dark:bg-black/90 backdrop-blur-sm rounded-full text-[7px] md:text-[9px] font-semibold text-gray-900 dark:text-white">
+                        {item.category}
+                      </div>
+                    </div>
+                    <div className="absolute bottom-3 left-3">
+                      <div className="px-2 py-1 bg-black/60 backdrop-blur-sm rounded-full text-[6px] md:text-[8px] text-white font-medium">
+                        <Clock className="w-2 h-2 md:w-3 md:h-3 inline mr-1" /> {item.readTime}
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4 md:p-5">
+                    <h3 className="text-base md:text-lg lg:text-xl font-bold text-gray-900 dark:text-white mb-2 md:mb-3 line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs md:text-sm text-gray-600 dark:text-gray-400 mb-3 md:mb-4 line-clamp-2 leading-relaxed">
+                      {item.excerpt}
+                    </p>
+                    <div className="flex items-center justify-between pt-3 border-t border-gray-100 dark:border-white/10">
+                      <div className="flex items-center gap-2">
+                        <div className="w-8 h-8 md:w-10 md:h-10 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-full flex items-center justify-center text-white text-[8px] md:text-sm font-bold shadow-md">
+                          {item.author[0]}
                         </div>
                         <div>
-                           <p className="text-white font-black italic uppercase tracking-widest">15.4k Reads</p>
-                           <p className="text-indigo-400 text-[10px] font-bold uppercase tracking-[0.3em]">Trending Now</p>
+                          <p className="text-[8px] md:text-xs font-semibold text-gray-900 dark:text-white">{item.author}</p>
+                          <p className="text-[6px] md:text-[8px] text-gray-500 dark:text-gray-400">{item.date}</p>
                         </div>
-                     </div>
-                  </div>
-                </motion.div>
-              </div>
-            </motion.div>
-          </section>
-
-          {/* Clean Dashboard Filter Bar */}
-          <div className="sticky top-32 z-50 mb-40 px-6">
-             <div className="glass-pro dark:glass-pro-dark p-2 rounded-[60px] border border-gray-100/50 dark:border-white/5 shadow-2xl flex flex-col xl:flex-row items-center gap-4 transition-all max-w-7xl mx-auto">
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar w-full xl:w-auto px-2 flex-nowrap">
-                   <div className="w-12 h-12 flex-shrink-0 bg-gray-50 dark:bg-white/5 rounded-full flex items-center justify-center text-indigo-500">
-                      <Hash className="w-5 h-5" />
-                   </div>
-                   {categories.map(cat => (
-                      <button 
-                        key={cat}
-                        onClick={() => setActiveCategory(cat)}
-                        className={`px-8 py-4 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] transition-all whitespace-nowrap flex-shrink-0 ${
-                          activeCategory === cat 
-                          ? 'bg-gray-900 dark:bg-white text-white dark:text-black shadow-xl scale-105' 
-                          : 'text-gray-600 dark:text-white/60 hover:text-gray-900 dark:hover:text-white hover:bg-gray-50 dark:hover:bg-white/10'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                   ))}
-                </div>
-                
-                <div className="w-full xl:flex-1 relative group px-2 xl:px-0">
-                   <div className="absolute left-8 top-1/2 -translate-y-1/2">
-                      <Search className="w-5 h-5 text-indigo-500 opacity-50 group-focus-within:opacity-100 transition-opacity" />
-                   </div>
-                   <input 
-                     type="text" 
-                     value={searchQuery}
-                     onChange={(e) => setSearchQuery(e.target.value)}
-                     placeholder="ዜናዎችን ይፈልጉ..." 
-                     className="w-full bg-gray-50/50 dark:bg-white/5 border border-transparent focus:border-indigo-500/20 pl-16 pr-8 py-4 rounded-[40px] text-sm font-bold text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-600 outline-none transition-all"
-                   />
-                </div>
-             </div>
-          </div>
-
-          {/* Pro Editorial Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12 mb-40">
-             <AnimatePresence mode="popLayout">
-                {filteredNews.map((item, i) => (
-                   <motion.article
-                     layout
-                     key={item.id}
-                     onClick={() => navigate(`/news/${item.id}`)}
-                     initial={{ opacity: 0, y: 30 }}
-                     animate={{ opacity: 1, y: 0 }}
-                     exit={{ opacity: 0, scale: 0.9 }}
-                     transition={{ delay: i * 0.05, duration: 0.8 }}
-                     className="group relative rounded-[40px] overflow-hidden border border-gray-100 dark:border-white/5 transition-all duration-700 cursor-pointer h-[550px] md:h-[600px] hover:-translate-y-2 hover:shadow-2xl"
-                   >
-                     {/* Image Layer */}
-                     <div className="absolute inset-0">
-                        <img 
-                           src={item.image} 
-                           alt={item.title} 
-                           className="w-full h-full object-cover grayscale-[40%] group-hover:grayscale-0 group-hover:scale-110 transition-all duration-[2000ms]"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/40 to-transparent dark:from-black dark:via-black/60 dark:to-transparent" />
-                     </div>
-
-                     {/* Premium Info Overlay */}
-                     <div className="absolute inset-0 p-8 md:p-10 flex flex-col justify-end text-white">
-                        <div className="flex items-center gap-6 mb-10 translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-500">
-                           <div className="px-8 py-3 bg-white/10 backdrop-blur-xl border border-white/20 rounded-full text-[10px] font-black uppercase tracking-[0.4em]">
-                              {item.category}
-                           </div>
-                           <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest opacity-60">
-                              <Clock className="w-4 h-4" /> {item.readTime} Read
-                           </div>
-                        </div>
-                        
-                        <h3 className="text-3xl md:text-4xl font-black tracking-tighter italic uppercase leading-none mb-6 group-hover:text-indigo-400 transition-colors drop-shadow-xl line-clamp-3">
-                           {item.title}
-                        </h3>
-                        
-                        <p className="text-lg md:text-xl text-gray-300 font-medium italic mb-8 max-w-3xl line-clamp-2 md:line-clamp-3 opacity-0 group-hover:opacity-100 transition-all duration-700">
-                           {item.excerpt}
-                        </p>
-
-                        <div className="flex justify-between items-center border-t border-white/10 pt-10">
-                           <div className="flex items-center gap-4">
-                              <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black italic shadow-2xl group-hover:rotate-[360deg] transition-all duration-1000 text-xs">
-                                 {item.author[0]}
-                              </div>
-                              <div>
-                                 <p className="text-[10px] md:text-xs font-black uppercase tracking-widest">{item.author}</p>
-                                 <div className="flex items-center gap-2 text-[8px] md:text-[9px] font-bold text-indigo-400 uppercase tracking-widest mt-1">
-                                    <Calendar className="w-3 h-3" /> {item.date}
-                                 </div>
-                              </div>
-                           </div>
-                           
-                           <div className="group/btn relative w-12 h-12 rounded-full bg-white text-black flex items-center justify-center hover:w-36 transition-all duration-500 overflow-hidden">
-                              <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-12 absolute transition-all" />
-                              <span className="text-[10px] font-black uppercase tracking-widest opacity-0 group-hover/btn:opacity-100 transition-opacity pr-4">Open</span>
-                           </div>
-                        </div>
-                     </div>
-
-                     {/* Action Controls */}
-                     <div className="absolute top-6 right-6 flex flex-col gap-3 opacity-0 group-hover:opacity-100 -translate-y-6 group-hover:translate-y-0 transition-all duration-700 z-10">
-                        {[Share2, Bookmark, MessageCircle].map((Icon, idx) => (
-                           <button key={idx} className="w-10 h-10 glass dark:glass-dark rounded-xl flex items-center justify-center border border-white/20 hover:bg-white hover:text-black hover:scale-110 transition-all shadow-xl">
-                              <Icon className="w-4 h-4" />
-                           </button>
-                        ))}
-                     </div>
-                   </motion.article>
-                ))}
-             </AnimatePresence>
-          </div>
-
-          {/* Cinematic Newsletter Interstitial */}
-          <section className="relative px-6 md:px-0">
-             <motion.div
-               whileHover={{ scale: 1.01 }}
-               className="bg-gray-900 border border-white/5 rounded-[120px] p-24 md:p-48 text-center relative overflow-hidden transition-all duration-700"
-             >
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/prism.png')] opacity-10 pointer-events-none" />
-                <div className="absolute top-0 right-0 w-[1400px] h-[1400px] bg-indigo-600/10 blur-[250px] rounded-full translate-x-1/2 -translate-y-1/2" />
-                
-                <div className="relative z-10 max-w-6xl mx-auto space-y-16">
-                   <div className="inline-flex items-center gap-4 px-10 py-4 bg-white/5 backdrop-blur-3xl rounded-full border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.8em]">
-                      <Bell className="w-6 h-6 text-indigo-400 animate-swing" /> Stay Notified
-                   </div>
-                   <h2 className="text-7xl md:text-[180px] font-black text-white tracking-tighter leading-none mb-12 uppercase italic">
-                      ትኩስ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-indigo-400">መረጃዎች።</span>
-                   </h2>
-                   <p className="text-3xl md:text-5xl text-gray-400 font-medium italic leading-[1.2]">
-                      የቤተክርስቲያናችንን አነቃቂ ምስክርነቶች እና ወቅታዊ መረጃዎችን በቀጥታ በስልክዎ ወይም በኢሜልዎ ያግኙ።
-                   </p>
-                   
-                   <div className="flex flex-col md:flex-row gap-8 justify-center max-w-4xl mx-auto pt-16">
-                      <div className="flex-1 relative">
-                        <input 
-                          type="email" 
-                          placeholder="Your email address..." 
-                          className="w-full bg-white/5 border-2 border-white/10 px-12 py-10 rounded-[40px] text-2xl text-white font-bold placeholder-white/20 outline-none transition-all focus:border-indigo-600 focus:bg-white/10"
-                        />
                       </div>
-                      <button className="px-24 py-10 bg-indigo-600 text-white rounded-[40px] font-black italic uppercase text-3xl shadow-2xl hover:bg-white hover:text-indigo-600 transition-all active:scale-95 group flex items-center gap-6">
-                         Join Now <ArrowRight className="w-10 h-10 group-hover:translate-x-3 transition-transform" />
-                      </button>
-                   </div>
-                   
-                   <div className="flex justify-center gap-12 pt-12 items-center text-white/40 text-xs font-black uppercase tracking-widest">
-                      <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Weekly Digests</span>
-                      <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> Live Alerts</span>
-                      <span className="flex items-center gap-3"><CheckCircle2 className="w-5 h-5" /> No Spam Ever</span>
-                   </div>
+                      <div className="flex items-center gap-2 text-gray-500 dark:text-gray-400">
+                        <Eye className="w-3 h-3 md:w-4 md:h-4" />
+                        <span className="text-[8px] md:text-xs font-medium">{item.views}</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+             ))}
+          </div>
+
+          {/* Professional Newsletter */}
+          <div className="relative">
+            <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl md:rounded-[60px] opacity-10 blur-3xl"></div>
+            <div className="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 rounded-3xl md:rounded-[60px] p-1">
+              <div className="bg-gray-900 rounded-2xl md:rounded-[56px] p-6 md:p-12 text-center">
+                <div className="flex items-center justify-center mb-4 md:mb-6">
+                  <div className="p-2 md:p-3 bg-white/10 backdrop-blur-sm rounded-full">
+                    <Bell className="w-4 h-4 md:w-6 md:h-6 text-white" />
+                  </div>
                 </div>
-             </motion.div>
-          </section>
+                <h2 className="text-xl md:text-3xl lg:text-4xl font-bold text-white mb-3 md:mb-4">
+                  Stay Updated <span className="text-indigo-200">with Latest News</span>
+                </h2>
+                <p className="text-sm md:text-base text-gray-300 mb-6 md:mb-8 max-w-2xl mx-auto">
+                  Get the latest updates, testimonies, and events delivered directly to your inbox. Join our community today.
+                </p>
+                <div className="flex flex-col md:flex-row gap-3 md:gap-4 max-w-md md:max-w-xl mx-auto">
+                  <input 
+                    type="email" 
+                    placeholder="Enter your email address" 
+                    className="flex-1 bg-white/10 border border-white/20 backdrop-blur-sm px-4 md:px-6 py-3 md:py-4 rounded-xl text-white placeholder-white/50 text-sm md:text-base focus:outline-none focus:ring-2 focus:ring-white/30 focus:border-transparent transition-all"
+                  />
+                  <button className="px-6 md:px-8 py-3 md:py-4 bg-white text-indigo-600 font-bold rounded-xl text-sm md:text-base hover:bg-gray-50 transition-all duration-300 hover:scale-105 shadow-xl">
+                    Subscribe <ArrowRight className="w-3 h-3 md:w-5 md:h-5 inline ml-1" />
+                  </button>
+                </div>
+                <div className="flex flex-wrap justify-center gap-4 md:gap-6 mt-6 md:mt-8 text-xs md:text-sm text-gray-400">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3 h-3 md:w-4 md:h-4" />
+                    <span>Weekly digest</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3 h-3 md:w-4 md:h-4" />
+                    <span>No spam</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="w-3 h-3 md:w-4 md:h-4" />
+                    <span>Unsubscribe anytime</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
 
         </div>
       </main>

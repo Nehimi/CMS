@@ -13,7 +13,16 @@ import {
   MoreHorizontal,
   ChevronRight,
   Image as ImageIcon,
-  ArrowRight
+  ArrowRight,
+  Heart,
+  Eye,
+  TrendingUp,
+  Facebook,
+  Twitter,
+  Linkedin,
+  Copy,
+  ThumbsUp,
+  Star
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -112,204 +121,246 @@ const NewsDetailPage = () => {
   ]
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#080808] text-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden">
+    <div className="min-h-screen bg-white dark:bg-gray-950 text-gray-900 dark:text-white">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
-      {/* ── Hero ── */}
-      <section className="relative min-h-[80vh] w-full overflow-hidden flex flex-col">
-        <motion.div style={{ y: y1 }} className="absolute inset-0">
-          <img src={article.image} className="w-full h-full object-cover brightness-[0.4]" alt="" />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/20 to-black/90" />
-        </motion.div>
+      {/* Clean Navigation */}
+      <nav className="sticky top-0 z-40 bg-white/80 dark:bg-gray-950/80 backdrop-blur-lg border-b border-gray-200 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            <Link to="/news" className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white transition-colors">
+              <ArrowLeft className="w-5 h-5" />
+              <span className="font-medium">Back to News</span>
+            </Link>
+            
+            <div className="flex items-center gap-2">
+              <button className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <Bookmark className="w-5 h-5" />
+              </button>
+              <button className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                <Share2 className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
 
-        <div className="relative z-10 flex-1 w-full max-w-[1200px] mx-auto px-6 flex flex-col justify-end pt-40 pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="space-y-6"
-          >
-            <div className="flex items-center gap-4">
-              <span className="inline-flex items-center px-5 py-2 rounded-full bg-indigo-600 text-white text-[10px] font-black uppercase tracking-widest shadow-lg shadow-indigo-600/30">
+      {/* Modern Hero Section */}
+      <section className="relative">
+        <div className="relative h-96 md:h-[500px] overflow-hidden">
+          <img 
+            src={article.image} 
+            alt={article.title}
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        </div>
+        
+        <div className="relative -mt-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 p-6 md:p-8">
+            {/* Category and Metadata */}
+            <div className="flex flex-wrap items-center gap-3 mb-6">
+              <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium">
                 {article.category}
               </span>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/15 backdrop-blur text-white/80 text-[10px] font-bold uppercase tracking-widest">
-                <Clock className="w-3 h-3" /> {article.readTime} Read
-              </span>
+              <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
+                <Clock className="w-4 h-4" />
+                <span>{article.readTime}</span>
+              </div>
+              <div className="flex items-center gap-1 text-sm text-gray-500 dark:text-gray-400">
+                <Eye className="w-4 h-4" />
+                <span>{article.views} views</span>
+              </div>
             </div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black italic tracking-tighter text-white leading-[1.1] max-w-5xl drop-shadow-2xl">
+            {/* Title */}
+            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6 leading-tight">
               {article.title}
             </h1>
 
-            <div className="flex items-center gap-4 pt-4">
-              <div className="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black italic shadow-xl text-lg relative overflow-hidden">
-                {article.author[0]}
-                <div className="absolute inset-0 bg-white/20 animate-pulse" />
-              </div>
-              <div className="flex flex-col">
-                <span className="text-sm font-black text-white italic tracking-wider">{article.author}</span>
-                <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest flex items-center gap-1.5 mt-1">
-                  <Calendar className="w-3 h-3" /> {article.date} • {article.views} Views
+            {/* Author Info */}
+            <div className="flex items-center gap-4">
+              <div className="w-12 h-12 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center">
+                <span className="text-lg font-semibold text-gray-600 dark:text-gray-300">
+                  {article.author[0]}
                 </span>
               </div>
+              <div>
+                <p className="font-semibold text-gray-900 dark:text-white">{article.author}</p>
+                <p className="text-sm text-gray-500 dark:text-gray-400">
+                  {article.date}
+                </p>
+              </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* ── Content ── */}
-      <section className="py-20 px-6 max-w-[1000px] mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-16">
-          
-          <div className="md:col-span-12 space-y-10">
-            {/* Action Bar */}
-            <div className="flex items-center justify-between py-6 border-y border-gray-100 dark:border-white/5">
-              <div className="flex items-center gap-3">
-                 <button className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                    <Share2 className="w-4 h-4" /> አጋራ
-                 </button>
+      {/* Article Content */}
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <article className="prose prose-lg dark:prose-invert max-w-none">
+          <div className="text-lg leading-relaxed text-gray-700 dark:text-gray-300 whitespace-pre-line">
+            {article.content}
+          </div>
+        </article>
+
+        {/* Image Gallery */}
+        <div className="mt-12">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6">Gallery</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {galleryImages.map((img, idx) => (
+              <div key={idx} className="aspect-video rounded-lg overflow-hidden">
+                <img 
+                  src={img} 
+                  alt={`Gallery image ${idx + 1}`}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
               </div>
-              <div className="flex items-center gap-3">
-                 <button className="flex items-center gap-2 text-sm font-black uppercase tracking-widest text-gray-500 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
-                    <Bookmark className="w-4 h-4" /> አስቀምጥ
-                 </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Tags */}
+        <div className="mt-12 flex flex-wrap gap-2">
+          <span className="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm text-gray-700 dark:text-gray-300">
+            #{article.category}
+          </span>
+          <span className="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm text-gray-700 dark:text-gray-300">
+            #ዜና
+          </span>
+          <span className="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm text-gray-700 dark:text-gray-300">
+            #ቤተክርስቲያን
+          </span>
+        </div>
+      </main>
+
+      {/* Author Section */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-gray-50 dark:bg-gray-900 rounded-2xl p-8 border border-gray-200 dark:border-gray-800">
+          <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
+            <div className="w-24 h-24 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
+              <span className="text-2xl font-semibold text-gray-600 dark:text-gray-300">
+                {article.author[0]}
+              </span>
+            </div>
+            <div className="text-center md:text-left flex-1">
+              <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{article.author}</h3>
+              <p className="text-gray-600 dark:text-gray-400 mb-4">
+                ይህ ጸሐፊ በቤተክርስቲያናችን ዙሪያ ያሉትን አዳዲስ ክንውኖች፣ ምስክርነቶች እና ታላላቅ መርሃ-ግብሮችን ለደእንተ በማድረስ የረጅም ጊዜ ልምድ አለው።
+              </p>
+              <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                  View More Articles
+                </button>
+                <button className="px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                  Follow Author
+                </button>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
 
-            {/* Article Content */}
-            <div className="prose prose-lg dark:prose-invert prose-indigo max-w-none text-xl leading-[2] text-gray-700 dark:text-gray-200 font-medium whitespace-pre-line space-y-8">
-              {article.content}
-            </div>
-
-            {/* ── 4. Image Gallery Section ── */}
-            <div className="my-16 space-y-4">
-               <div className="flex items-center gap-3 mb-6">
-                  <ImageIcon className="w-5 h-5 text-indigo-500" />
-                  <h4 className="text-xl font-black italic uppercase">ተጨማሪ ምስሎች</h4>
-               </div>
-               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {galleryImages.map((img, idx) => (
-                     <div key={idx} className="h-64 rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 group cursor-pointer">
-                        <img 
-                           src={img} 
-                           alt={`Gallery ${idx}`} 
-                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 grayscale-[20%] group-hover:grayscale-0"
-                        />
-                     </div>
-                  ))}
-               </div>
-               <p className="text-sm font-medium text-gray-400 text-center pt-2 italic">ለማሳደግ ምስሎቹ ላይ ይጫኑ</p>
-            </div>
-
-            {/* Tags area */}
-            <div className="pt-10 flex gap-4 border-t border-gray-100 dark:border-white/5 mt-16">
-               <span className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-full text-xs font-bold text-gray-600 dark:text-gray-300 transition-colors hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer">#ዜና</span>
-               <span className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-full text-xs font-bold text-gray-600 dark:text-gray-300 transition-colors hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer">#{article.category}</span>
-               <span className="px-4 py-2 bg-gray-100 dark:bg-white/5 rounded-full text-xs font-bold text-gray-600 dark:text-gray-300 transition-colors hover:bg-indigo-50 hover:text-indigo-600 cursor-pointer">#ቤተክርስቲያን</span>
-            </div>
-
-            {/* ── 5. Author Profile Box ── */}
-            <div className="mt-16 p-8 md:p-12 rounded-[40px] bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/5 flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
-               <div className="w-24 h-24 rounded-full bg-indigo-600 flex items-center justify-center text-white text-3xl font-black italic shadow-2xl flex-shrink-0">
-                  {article.author[0]}
-               </div>
-               <div className="space-y-4">
-                  <div>
-                     <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">ስለ ጸሐፊው</span>
-                     <h4 className="text-2xl font-black italic mt-1">{article.author}</h4>
-                  </div>
-                  <p className="text-gray-600 dark:text-gray-400 font-medium leading-relaxed max-w-2xl">
-                     ይህ ጸሐፊ በቤተክርስቲያናችን ዙሪያ ያሉትን አዳዲስ ክንውኖች፣ ምስክርነቶች እና ታላላቅ መርሃ-ግብሮችን ወደ እናንተ በማድረስ የረጅም ጊዜ ልምድ አለው።
-                  </p>
-                  <button className="inline-flex items-center gap-2 text-sm font-black uppercase tracking-widest hover:text-indigo-600 transition-colors pt-2">
-                     ሁሉንም የጸሐፊውን ዜናዎች ይመልከቱ <ArrowRight className="w-4 h-4" />
-                  </button>
-               </div>
-            </div>
-
-            {/* ── 1. Related Articles ── */}
-            <div className="mt-20 space-y-8">
-               <div className="flex items-center justify-between border-b border-gray-100 dark:border-white/5 pb-6">
-                  <h3 className="text-2xl font-black italic">ተያያዥ ዜናዎች</h3>
-                  <Link to="/news" className="text-sm font-black uppercase tracking-widest text-indigo-600 hover:text-indigo-700 transition-colors flex items-center gap-1">
-                     ተጨማሪ <ChevronRight className="w-4 h-4" />
-                  </Link>
-               </div>
-               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {relatedNews.map(news => (
-                     <Link to={`/news/${news.id}`} key={news.id} className="group rounded-3xl overflow-hidden border border-gray-100 dark:border-white/5 bg-gray-50 dark:bg-zinc-900/30 hover:-translate-y-2 transition-transform duration-500 flex flex-col h-full hidden md:flex">
-                        <div className="h-48 overflow-hidden">
-                           <img 
-                              src={news.image} 
-                              alt={news.title}
-                              className="w-full h-full object-cover group-hover:scale-110 group-hover:grayscale-0 grayscale-[30%] transition-all duration-700"
-                           />
-                        </div>
-                        <div className="p-6 flex-1 flex flex-col">
-                           <span className="text-[10px] font-black uppercase tracking-widest text-indigo-500 mb-2">{news.category}</span>
-                           <h5 className="font-bold text-lg leading-tight mb-4 group-hover:text-indigo-400 transition-colors line-clamp-2">{news.title}</h5>
-                           <div className="mt-auto flex items-center gap-2 text-xs text-gray-400 font-medium">
-                              <Calendar className="w-3 h-3" /> {news.date}
-                           </div>
-                        </div>
-                     </Link>
-                  ))}
-               </div>
-            </div>
-
-            {/* ── Comments Section ── */}
-            <section className="pt-20 border-t border-gray-100 dark:border-white/5 mt-16 space-y-10">
-              <div className="flex items-center gap-4">
-                <h3 className="text-2xl font-black italic text-gray-900 dark:text-white">አስተያየቶች</h3>
-                <span className="px-3 py-1.5 bg-indigo-600/10 text-indigo-600 dark:text-indigo-400 rounded-full text-xs font-black">
-                  {comments.length}
-                </span>
-              </div>
-
-              {/* Input box */}
-              <div className="flex gap-4 items-start">
-                <div className="w-11 h-11 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center flex-shrink-0 border border-gray-200 dark:border-white/20">
-                  <User className="w-5 h-5 text-gray-500 dark:text-gray-300" />
-                </div>
-                <div className="flex-1 relative">
-                  <textarea
-                    placeholder="ውይይቱን ይቀላቀሉ..."
-                    className="w-full bg-white dark:bg-zinc-800 border-2 border-gray-200 dark:border-white/10 hover:border-gray-300 dark:hover:border-white/20 focus:border-indigo-600 dark:focus:border-indigo-500 rounded-2xl p-5 pr-16 text-base font-medium outline-none transition-all min-h-[130px] resize-none text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 shadow-sm"
+      {/* Related Articles */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="flex items-center justify-between mb-8">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Related Articles</h2>
+          <Link to="/news" className="text-blue-600 dark:text-blue-400 hover:text-blue-700 transition-colors flex items-center gap-1">
+            View All <ChevronRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {relatedNews.map((news) => (
+            <article key={news.id} className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg transition-shadow">
+              <Link to={`/news/${news.id}`} className="block">
+                <div className="aspect-video overflow-hidden">
+                  <img 
+                    src={news.image}
+                    alt={news.title}
+                    className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                   />
-                  <button className="absolute bottom-4 right-4 p-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-500 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-indigo-600/30">
-                    <Send className="w-4 h-4" />
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="text-xs font-medium text-blue-600 dark:text-blue-400">
+                      {news.category}
+                    </span>
+                    <span className="text-xs text-gray-500 dark:text-gray-400">
+                      {news.date}
+                    </span>
+                  </div>
+                  <h3 className="font-semibold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                    {news.title}
+                  </h3>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 line-clamp-2">
+                    {news.content.substring(0, 100)}...
+                  </p>
+                </div>
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* Comments Section */}
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="bg-white dark:bg-gray-900 rounded-2xl border border-gray-200 dark:border-gray-800 p-8">
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-8">
+            Comments ({comments.length})
+          </h2>
+
+          {/* Comment Form */}
+          <div className="mb-8">
+            <div className="flex gap-4">
+              <div className="w-10 h-10 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center flex-shrink-0">
+                <User className="w-5 h-5 text-gray-600 dark:text-gray-300" />
+              </div>
+              <div className="flex-1">
+                <textarea
+                  placeholder="Share your thoughts..."
+                  className="w-full p-3 border border-gray-300 dark:border-gray-600 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-800"
+                  rows={3}
+                />
+                <div className="mt-2 flex justify-end">
+                  <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                    <Send className="w-4 h-4 inline mr-2" />
+                    Post Comment
                   </button>
                 </div>
               </div>
+            </div>
+          </div>
 
-              {/* Comment list */}
-              <div className="space-y-8 pt-4">
-                {comments.map((c, idx) => (
-                  <div key={idx} className="flex gap-4 group">
-                    <div className="w-11 h-11 rounded-full overflow-hidden border border-gray-100 dark:border-white/10 flex-shrink-0">
-                      <img src={c.avatar} className="w-full h-full object-cover" alt="" />
+          {/* Comments List */}
+          <div className="space-y-6">
+            {comments.map((comment, idx) => (
+              <div key={idx} className="flex gap-4">
+                <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0">
+                  <img src={comment.avatar} className="w-full h-full object-cover" alt={comment.name} />
+                </div>
+                <div className="flex-1">
+                  <div className="flex items-center justify-between mb-2">
+                    <div>
+                      <p className="font-semibold text-gray-900 dark:text-white">{comment.name}</p>
+                      <p className="text-sm text-gray-500 dark:text-gray-400">{comment.date}</p>
                     </div>
-                    <div className="flex-1 space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-3">
-                          <span className="font-black text-base text-gray-900 dark:text-white">{c.name}</span>
-                          <span className="text-[10px] uppercase font-bold text-gray-400">{c.date}</span>
-                        </div>
-                        <button className="opacity-0 group-hover:opacity-100 transition-opacity text-gray-400 hover:text-gray-600 dark:hover:text-white">
-                          <MoreHorizontal className="w-4 h-4" />
-                        </button>
-                      </div>
-                      <p className="text-gray-600 dark:text-gray-300 leading-relaxed font-medium">{c.text}</p>
-                      <div className="flex gap-5 pt-1">
-                        <button className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition-colors">ወደድኩ</button>
-                        <button className="text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-indigo-600 transition-colors">መልስ</button>
-                      </div>
-                    </div>
+                    <button className="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+                      <MoreHorizontal className="w-4 h-4" />
+                    </button>
                   </div>
-                ))}
+                  <p className="text-gray-700 dark:text-gray-300">{comment.text}</p>
+                  <div className="mt-2 flex gap-4">
+                    <button className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+                      <ThumbsUp className="w-4 h-4 inline mr-1" />
+                      Like
+                    </button>
+                    <button className="text-sm text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
+                      Reply
+                    </button>
+                  </div>
+                </div>
               </div>
-            </section>
+            ))}
           </div>
         </div>
       </section>

@@ -58,7 +58,7 @@ const ChoirPage = () => {
         <div className="max-w-7xl mx-auto px-6">
           
           {/* Hero Section */}
-          <div className="relative mb-48 text-center pt-20">
+          <div className="relative mb-32 text-center pt-16">
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -69,14 +69,14 @@ const ChoirPage = () => {
                 የመዘምራን ክፍል
               </div>
               
-              <h1 className="text-7xl md:text-9xl lg:text-[130px] font-black text-gray-900 dark:text-white tracking-tighter leading-[0.85] mb-12 uppercase italic transition-colors">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-black text-gray-900 dark:text-white tracking-tighter leading-[0.9] mb-8 uppercase italic transition-colors">
                 ለጌታ <br /> 
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500">
                   የተለየ ምስጋና
                 </span>
               </h1>
               
-              <p className="text-2xl md:text-3xl text-gray-500 dark:text-gray-400 font-medium max-w-4xl mx-auto leading-tight italic transition-colors">
+              <p className="text-lg text-gray-500 dark:text-gray-400 font-medium max-w-4xl mx-auto leading-tight italic transition-colors">
                 "እግዚአብሔርን አመስግኑ፤ ስሙንም ጥሩ፤ አሕዛብን ሥራውን አስታውቁ።" <br />
                 <span className="text-sm font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mt-4 block transition-colors">— መዝሙረ ዳዊት 105፡1</span>
               </p>
@@ -91,7 +91,7 @@ const ChoirPage = () => {
           </div>
 
           {/* Intro Section */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center mb-48">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center mb-32">
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -101,7 +101,7 @@ const ChoirPage = () => {
               <div className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-black uppercase tracking-[0.4em] text-xs mb-8 transition-colors">
                 <Mic2 className="w-4 h-4" /> ራዕያችን
               </div>
-              <h2 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white leading-[0.9] tracking-tighter mb-10 italic uppercase transition-colors">
+              <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white leading-[0.9] tracking-tighter mb-6 italic uppercase transition-colors">
                 በመንፈስ ቅዱስ <br /> <span className="text-gray-300 dark:text-gray-700 transition-colors">የተሞላ አምልኮ።</span>
               </h2>
               <p className="text-xl text-gray-500 dark:text-gray-400 leading-relaxed mb-8 italic transition-colors">
@@ -143,9 +143,9 @@ const ChoirPage = () => {
           </div>
 
           {/* Different Choirs */}
-          <div className="mb-48">
-            <div className="text-center mb-24">
-              <h2 className="text-5xl md:text-7xl font-black text-gray-900 dark:text-white leading-none tracking-tighter italic uppercase mb-6 transition-colors">
+          <div className="mb-32">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-4xl font-black text-gray-900 dark:text-white leading-none tracking-tighter italic uppercase mb-4 transition-colors">
                 የአገልግሎት <span className="text-gray-300 dark:text-gray-600 transition-colors">ክፍሎቻችን</span>
               </h2>
             </div>
@@ -190,10 +190,10 @@ const ChoirPage = () => {
           >
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-20 mix-blend-overlay" />
             <div className="relative z-10">
-              <h2 className="text-5xl md:text-7xl font-black text-white leading-none tracking-tighter mb-8 italic uppercase transition-colors">
+              <h2 className="text-3xl md:text-4xl font-black text-white leading-none tracking-tighter mb-6 italic uppercase transition-colors">
                 ድምፅዎን <br /> <span className="text-purple-300 transition-colors">ለጌታ ያውሉ።</span>
               </h2>
-              <p className="text-xl text-purple-200 font-medium mb-12 max-w-2xl mx-auto leading-relaxed italic transition-colors">
+              <p className="text-lg text-purple-200 font-medium mb-8 max-w-2xl mx-auto leading-relaxed italic transition-colors">
                 የመዘመር ስጦታ ካልዎት እና አብረውን ጌታን ማገልገል ከፈለጉ፣ የመዘምራን ክፍላችንን ይቀላቀሉ። የምዝገባ ጊዜ ክፍት ነው!
               </p>
               
