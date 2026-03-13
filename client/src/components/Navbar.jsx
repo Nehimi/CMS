@@ -42,7 +42,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
           }
         } catch (err) {
           console.error("Role check failed", err);
-          // Fallback if network fails
+        
           const userEmail = user?.primaryEmailAddress?.emailAddress;
           if (userEmail === 'nehimiagulufa748@gmail.com') {
             setIsAdmin(true);
@@ -62,7 +62,11 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             <img 
               src={logo} 
               alt="በመስቀሉ ስራ የተዋጀች ዓለም አቀፍ ቤተክርስቲያን" 
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover scale-150"
+              style={{
+                objectPosition: 'center',
+                objectFit: 'cover'
+              }}
             />
           </div>
           <div className="flex flex-col">
