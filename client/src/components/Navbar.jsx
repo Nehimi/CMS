@@ -57,8 +57,12 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400" />
       <div className="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
         <Link to="/home" className="flex items-center gap-4 group cursor-pointer">
-          <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-200 dark:shadow-none group-hover:rotate-[360deg] transition-transform duration-1000">
-            <ShieldCheck className="w-8 h-8 text-white" />
+          <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-200 dark:shadow-none group-hover:rotate-[360deg] transition-transform duration-1000 overflow-hidden">
+            <img 
+              src="/src/assets/logo.png" 
+              alt="በመስቀሉ ስራ የተዋጀች ዓለም አቀፍ ቤተክርስቲያን" 
+              className="w-full h-full object-contain"
+            />
           </div>
           <div className="flex flex-col">
             <span className="text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-none">በመስቀሉ ስራ
