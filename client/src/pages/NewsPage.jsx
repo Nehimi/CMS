@@ -88,7 +88,25 @@ const NewsPage = () => {
       size: "standard",
       readTime: "8 min",
       views: "920"
-    }
+    },
+  {
+  id: 6,
+  category: "መንፈሳዊ ህይወት",
+  title: "በልባዊ አምልኮ እና በምልጃ የተሞላ ድንቅ ቆይታ",
+  excerpt: "ዕድሜና ጾታ ሳይለይ መላው ማህበረሰብ በአንድነት ተሰብስቦ የእግዚአብሔርን ፊት የፈለገበትና በመለኮታዊ ኃይል የታደሰበት ልዩ የአምልኮ ጊዜ ነበር።",
+  date: "መጋቢት 04, 2018", 
+  image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/517098430_1098557355496308_2072175900409964977_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE05K2cRlqzLm1d6K9UUATjDV9-stXLQkkNX36y1ctCSZ0tLFA0ItRnph9S6HAlToh1oMWjNB2oB-sknhSnBrAf&_nc_ohc=uszCZkAxS68Q7kNvwEfE-Tq&_nc_oc=AdnryZJ31jZIlJBcyzoc5KJ-5mB2OmPg3wdAFVffDsZR5W6UGBEb0W8ywknG60RdS6Q&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=TzhwMArLAgx3rjZoVPrzRw&_nc_ss=8&oh=00_Afw_o2vWjq9bMiA339xsk875cFNqKffoj-cnayMcds3wTg&oe=69BA1F86",
+  author: "የሚዲያ ክፍል",
+  size: "landscape",
+  readTime: "4 min",
+  views: "1,240",
+  details: {
+    location: "ጊዜያዊ የአምልኮ ድንኳን (ከዶንሶ ትምህርት ቤት ወረድ ብሎ)",
+    event: "የሳምንታዊ የጸሎት እና የምልጃ መርሃ-ግብር",
+    impact: "ከ200 በላይ ምእመናን የተሳተፉበት"
+  }
+
+}
   ]
 
   const filteredNews = newsItems.filter(item => {
