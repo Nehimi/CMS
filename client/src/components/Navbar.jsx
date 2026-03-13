@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from '../context/ThemeContext'
 import { SignedIn, SignedOut, UserButton, useUser, useAuth } from '@clerk/clerk-react'
+import logo from '../assets/logo.png'
 
 const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
   const { theme, toggleTheme } = useTheme();
@@ -59,7 +60,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
         <Link to="/home" className="flex items-center gap-4 group cursor-pointer">
           <div className="w-14 h-14 bg-indigo-600 rounded-2xl flex items-center justify-center shadow-2xl shadow-indigo-200 dark:shadow-none group-hover:rotate-[360deg] transition-transform duration-1000 overflow-hidden">
             <img 
-              src="/src/assets/logo.png" 
+              src={logo} 
               alt="በመስቀሉ ስራ የተዋጀች ዓለም አቀፍ ቤተክርስቲያን" 
               className="w-full h-full object-contain"
             />
