@@ -113,7 +113,7 @@ const NewsPage = () => {
   excerpt: "በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላበት እና የወጣቶች ተሳትፎ በላቀ ሁኔታ የታየበት ነበር።",
   content: `በሆሳዕና አማሮ ከለ አካባቢ በሚገኘው ማዕከላችን የተካሄደው ይህ ልዩ የምስጋና ፕሮግራም በዝማሬ፣ በቃል እና በታላቅ አምልኮ የታጀበ ነበር። በዕለቱም በርካታ ወጣቶች በንቃት የተሳተፉበት ሲሆን፣ በመለኮታዊ ኃይል የታደሰ ድንቅ የአምልኮ ጊዜን በጋራ አሳልፈናል። ይህ መንፈሳዊ ጉዞ ወንጌልን በዘመናዊ መንገድ ለማድረስ ለምናደርገው ጥረት ትልቅ መነሳሳትን ፈጥሯል።`,
   date: "መጋቢት 05, 2026",
-  image: "https://z-p3-scontent.fadd1-1.fna.fbcdn.net/v/t39.30808-6/...", // image URL
+  image: "https://z-p3-scontent.fadd1-1.fna.fbcdn.net/v/t39.30808-6/648979882_1284646546887387_8914988923508547750_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEO3Y6v86qLXopnsxEG0Yauz-h7e_vdBWrP6Ht7-90Fav-UY31_qp7f9eiNQ25sGwIPBTAO6L0hLYj8wztcGYA6&_nc_ohc=Y4S-tvkrKIkQ7kNvwGEHcSn&_nc_oc=Adk9GLeZHW3UTjtOGSXOa4i-fcae8dXpxJVwF4w-dneIv-tC6KRc5SNjBcPiVopJ3O4&_nc_zt=23&_nc_ht=z-p3-scontent.fadd1-1.fna&_nc_gid=gLmQmAjZ-kFwfrgswnHeNQ&_nc_ss=8&oh=00_AfxqH1KMgxh5XIzLp6waU75uWb0eC7r2hDTAUxkEp_FM_g&oe=69BA1FFC", // image URL
   author: "የሚዲያ ክፍል",
   size: "landscape",
   readTime: "5 min",
@@ -122,6 +122,24 @@ const NewsPage = () => {
     location: "አማሮ ከለ አካባቢ",
     speaker: "የወጣቶች አገልግሎት መሪ",
     highlights: ["ልባዊ አምልኮ", "የቃል ትምህርት", "የምስጋና ጸሎት"]
+  }
+},
+{
+  id: 8,
+  category: "ትምህርት",
+  title: "ራዕይን መከተልና በትውልድ ላይ ተፅዕኖ መፍጠር",
+  excerpt: "እውነተኛ መሪነት ራዕይን ከመቀበል ባለፈ ያንን ራዕይ በትዕግስት እና በእምነት ወደ መሬት ማውረድ ነው።",
+  content: `ራዕይ የነገው ማንነታችን መነጽር ነው። በዚህ ልዩ የትምህርት መርሃ-ግብር ላይ ባለራዕዩ መሪ መጋቢ (ፓስተር) ለአገልግሎታችን እና ለማህበረሰባችን ያለውን ትልቅ ራዕይ አጋርተዋል። ትውልድን በወንጌልና በቴክኖሎጂ የማነጽ ጉዟችን የዚሁ ትልቅ ራዕይ አካል ሲሆን፣ እያንዳንዱ አማኝ የራሱን ድርሻ እንዲወጣ ጥሪ ቀርቧል።`,
+  date: "መጋቢት 04, 2026",
+  image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=gfaMYuelmEO-ppq73OqdLQ&_nc_ss=8&oh=00_AfyPrJtGqF6-joiIJY-ynb6wP9me0LM_YwYCV9GAz-wQeg&oe=69BA377B",
+  author: "የአመራር ዘርፍ",
+  size: "portrait",
+  readTime: "7 min",
+  views: "2.8k",
+  details: {
+    location: "ዋናው የመሰብሰቢያ አዳራሽ",
+    speaker: "ባለራዕዩ መሪ",
+    focus: "ራዕይ፣ አመራር፣ ትውልድ"
   }
 }
 
