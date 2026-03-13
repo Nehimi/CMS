@@ -114,7 +114,7 @@ const HomePage = () => {
             <div>
               <span className="text-indigo-600 font-black uppercase tracking-widest text-sm">በየሳምንቱ ይቀላቀሉን</span>
               <h2 className="text-5xl md:text-7xl font-black italic tracking-tighter mt-4 text-gray-900 dark:text-white uppercase leading-none">
-                የስራ <br /> ሰዓቶች
+               የአምልኮ <br /> ሰዓታት
               </h2>
             </div>
 

@@ -133,7 +133,7 @@ const NewsDetailPage = () => {
       title: "ራዕይን መከተልና በትውልድ ላይ ተፅዕኖ መፍጠር",
       content: `ራዕይ የነገው ማንነታችን መነጽር ነው። በዚህ ልዩ የትምህርት መርሃ-ግብር ላይ ባለራዕዩ መሪ መጋቢ (ፓስተር) ለአገልግሎታችን እና ለማህበረሰባችን ያለውን ትልቅ ራዕይ አጋርተዋል። ትውልድን በወንጌልና በቴክኖሎጂ የማነጽ ጉዟችን የዚሁ ትልቅ ራዕይ አካል ሲሆን፣ እያንዳንዱ አማኝ የራሱን ድርሻ እንዲወጣ ጥሪ ቀርቧል።`,
       date: "መጋቢት 04, 2026",
-      image: "image_67d2c5.png",
+      image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=gfaMYuelmEO-ppq73OqdLQ&_nc_ss=8&oh=00_AfyPrJtGqF6-joiIJY-ynb6wP9me0LM_YwYCV9GAz-wQeg&oe=69BA377B",
       author: "የአመራር ዘርፍ",
       readTime: "7 min",
       views: "2.8k"
@@ -145,9 +145,9 @@ const NewsDetailPage = () => {
   const relatedNews = newsItems.filter(n => n.id !== article.id).slice(0, 3)
 
   const galleryImages = [
-    "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&q=80&w=800",
-    "https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&q=80&w=800",
-    "https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&q=80&w=800"
+    "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=gfaMYuelmEO-ppq73OqdLQ&_nc_ss=8&oh=00_AfyPrJtGqF6-joiIJY-ynb6wP9me0LM_YwYCV9GAz-wQeg&oe=69BA377B",
+    "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475775027_983196753699036_8820102333281162010_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGymnx5mwfAwdD-d5Im6EsqiqKvxDKo5QGKoq_EMqjlAUVe5huWah_XDTPUHMIm4xGyAVbdPx_WlQf9hmHLq7TL&_nc_ohc=UvPfgiPqtN0Q7kNvwHvmXBL&_nc_oc=AdnqawK-8o4lcAzNSmiDuF2leqQl5U2lc3l0cfBN4VtOeutva1Kg5DsZ4rRkf22S5pM&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=i79iq0vtja3O5YmHYKf6Yg&_nc_ss=8&oh=00_Afzr2n0EBjH4r02Ai6RImlJqdWshKf577WqP-oDbzWbkIg&oe=69BA19F5",
+    "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/474874376_979110414107670_8079655395421292199_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeERimPLrGtAyP_nvmClBTTa34JJ5ydVW4LfgknnJ1VbggMctfQYBr0cUom1LM_4ts2SZW9XrN_WyZ2Ov4lwffbV&_nc_ohc=CrNNB--MO7wQ7kNvwEB9B3G&_nc_oc=Adl1xoq1Cfe1EWqX6ZFU1Ep4RiALAqGdT9HouJqUNUEct6w0DXA8hnSjW_UBm58lBIQ&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=v6Cpno4IR9oPmVgLCTpOqw&_nc_ss=8&oh=00_AfwQKGP-beicdpQs4PF1Or4KqnYmmHi908b7AIT5Afj-FQ&oe=69BA238C"
   ]
 
   const comments = [
@@ -187,6 +187,16 @@ const NewsDetailPage = () => {
             src={article.image} 
             alt={article.title}
             className="w-full h-full object-contain max-h-[600px]"
+            onError={(e) => {
+              console.error('Image failed to load:', article.image);
+              console.log('Article ID:', article.id);
+              console.log('Article title:', article.title);
+              // Try a fallback image
+              e.target.src = 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1200';
+            }}
+            onLoad={() => {
+              console.log('Image loaded successfully:', article.image);
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         </div>
