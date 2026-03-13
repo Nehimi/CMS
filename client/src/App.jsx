@@ -1,4 +1,3 @@
-import LandingPage from './pages/LandingPage'
 import HomePage from './pages/HomePage'
 import RegistrationPage from './pages/RegistrationPage'
 import VisionPage from './pages/VisionPage'
@@ -21,14 +20,14 @@ import CookiesPolicyPage from './pages/CookiesPolicyPage'
 import ContactPage from './pages/ContactPage'
 import Dashboard from './pages/Dashboard'
 import AdminRoute from './components/AdminRoute'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 
 function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<LandingPage />} />
+        <Route path="/" element={<Navigate to="/home" replace />} />
         <Route path="/home" element={<HomePage />} />
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/vision" element={<VisionPage />} />
