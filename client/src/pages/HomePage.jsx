@@ -25,7 +25,7 @@ const HomePage = () => {
       <section className="relative min-h-[80vh] md:min-h-[90vh] flex flex-col justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=8YhhanAkaj9iMQL3jQPh2Q&_nc_ss=8&oh=00_Afy84m5-4Z1wq2ANmfE9sv6TNUawiNuHRvnjMxjtOyaH_Q&oe=69BA377B"
+            src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&q=80&w=2000"
             alt="Church Worship"
             className="w-full h-full object-cover brightness-[0.3]"
           />
@@ -122,7 +122,7 @@ const HomePage = () => {
               {[
                 { day: "እሁድ", time: "09:00 ጠዋት - 12:30", desc: "ዋናው የአምልኮ ስርጭት" },
                 { day: "ረቡዕ", time: "05:30 - 07:30 ምሽት", desc: "የመጽሐፍ ትምህርት እና ጸሎት" },
-                { day: "ሃሙስ", time: "06:00 - 08:00 ምሽት", desc: "የወጣቶች አገልግሎት እና ጸሎት" }
+                { day: "ሃሙስ", time: "06:00 - 08:00 ምሽት", desc: "የወጣቶች ሚኒስትሪ ስብሰባ" }
               ].map((service, idx) => (
                 <div key={idx} className="flex flex-col md:flex-row md:items-center justify-between p-4 md:p-6 bg-white dark:bg-zinc-900 rounded-2xl md:rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow">
                   <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-0">
@@ -154,7 +154,7 @@ const HomePage = () => {
           <div className="flex-1 w-full">
             <div className="relative rounded-[20px] md:rounded-[30px] overflow-hidden border-4 border-white dark:border-white/10 shadow-xl h-[300px] md:h-[400px] group">
               <img
-                src="https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/608900630_1232141335471242_7087667444874608103_n.jpg?stp=dst-jpg_s720x720_tt6&_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEl-at5smEUMboiLc2jMY2FajtfyqOQ_25qO1_Ko5D_bhTvF-ZJzonDmT7T8Y_9ATi-2CjfbwJGmjuhdVn70XKM&_nc_ohc=wL2O3j74ATcQ7kNvwE9axXU&_nc_oc=AdkvePxSjBEMO6KakYazV3YZW56U26lQf6HfqGG1So2BZMkTjxYyH6KT_lSwAo5mhfw&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=SQNZBGKWBZ6DhFBrXWfoXA&_nc_ss=8&oh=00_Afzm3GaaFplgvoJrYHP_NXSC4OGULgtOMZJU3g1cKjb7NA&oe=69B7C55C"
+                src="https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=gfaMYuelmEO-ppq73OqdLQ&_nc_ss=8&oh=00_AfyPrJtGqF6-joiIJY-ynb6wP9me0LM_YwYCV9GAz-wQeg&oe=69BA377B"
                 alt="Church Service Times"
                 className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 loading="lazy"
