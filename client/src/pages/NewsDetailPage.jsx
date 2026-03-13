@@ -145,11 +145,11 @@ const NewsDetailPage = () => {
 
       {/* Modern Hero Section */}
       <section className="relative">
-        <div className="relative h-96 md:h-[500px] overflow-hidden">
+        <div className="relative h-auto md:h-[600px] overflow-hidden bg-gray-100 dark:bg-gray-900">
           <img 
             src={article.image} 
             alt={article.title}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-contain max-h-[600px]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         </div>
