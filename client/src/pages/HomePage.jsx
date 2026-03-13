@@ -42,17 +42,17 @@ const HomePage = () => {
             <div className="inline-flex items-center gap-2 md:gap-3 px-4 md:px-6 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
               <span className="text-xs md:text-sm font-black text-white uppercase tracking-widest">
-               እንኳን ደህና መጡ
+            እንኳን ደህና መጡ!
               </span>
             </div>
 
             <h1 className="text-4xl md:text-6xl lg:text-8xl font-black text-white leading-[0.85] tracking-tighter uppercase italic drop-shadow-2xl">
               በመለኮት <br />
-              <span className="text-indigo-400">ኃይሊ መለወጥ።</span>
+              <span className="text-indigo-400">ኃይል መለወጥ</span>
             </h1>
 
             <p className="text-lg md:text-xl lg:text-3xl text-gray-300 font-medium italic leading-relaxed max-w-2xl">
-              በእምነት፣ በተስፋ እና በፍቅር የተዋቀለ ማህበረሰብ። በክርስቶስ ያድገን እና በፍላጎት ተሞልተን ለእድሜያችን እንገለግል።
+              በእምነት፣ በተስፋ እና በፍቅር የተገነባ ማህበረሰብ። በክርስቶስ እያደግን፣ በቅንነት ተሞልተን ለዘመናችን እናገልግል።
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-6 md:pt-8">
@@ -62,7 +62,7 @@ const HomePage = () => {
                 </button>
               </Link>
               <button className="w-full sm:w-auto px-8 md:px-12 py-4 md:py-6 bg-white/10 backdrop-blur-md text-white font-black italic uppercase text-sm md:text-base rounded-full hover:bg-white/20 hover:scale-105 transition-all duration-300 border-2 border-white/20 shadow-xl flex items-center justify-center gap-3 md:gap-4">
-                ቀጥታ ይዩ <PlayCircle className="w-4 h-4 md:w-5 md:h-5" />
+                መጪ መርሃ-ግብሮች <PlayCircle className="w-4 h-4 md:w-5 md:h-5" />
               </button>
             </div>
           </motion.div>
@@ -79,7 +79,7 @@ const HomePage = () => {
               ከአዳዲስ ስብሰባችን፣ የጸሎት ሌሊቶች እና የወጣቶች ፕሮግራሞች ጋር ይገናኙ።
             </p>
             <Link to="/events" className="inline-flex items-center gap-2 text-xs md:text-sm font-black uppercase tracking-widest hover:text-indigo-200">
-              የስራ ሰሌዳ ይመልከቱ <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
+              የአምልኮ ሰዓታት <ArrowRight className="w-3 h-3 md:w-4 md:h-4" />
             </Link>
           </div>
 
@@ -96,7 +96,7 @@ const HomePage = () => {
 
           <div className="bg-gray-50 dark:bg-zinc-900/50 rounded-[20px] md:rounded-[40px] p-6 md:p-10 text-gray-900 dark:text-white shadow-xl hover:-translate-y-2 transition-transform duration-500 cursor-pointer group border border-gray-200 dark:border-white/5">
             <Heart className="w-8 h-8 md:w-12 md:h-12 mb-4 md:mb-6 text-red-500 group-hover:scale-110 transition-transform" />
-            <h3 className="text-xl md:text-3xl font-black italic uppercase mb-2 md:mb-4">በመረጃው ይስጡ</h3>
+            <h3 className="text-xl md:text-3xl font-black italic uppercase mb-2 md:mb-4">አገልግሎቱን ይደግፉ</h3>
             <p className="text-gray-600 dark:text-gray-400 font-medium mb-4 md:mb-8 leading-relaxed text-sm md:text-base">
               የእግዚአብሔርን መንግሥት ለማስፋፋት እና የአገልግሎታችንን ለመደገፍ ከእኛ ጋር በገንዘብ ይተባበሩ።
             </p>
@@ -120,9 +120,9 @@ const HomePage = () => {
 
             <div className="space-y-6">
               {[
-                { day: "እሁድ", time: "09:00 ጠዋት - 12:30 ልደታ", desc: "ዋናው የአምልኮ ስርጭት" },
-                { day: "ረቡዕ", time: "05:30 ልደታ - 07:30 ምሽት", desc: "የመጽሐፍ ትምህርት እና ጸሎት" },
-                { day: "ዓርብ", time: "06:00 ልደታ - 08:00 ምሽት", desc: "የወጣቶች ሚኒስትሪ ስብሰባ" }
+                { day: "እሁድ", time: "09:00 ጠዋት - 12:30", desc: "ዋናው የአምልኮ ስርጭት" },
+                { day: "ረቡዕ", time: "05:30 - 07:30 ምሽት", desc: "የመጽሐፍ ትምህርት እና ጸሎት" },
+                { day: "ሃሙስ", time: "06:00 - 08:00 ምሽት", desc: "የወጣቶች አገልግሎት እና ጸሎት" }
               ].map((service, idx) => (
                 <div key={idx} className="flex flex-col md:flex-row md:items-center justify-between p-4 md:p-6 bg-white dark:bg-zinc-900 rounded-2xl md:rounded-3xl border border-gray-100 dark:border-white/5 shadow-sm hover:shadow-xl transition-shadow">
                   <div className="flex items-center gap-3 md:gap-4 mb-3 md:mb-0">
