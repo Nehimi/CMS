@@ -62,7 +62,11 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             <img 
               src={logo} 
               alt="በመስቀሉ ስራ የተዋጀች ዓለም አቀፍ ቤተክርስቲያን" 
-              className="w-full h-full object-contain"
+              className="w-full h-full object-cover scale-150"
+              style={{
+                objectPosition: 'center',
+                objectFit: 'cover'
+              }}
             />
           </div>
           <div className="flex flex-col">
