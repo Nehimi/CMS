@@ -48,7 +48,7 @@ const HomePage = () => {
 
             <h1 className="text-4xl md:text-6xl lg:text-8xl font-black text-white leading-[0.85] tracking-tighter uppercase italic drop-shadow-2xl">
               በመለኮት <br />
-              <span className="text-indigo-400">ተርጉምን።</span>
+              <span className="text-indigo-400">ኃይሊ መለወጥ።</span>
             </h1>
 
             <p className="text-lg md:text-xl lg:text-3xl text-gray-300 font-medium italic leading-relaxed max-w-2xl">
@@ -58,7 +58,7 @@ const HomePage = () => {
             <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-6 pt-6 md:pt-8">
               <Link to="/services" className="w-full sm:w-auto">
                 <button className="w-full sm:w-auto group px-8 md:px-12 py-4 md:py-6 bg-white text-black font-black italic uppercase text-sm md:text-base rounded-full hover:bg-indigo-600 hover:text-white transition-all duration-300 shadow-2xl hover:shadow-3xl hover:-translate-y-1 flex items-center justify-center gap-3 md:gap-4">
-                  ይቅለቱን ይቀላቀሉ <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-2 transition-transform duration-300" />
+               ይቀላቀሉ <ArrowRight className="w-4 h-4 md:w-5 md:h-5 group-hover:translate-x-2 transition-transform duration-300" />
                 </button>
               </Link>
               <button className="w-full sm:w-auto px-8 md:px-12 py-4 md:py-6 bg-white/10 backdrop-blur-md text-white font-black italic uppercase text-sm md:text-base rounded-full hover:bg-white/20 hover:scale-105 transition-all duration-300 border-2 border-white/20 shadow-xl flex items-center justify-center gap-3 md:gap-4">
@@ -144,8 +144,9 @@ const HomePage = () => {
             <div className="flex items-center gap-3 md:gap-4 p-4 md:p-6 bg-indigo-600 rounded-2xl md:rounded-3xl text-white">
               <MapPin className="w-6 h-6 md:w-8 md:h-8 opacity-80" />
               <div>
-                <h4 className="text-lg md:text-xl font-black italic uppercase">አካሣ</h4>
-                <p className="font-medium opacity-90 text-sm md:text-base">ቤተክርስቲያን፣ 123 ጥሩ አቃቢ፣ አዲስ አበባ፣ ኢትዮጵያ</p>
+                <h4 className="text-lg md:text-xl font-black italic uppercase">አድራሻ</h4>
+                <p className="font-medium opacity-90 text-sm md:text-base">
+ከዶንሶ ትምህርት ቤት (Donso School) ወረድ ብሎ</p>
               </div>
             </div>
           </div>
