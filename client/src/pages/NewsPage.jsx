@@ -192,15 +192,15 @@ const NewsPage = () => {
 
 
           {/* Majesty Slim Nexus Filter Portal */}
-          <section className="relative mb-8 md:mb-20 px-4">
-            <div className="max-w-[1400px] mx-auto flex justify-center">
+          <section className="relative mb-8 md:mb-16 px-4">
+            <div className="max-w-[1400px] mx-auto flex justify-start md:justify-center overflow-hidden">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group inline-flex items-center gap-2 p-2 md:p-3 bg-transparent rounded-full overflow-hidden"
+                className="relative group flex md:inline-flex items-center gap-2 p-2 md:p-3 bg-transparent rounded-full overflow-x-auto no-scrollbar w-full md:w-auto"
               >
                 {/* Kinetic Star Filter Strip */}
-                <div className="flex items-center gap-2 md:gap-5 overflow-x-auto no-scrollbar py-1 px-1">
+                <div className="flex items-center gap-2 md:gap-5 py-1 px-4 md:px-1">
                   {categories.map(cat => (
                     <button
                       key={cat}
@@ -211,18 +211,18 @@ const NewsPage = () => {
                         }`}
                     >
                       <span className="relative z-10">{cat}</span>
-                      
+
                       {activeCategory === cat ? (
                         <motion.div
                           layoutId="starTab"
                           className="absolute inset-0 bg-indigo-600 z-0"
-                          style={{ 
+                          style={{
                             clipPath: 'polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%)',
                           }}
                           transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
                         />
                       ) : (
-                         <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/30 rounded-full -z-10 transition-all" />
+                        <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/30 rounded-full -z-10 transition-all" />
                       )}
                     </button>
                   ))}
@@ -254,13 +254,13 @@ const NewsPage = () => {
                       {item.category}
                     </div>
                     {item.size === 'featured' && (
-                       <motion.div 
-                         animate={{ scale: [1, 1.2, 1] }}
-                         transition={{ duration: 2, repeat: Infinity }}
-                         className="p-1.5 bg-indigo-600 rounded-xl shadow-lg shadow-indigo-600/40"
-                       >
-                         <Sparkles className="w-3.5 h-3.5 text-white" />
-                       </motion.div>
+                      <motion.div
+                        animate={{ scale: [1, 1.2, 1] }}
+                        transition={{ duration: 2, repeat: Infinity }}
+                        className="p-1.5 bg-indigo-600 rounded-xl shadow-lg shadow-indigo-600/40"
+                      >
+                        <Sparkles className="w-3.5 h-3.5 text-white" />
+                      </motion.div>
                     )}
                   </div>
                   <div className="absolute bottom-4 left-4">
@@ -358,7 +358,8 @@ const NewsPage = () => {
       </main>
 
       <Footer />
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&display=swap');
         body { font-family: 'Outfit', sans-serif; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
