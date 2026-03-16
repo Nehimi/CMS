@@ -1,15 +1,15 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Heart, 
-  ArrowRight, 
-  User, 
-  Mail, 
-  Phone, 
-  MessageSquare, 
-  Target, 
-  Star, 
-  CheckCircle2, 
+import {
+  Heart,
+  ArrowRight,
+  User,
+  Mail,
+  Phone,
+  MessageSquare,
+  Target,
+  Star,
+  CheckCircle2,
   ShieldCheck,
   Zap,
   Sparkles,
@@ -58,9 +58,9 @@ const CharityRegistrationPage = () => {
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 dark:opacity-30" />
       </div>
 
-      <main className="pt-32 md:pt-48 pb-32 px-6">
+      <main className="pt-20 md:pt-28 pb-32 px-6">
         <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
-          
+
           {/* Left Side: Inspiration */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -73,7 +73,7 @@ const CharityRegistrationPage = () => {
                 <Sparkles className="w-4 h-4" /> Become a Partner
               </div>
               <h1 className="text-6xl md:text-8xl font-black text-gray-900 dark:text-white leading-[0.85] tracking-tighter italic uppercase">
-                 አብሮ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-rose-700">ለመሥራት።</span>
+                አብሮ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-rose-700">ለመሥራት።</span>
               </h1>
               <p className="text-xl md:text-2xl text-gray-500 dark:text-gray-400 font-medium italic leading-relaxed max-w-xl">
                 ከእኛ ጋር በመሆን በወገኖቻችን ህይወት ላይ ተፅዕኖ ይፍጠሩ። የእርስዎ ፈቃደኝነት እና ትብብር ለብዙዎች ተስፋ ነው።
@@ -114,7 +114,7 @@ const CharityRegistrationPage = () => {
             <div className="relative group">
               {/* Glass Frame */}
               <div className="absolute inset-0 bg-gradient-to-br from-rose-600 to-indigo-600 rounded-[60px] blur-[2px] opacity-20 group-hover:opacity-40 transition-opacity" />
-              
+
               <div className="relative bg-white/80 dark:bg-black/80 backdrop-blur-3xl p-10 md:p-16 rounded-[60px] border border-white dark:border-white/10 shadow-2xl space-y-10">
                 <div className="text-center space-y-4">
                   <h2 className="text-3xl font-black italic uppercase tracking-tight text-gray-900 dark:text-white">የምዝገባ ቅጽ</h2>
@@ -123,50 +123,64 @@ const CharityRegistrationPage = () => {
 
                 <AnimatePresence mode="wait">
                   {!isSubmitted ? (
-                    <motion.form 
+                    <motion.form
                       key="form"
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
                       exit={{ opacity: 0 }}
-                      onSubmit={handleSubmit} 
+                      onSubmit={handleSubmit}
                       className="space-y-6"
                     >
                       {/* Name */}
                       <div className="relative group/field">
-                        <User className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within/field:text-rose-500 transition-colors" />
-                        <input 
-                          required
-                          type="text" 
-                          placeholder="ሙሉ ስም..."
-                          className="w-full bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-3xl py-6 pl-16 pr-8 text-base font-bold italic outline-none focus:border-rose-500 dark:focus:border-rose-500 transition-all text-gray-900 dark:text-white"
-                          value={formData.fullName}
-                          onChange={(e) => setFormData({...formData, fullName: e.target.value})}
-                        />
+                        {/* v20 Precision Border */}
+                        <div className="absolute -inset-[1.5px] bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 rounded-2xl md:rounded-[33px] opacity-0 group-focus-within/field:opacity-100 transition-opacity duration-500 blur-[0.4px]" />
+
+                        <div className="relative flex items-center bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-[32px] overflow-hidden transition-all group-focus-within/field:bg-white dark:group-focus-within/field:bg-black group-focus-within/field:shadow-2xl group-focus-within/field:shadow-indigo-500/20">
+                          <User className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within/field:text-indigo-500 group-focus-within/field:scale-110 transition-all" />
+                          <input
+                            required
+                            type="text"
+                            placeholder="ሙሉ ስም..."
+                            className="w-full bg-transparent py-6 pl-16 pr-8 text-base font-bold italic outline-none text-gray-900 dark:text-white placeholder:text-gray-300 dark:placeholder:text-white/10"
+                            value={formData.fullName}
+                            onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          />
+                        </div>
                       </div>
 
                       {/* Contact Info (Two Columns) */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {/* Email */}
                         <div className="relative group/field">
-                          <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within/field:text-rose-500 transition-colors" />
-                          <input 
-                            required
-                            type="email" 
-                            placeholder="ኢሜል..."
-                            className="w-full bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-3xl py-6 pl-16 pr-8 text-base font-bold italic outline-none focus:border-rose-500 dark:focus:border-rose-500 transition-all text-gray-900 dark:text-white"
-                            value={formData.email}
-                            onChange={(e) => setFormData({...formData, email: e.target.value})}
-                          />
+                          <div className="absolute -inset-[1.5px] bg-gradient-to-r from-purple-500 to-indigo-500 rounded-2xl md:rounded-[33px] opacity-0 group-focus-within/field:opacity-100 transition-opacity duration-500 blur-[0.4px]" />
+                          <div className="relative flex items-center bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-[32px] overflow-hidden transition-all group-focus-within/field:bg-white dark:group-focus-within/field:bg-black">
+                            <Mail className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within/field:text-purple-500 group-focus-within/field:scale-110 transition-all" />
+                            <input
+                              required
+                              type="email"
+                              placeholder="ኢሜል..."
+                              className="w-full bg-transparent py-6 pl-16 pr-8 text-base font-bold italic outline-none text-gray-900 dark:text-white placeholder:text-gray-300 dark:placeholder:text-white/10"
+                              value={formData.email}
+                              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                            />
+                          </div>
                         </div>
+
+                        {/* Phone */}
                         <div className="relative group/field">
-                          <Phone className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within/field:text-rose-500 transition-colors" />
-                          <input 
-                            required
-                            type="tel" 
-                            placeholder="ስልክ ቁጥር..."
-                            className="w-full bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-3xl py-6 pl-16 pr-8 text-base font-bold italic outline-none focus:border-rose-500 dark:focus:border-rose-500 transition-all text-gray-900 dark:text-white"
-                            value={formData.phone}
-                            onChange={(e) => setFormData({...formData, phone: e.target.value})}
-                          />
+                          <div className="absolute -inset-[1.5px] bg-gradient-to-r from-rose-500 to-orange-500 rounded-2xl md:rounded-[33px] opacity-0 group-focus-within/field:opacity-100 transition-opacity duration-500 blur-[0.4px]" />
+                          <div className="relative flex items-center bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-[32px] overflow-hidden transition-all group-focus-within/field:bg-white dark:group-focus-within/field:bg-black">
+                            <Phone className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 group-focus-within/field:text-rose-500 group-focus-within/field:scale-110 transition-all" />
+                            <input
+                              required
+                              type="tel"
+                              placeholder="ስልክ ቁጥር..."
+                              className="w-full bg-transparent py-6 pl-16 pr-8 text-base font-bold italic outline-none text-gray-900 dark:text-white placeholder:text-gray-300 dark:placeholder:text-white/10"
+                              value={formData.phone}
+                              onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                            />
+                          </div>
                         </div>
                       </div>
 
@@ -183,12 +197,11 @@ const CharityRegistrationPage = () => {
                             <button
                               key={type.id}
                               type="button"
-                              onClick={() => setFormData({...formData, serviceType: type.id})}
-                              className={`p-4 rounded-2xl border text-sm font-bold transition-all ${
-                                formData.serviceType === type.id 
-                                ? 'bg-rose-600 text-white border-rose-600 shadow-lg' 
+                              onClick={() => setFormData({ ...formData, serviceType: type.id })}
+                              className={`p-4 rounded-2xl border text-sm font-bold transition-all ${formData.serviceType === type.id
+                                ? 'bg-rose-600 text-white border-rose-600 shadow-lg'
                                 : 'bg-gray-50 dark:bg-white/5 border-gray-100 dark:border-white/10 text-gray-500'
-                              }`}
+                                }`}
                             >
                               {type.label}
                             </button>
@@ -198,54 +211,54 @@ const CharityRegistrationPage = () => {
 
                       {/* Message */}
                       <div className="relative group/field">
-                        <MessageSquare className="absolute left-6 top-8 w-5 h-5 text-gray-400 group-focus-within/field:text-rose-500 transition-colors" />
-                        <textarea 
-                          placeholder="ተጨማሪ ሃሳብ ካለዎት..."
-                          className="w-full bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-3xl py-8 pl-16 pr-8 text-base font-bold italic outline-none focus:border-rose-500 dark:focus:border-rose-500 transition-all text-gray-900 dark:text-white h-40 resize-none"
-                          value={formData.message}
-                          onChange={(e) => setFormData({...formData, message: e.target.value})}
-                        />
+                        <div className="absolute -inset-[1.5px] bg-gradient-to-r from-indigo-500 via-purple-500 to-rose-500 rounded-2xl md:rounded-[33px] opacity-0 group-focus-within/field:opacity-100 transition-opacity duration-500 blur-[0.4px]" />
+                        <div className="relative flex bg-gray-50/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl md:rounded-[32px] overflow-hidden transition-all group-focus-within/field:bg-white dark:group-focus-within/field:bg-black">
+                          <MessageSquare className="absolute left-6 top-8 w-5 h-5 text-gray-400 group-focus-within/field:text-indigo-500 transition-colors" />
+                          <textarea
+                            placeholder="ተጨማሪ ሃሳብ ካለዎት..."
+                            className="w-full bg-transparent py-8 pl-16 pr-8 text-base font-bold italic outline-none text-gray-900 dark:text-white h-40 resize-none placeholder:text-gray-300 dark:placeholder:text-white/10"
+                            value={formData.message}
+                            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                          />
+                        </div>
                       </div>
 
-                      <button 
+                      <button
                         type="submit"
-                        className="w-full group py-8 bg-rose-600 text-white rounded-[30px] font-black uppercase tracking-widest text-base hover:bg-black transition-all shadow-2xl active:scale-95 flex items-center justify-center gap-4"
+                        className="w-full group relative py-9 bg-rose-600 overflow-hidden rounded-[35px] text-white font-black uppercase tracking-[0.3em] text-base transition-all hover:bg-rose-500 hover:-translate-y-1.5 active:scale-95 shadow-[0_20px_50px_-15px_rgba(225,29,72,0.4)] flex items-center justify-center gap-6"
                       >
-                        ምዝገባውን ጨርስ <ArrowRight className="w-6 h-6 group-hover:translate-x-3 transition-transform" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[45deg] -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-1000" />
+                        ምዝገባውን ጨርስ
+                        <div className="relative flex items-center justify-center w-10 h-10 bg-white/10 rounded-full group-hover:scale-110 transition-transform">
+                          <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
+                        </div>
                       </button>
                     </motion.form>
                   ) : (
-                    <motion.div 
+                    <motion.div
                       key="success"
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       className="text-center py-20 space-y-8"
                     >
-                       <div className="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-green-500/40">
-                          <CheckCircle2 className="w-12 h-12 text-white" />
-                       </div>
-                       <h3 className="text-4xl font-black italic uppercase text-gray-900 dark:text-white">ተሳክቷል!</h3>
-                       <p className="text-xl text-gray-500 dark:text-gray-400 font-medium italic">
-                          ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል። በቅርቡ እናገኝዎታለን። <br /> ጌታ ይባርክዎ!
-                       </p>
-                       <div className="pt-10 flex flex-col items-center gap-4">
-                          <div className="flex gap-2">
-                             {[1, 2, 3].map(i => <div key={i} className="w-2 h-2 rounded-full bg-rose-600 animate-bounce" style={{ animationDelay: `${i * 0.2}s` }} />)}
-                          </div>
-                          <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Redirecting you back...</p>
-                       </div>
+                      <div className="w-24 h-24 bg-green-500 rounded-full flex items-center justify-center mx-auto shadow-2xl shadow-green-500/40">
+                        <CheckCircle2 className="w-12 h-12 text-white" />
+                      </div>
+                      <h3 className="text-4xl font-black italic uppercase text-gray-900 dark:text-white">ተሳክቷል!</h3>
+                      <p className="text-xl text-gray-500 dark:text-gray-400 font-medium italic">
+                        ምዝገባዎ በተሳካ ሁኔታ ተጠናቋል። በቅርቡ እናገኝዎታለን። <br /> ጌታ ይባርክዎ!
+                      </p>
+                      <div className="pt-10 flex flex-col items-center gap-4">
+                        <div className="flex gap-2">
+                          {[1, 2, 3].map(i => <div key={i} className="w-2 h-2 rounded-full bg-rose-600 animate-bounce" style={{ animationDelay: `${i * 0.2}s` }} />)}
+                        </div>
+                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Redirecting you back...</p>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-                
-                <div className="flex items-center justify-center gap-6 pt-6 border-t border-gray-100 dark:border-white/5">
-                  <div className="flex items-center gap-2 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                    <ShieldCheck className="w-4 h-4 text-green-500" /> Secure Data
-                  </div>
-                  <div className="flex items-center gap-2 text-[10px] font-black text-gray-400 uppercase tracking-widest">
-                    <Zap className="w-4 h-4 text-rose-500" /> Instant Review
-                  </div>
-                </div>
+
+
               </div>
             </div>
           </motion.div>
@@ -254,7 +267,8 @@ const CharityRegistrationPage = () => {
       </main>
 
       <Footer />
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style dangerouslySetInnerHTML={{
+        __html: `
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&display=swap');
         body { font-family: 'Outfit', sans-serif; }
       ` }} />
