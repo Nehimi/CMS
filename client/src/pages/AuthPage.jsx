@@ -186,18 +186,22 @@ const AuthPage = () => {
                                  appearance={{
                                     elements: {
                                        rootBox: "w-full",
-                                       card: "bg-transparent shadow-none w-full p-0 flex flex-col gap-8",
+                                       card: "bg-transparent shadow-none w-full p-0 flex flex-col mx-auto",
+                                       main: "w-full p-0 flex flex-col gap-8",
                                        header: "hidden",
-                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-xs font-black uppercase tracking-[0.2em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
-                                       formButtonPrimary: "w-full py-6 mt-6 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.3em] text-[10px]",
+                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
+                                       socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95",
+                                       formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.4em] text-[10px]",
                                        formFieldInput: "w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-300 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 outline-none transition-all shadow-inner",
-                                       formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.4em] ml-2",
+                                       formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.5em] ml-2",
                                        footerActionText: "text-gray-400 font-medium italic",
                                        footerActionLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] hover:underline ml-2 text-[10px]",
                                        dividerLine: "bg-gray-200 dark:bg-white/5",
-                                       dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.6em]",
+                                       dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.8em]",
                                        identityPreviewText: "text-white opacity-80",
-                                       identityPreviewEditButtonIcon: "text-white"
+                                       identityPreviewEditButtonIcon: "text-white",
+                                       formFieldInputShowPasswordButton: "text-gray-400 hover:text-indigo-600",
+                                       formResendCodeLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] text-[10px]"
                                     }
                                  }}
                                  routing="path"
@@ -218,16 +222,20 @@ const AuthPage = () => {
                                  appearance={{
                                     elements: {
                                        rootBox: "w-full",
-                                       card: "bg-transparent shadow-none w-full p-0 flex flex-col gap-6",
+                                       card: "bg-transparent shadow-none w-full p-0 flex flex-col mx-auto",
+                                       main: "w-full p-0 flex flex-col gap-8",
                                        header: "hidden",
-                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-xs font-black uppercase tracking-[0.2em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
-                                       formButtonPrimary: "w-full py-6 mt-6 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.3em] text-[10px]",
+                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
+                                       socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95",
+                                       formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.4em] text-[10px]",
                                        formFieldInput: "w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-300 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 outline-none transition-all shadow-inner",
-                                       formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.4em] ml-2",
+                                       formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.5em] ml-2",
                                        footerActionText: "text-gray-400 font-medium italic",
                                        footerActionLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] hover:underline ml-2 text-[10px]",
                                        dividerLine: "bg-gray-200 dark:bg-white/5",
-                                       dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.6em]",
+                                       dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.8em]",
+                                       formFieldInputShowPasswordButton: "text-gray-400 hover:text-indigo-600",
+                                       formResendCodeLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] text-[10px]"
                                     }
                                  }}
                                  routing="path"
