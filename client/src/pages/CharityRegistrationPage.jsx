@@ -225,12 +225,14 @@ const CharityRegistrationPage = () => {
 
                       <button
                         type="submit"
-                        className="w-full group relative py-9 bg-rose-600 overflow-hidden rounded-[35px] text-white font-black uppercase tracking-[0.3em] text-base transition-all hover:bg-rose-500 hover:-translate-y-1.5 active:scale-95 shadow-[0_20px_50px_-15px_rgba(225,29,72,0.4)] flex items-center justify-center gap-6"
+                        className="w-full group relative py-6 md:py-8 px-8 md:px-12 bg-rose-600 overflow-hidden rounded-[30px] md:rounded-[35px] text-white font-black uppercase tracking-[0.2em] text-sm md:text-base transition-all hover:bg-rose-500 hover:-translate-y-1 active:scale-95 shadow-[0_20px_40px_-10px_rgba(225,29,72,0.3)] flex items-center justify-between"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-[45deg] -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-1000" />
-                        ምዝገባውን ጨርስ
-                        <div className="relative flex items-center justify-center w-10 h-10 bg-white/10 rounded-full group-hover:scale-110 transition-transform">
-                          <ArrowRight className="w-5 h-5 group-hover:translate-x-1.5 transition-transform" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent skew-x-[45deg] -translate-x-[200%] group-hover:translate-x-[200%] transition-transform duration-1000" />
+                        <div className="w-11 h-11 opacity-0 pointer-events-none" /> {/* Spacer to keep text centered */}
+                        <span className="relative z-10">ምዝገባውን ጨርስ</span>
+                        <div className="relative flex items-center justify-center w-11 h-11 bg-white/10 backdrop-blur-md rounded-full group-hover:bg-white group-hover:text-rose-600 transition-all duration-300 shadow-xl">
+                          <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                          <div className="absolute inset-0 bg-white/20 blur-[10px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
                         </div>
                       </button>
                     </motion.form>

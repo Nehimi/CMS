@@ -56,8 +56,8 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
         <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400" />
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-24 flex items-center justify-between">
           <Link to="/news" className="flex items-center gap-2 md:gap-4 group cursor-pointer">
-            <div className="w-9 h-9 md:w-14 md:h-14 bg-indigo-600 rounded-full flex items-center justify-center shadow-2xl overflow-hidden group-hover:rotate-[360deg] transition-transform duration-1000">
-              <img src={logo} alt="Logo" className="w-full h-full object-cover scale-150" />
+            <div className="w-10 h-10 md:w-16 md:h-16 bg-white dark:bg-white rounded-full flex items-center justify-center shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-500 p-1">
+              <img src={logo} alt="Logo" className="w-full h-full object-contain" />
             </div>
             <div className="flex flex-col">
               <span className="text-sm md:text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-tight md:leading-none uppercase italic transition-all">በመስቀሉ ስራ <span className="text-indigo-600">ተዋጀች</span></span>

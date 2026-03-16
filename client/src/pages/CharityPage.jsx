@@ -254,7 +254,7 @@ const CharityPage = () => {
           <section className="relative py-12 md:py-20 px-4">
             <motion.div 
               whileHover={{ scale: 1.01 }}
-              className="max-w-[1400px] mx-auto bg-rose-600 rounded-[40px] md:rounded-[80px] p-10 md:p-24 overflow-hidden shadow-2xl shadow-rose-600/20 text-center space-y-8"
+              className="max-w-[1400px] mx-auto bg-rose-600 rounded-[40px] md:rounded-[80px] pt-8 md:pt-14 pb-10 md:pb-24 px-10 md:px-24 overflow-hidden shadow-2xl shadow-rose-600/20 text-center space-y-8"
             >
               <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-white/10 blur-[150px] rounded-full translate-x-1/2 -translate-y-1/2" />
               <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-black/20 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2" />
