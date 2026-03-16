@@ -92,8 +92,8 @@ const CharityPage = () => {
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 dark:opacity-40 pointer-events-none" />
       </div>
 
-      {/* Breaking Charity Ticker */}
-      <div className="fixed top-16 md:top-24 left-0 w-full z-40 bg-white/80 dark:bg-black/40 backdrop-blur-xl border-y border-gray-100 dark:border-white/5 py-3 md:py-4 overflow-hidden">
+      {/* Breaking Charity Ticker - Transparentized */}
+      <div className="fixed top-16 md:top-24 left-0 w-full z-40 bg-white/10 dark:bg-black/10 backdrop-blur-xl border-y border-gray-100 dark:border-white/5 py-3 md:py-4 overflow-hidden">
         <div className="max-w-[1700px] mx-auto px-4 md:px-12 flex items-center gap-4 md:gap-12">
           <div className="flex items-center gap-2 md:gap-3 bg-rose-600 px-3 md:px-4 py-1 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">
             <HandHeart className="w-2.5 h-2.5 md:w-3 md:h-3 animate-pulse" /> Impact Now
@@ -145,7 +145,7 @@ const CharityPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group inline-flex items-center gap-2 p-2 md:p-3 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-gray-100 dark:border-white/10 rounded-full shadow-xl md:shadow-2xl overflow-hidden"
+                className="relative group inline-flex items-center gap-2 p-2 md:p-3 bg-transparent rounded-full overflow-hidden"
               >
                 {/* Kinetic Tabs */}
                 <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-2">
@@ -168,7 +168,7 @@ const CharityPage = () => {
                           transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
                         />
                       ) : (
-                         <div className="absolute inset-0 bg-gray-50/50 dark:bg-white/5 border border-transparent group-hover/btn:border-rose-500/30 rounded-full -z-10 transition-all" />
+                         <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-rose-500/30 rounded-full -z-10 transition-all" />
                       )}
                     </button>
                   ))}
@@ -288,6 +288,8 @@ const CharityPage = () => {
       <style dangerouslySetInnerHTML={{ __html: `
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&display=swap');
         body { font-family: 'Outfit', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
       ` }} />
     </div>
   )
