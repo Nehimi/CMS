@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   Heart, 
-  Search, 
   ArrowRight, 
   Zap, 
   Globe, 
@@ -25,7 +24,6 @@ import Footer from '../components/Footer'
 
 const CharityPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [searchTerm, setSearchTerm] = useState('')
   const [activeCategory, setActiveCategory] = useState('ሁሉም')
   const navigate = useNavigate()
 
@@ -79,10 +77,7 @@ const CharityPage = () => {
   const categories = ['ሁሉም', 'ምግብ ድጋፍ', 'ትምህርት', 'ጤና', 'መጠለያ', 'ሚሲዮን']
 
   const filteredProjects = projects.filter(project => {
-    const matchesSearch = project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      project.subtitle.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = activeCategory === 'ሁሉም' || project.category === activeCategory
-    return matchesSearch && matchesCategory
+    return activeCategory === 'ሁሉም' || project.category === activeCategory
   })
 
   return (
@@ -144,36 +139,21 @@ const CharityPage = () => {
             </motion.div>
           </div>
 
-          {/* Majesty Slim Nexus Search & Filter */}
-          <section className="relative mb-12 md:mb-24 px-2 md:px-4">
-            <div className="max-w-[1400px] mx-auto">
+          {/* Majesty Slim Nexus Filter Portal */}
+          <section className="relative mb-12 md:mb-24 px-4">
+            <div className="max-w-[1400px] mx-auto flex justify-center">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group flex flex-col lg:flex-row items-stretch lg:items-center gap-2 md:gap-4 p-2 md:p-3 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-gray-100 dark:border-white/10 rounded-[28px] md:rounded-[35px] shadow-xl md:shadow-2xl overflow-hidden"
+                className="relative group inline-flex items-center gap-2 p-2 md:p-3 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-gray-100 dark:border-white/10 rounded-full shadow-xl md:shadow-2xl overflow-hidden"
               >
-                {/* Search Prism */}
-                <div className="flex-1 relative flex items-center">
-                  <Search className="absolute left-6 w-5 h-5 text-gray-400 group-hover:text-rose-500 transition-colors" />
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Search projects, categories..."
-                    className="w-full bg-gray-50/50 dark:bg-white/5 border-none outline-none pl-16 pr-8 py-5 md:py-6 rounded-2xl md:rounded-[28px] text-[13px] md:text-base font-bold italic placeholder:text-gray-400 transition-all focus:bg-white dark:focus:bg-white/10"
-                  />
-                  <div className="absolute right-6 hidden md:flex items-center gap-2 px-3 py-1 bg-rose-600 rounded-full text-[8px] font-black text-white uppercase tracking-widest">
-                    <Activity className="w-3 h-3" /> Live
-                  </div>
-                </div>
-
                 {/* Kinetic Tabs */}
-                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 lg:pb-0 px-2">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar px-2">
                   {categories.map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setActiveCategory(cat)}
-                      className={`relative px-6 py-4 md:py-5 rounded-2xl md:rounded-3xl text-[10px] md:text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap group/btn ${
+                      className={`relative px-6 md:px-8 py-4 md:py-5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest transition-all whitespace-nowrap group/btn ${
                         activeCategory === cat ? 'text-white' : 'text-gray-500 hover:text-gray-900 dark:hover:text-white'
                       }`}
                     >
@@ -188,7 +168,7 @@ const CharityPage = () => {
                           transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
                         />
                       ) : (
-                         <div className="absolute inset-0 bg-white/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl -z-10 group-hover/btn:border-rose-500/50 transition-all" />
+                         <div className="absolute inset-0 bg-gray-50/50 dark:bg-white/5 border border-transparent group-hover/btn:border-rose-500/30 rounded-full -z-10 transition-all" />
                       )}
                     </button>
                   ))}
