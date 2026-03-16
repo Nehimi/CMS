@@ -203,8 +203,8 @@ const NewsPage = () => {
                 animate={{ opacity: 1, y: 0 }}
                 className="relative group flex flex-col lg:flex-row items-stretch lg:items-center gap-2 md:gap-4 p-2 md:p-3 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-gray-100 dark:border-white/10 rounded-[28px] md:rounded-[35px] shadow-xl md:shadow-2xl overflow-hidden"
               >
-                {/* Search Prism - Left Side */}
-                <div className="relative flex-1 group/search">
+                {/* Search Prism - Left Side (Hidden on Mobile) */}
+                <div className="relative flex-1 group/search hidden md:flex">
                   <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
                     <Search className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-focus-within/search:text-indigo-500 transition-colors" />
                   </div>
