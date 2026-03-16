@@ -3,28 +3,17 @@ import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Play,
-  Search,
-  Calendar,
   User,
-  Tag,
-  Download,
-  Share2,
-  Filter,
-  ArrowRight,
-  Headphones,
-  Video,
-  FileText,
   Clock,
-  Sparkles,
-  ChevronRight,
-  Bookmark,
-  TrendingUp,
+  Star,
+  Eye,
+  Activity,
   Zap,
   Globe,
-  Bell,
-  Activity,
-  Star,
-  Eye
+  TrendingUp,
+  Sparkles,
+  ArrowRight,
+  Bell
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -32,7 +21,6 @@ import Footer from '../components/Footer'
 const SermonsPage = () => {
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [searchTerm, setSearchTerm] = useState('')
   const [activeCategory, setActiveCategory] = useState('ሁሉም')
 
   const categories = ['ሁሉም', 'የእሁድ ፕሮግራም', 'የጸሎት ጊዜ', 'ለወጣቶች', 'የትምህርት ተከታታይ', 'የሴቶች አገልግሎት']
@@ -89,10 +77,7 @@ const SermonsPage = () => {
   ]
 
   const filteredSermons = sermons.filter(sermon => {
-    const matchesSearch = sermon.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      sermon.preacher.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = activeCategory === 'ሁሉም' || sermon.category === activeCategory
-    return matchesSearch && matchesCategory
+    return activeCategory === 'ሁሉም' || sermon.category === activeCategory
   })
 
   return (
@@ -135,30 +120,16 @@ const SermonsPage = () => {
         <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-2 md:px-6 md:px-12">
 
 
-          {/* Majesty Slim Nexus Search & Filter */}
-          <section className="relative mb-12 md:mb-24 px-2 md:px-4">
-            <div className="max-w-[1400px] mx-auto">
+          {/* Majesty Slim Nexus Filter Portal */}
+          <section className="relative mb-12 md:mb-24 px-4">
+            <div className="max-w-[1400px] mx-auto flex justify-center">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group flex flex-col lg:flex-row items-stretch lg:items-center gap-2 md:gap-4 p-2 md:p-3 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-gray-100 dark:border-white/10 rounded-[28px] md:rounded-[35px] shadow-xl md:shadow-2xl overflow-hidden"
+                className="relative group inline-flex items-center gap-2 p-2 md:p-3 bg-transparent rounded-full overflow-hidden"
               >
-                {/* Search Prism */}
-                <div className="relative flex-1 group/search">
-                  <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-                    <Search className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-focus-within/search:text-indigo-500 transition-colors" />
-                  </div>
-                  <input
-                    type="text"
-                    value={searchTerm}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    placeholder="Search sermons, preachers..."
-                    className="w-full bg-gray-50/50 dark:bg-white/5 border border-transparent focus:border-indigo-500/20 pl-12 pr-12 md:pl-14 md:pr-16 py-3 md:py-4 rounded-[20px] md:rounded-[24px] text-sm md:text-base text-gray-900 dark:text-white placeholder-gray-500 outline-none transition-all italic font-semibold"
-                  />
-                </div>
-
                 {/* Filter Strip */}
-                <div className="flex items-center gap-2 md:gap-4 overflow-x-auto no-scrollbar lg:justify-end py-1 px-1">
+                <div className="flex items-center gap-2 md:gap-4 overflow-x-auto no-scrollbar py-1 px-1">
                   {categories.map(cat => (
                     <button
                       key={cat}
@@ -179,7 +150,7 @@ const SermonsPage = () => {
                           transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
                         />
                       ) : (
-                        <div className="absolute inset-0 bg-white/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl -z-10 group-hover/btn:border-indigo-500/50 transition-all" />
+                        <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/30 rounded-full -z-10 transition-all" />
                       )}
                     </button>
                   ))}

@@ -25,7 +25,6 @@ import Footer from '../components/Footer'
 const NewsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false)
   const [activeCategory, setActiveCategory] = useState('ሁሉም')
-  const [searchQuery, setSearchQuery] = useState('')
   const navigate = useNavigate()
 
   const categories = ['ሁሉም', 'ምስክርነት', 'ቤተክርስቲያን', 'መርሃ-ግብር', 'አለም-አቀፍ', 'ትምህርት']
@@ -149,10 +148,7 @@ const NewsPage = () => {
   ]
 
   const filteredNews = newsItems.filter(item => {
-    const matchesCategory = activeCategory === 'ሁሉም' || item.category === activeCategory
-    const matchesSearch = item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      item.excerpt.toLowerCase().includes(searchQuery.toLowerCase())
-    return matchesCategory && matchesSearch
+    return activeCategory === 'ሁሉም' || item.category === activeCategory
   })
 
   return (
@@ -195,31 +191,16 @@ const NewsPage = () => {
         <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-2 md:px-6 md:px-12">
 
 
-          {/* Majesty Slim Nexus - Mobile Optimized & Premium */}
-          <section className="relative mb-8 md:mb-20 px-2 md:px-4">
-            <div className="max-w-[1400px] mx-auto">
+          {/* Majesty Slim Nexus Filter Portal */}
+          <section className="relative mb-8 md:mb-20 px-4">
+            <div className="max-w-[1400px] mx-auto flex justify-center">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group flex flex-col lg:flex-row items-stretch lg:items-center gap-2 md:gap-4 p-2 md:p-3 bg-white/80 dark:bg-black/60 backdrop-blur-2xl border border-gray-100 dark:border-white/10 rounded-[28px] md:rounded-[35px] shadow-xl md:shadow-2xl overflow-hidden"
+                className="relative group inline-flex items-center gap-2 p-2 md:p-3 bg-transparent rounded-full overflow-hidden"
               >
-                {/* Search Prism - Left Side (Hidden on Mobile) */}
-                <div className="relative flex-1 group/search hidden md:flex">
-                  <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-                    <Search className="w-4 h-4 md:w-5 md:h-5 text-gray-400 group-focus-within/search:text-indigo-500 transition-colors" />
-                  </div>
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder="Search archives..."
-                    className="w-full bg-gray-50/50 dark:bg-white/5 border border-transparent focus:border-indigo-500/20 pl-12 pr-12 md:pl-14 md:pr-16 py-3 md:py-4 rounded-[20px] md:rounded-[24px] text-sm md:text-base text-gray-900 dark:text-white placeholder-gray-500 outline-none transition-all italic font-semibold"
-                  />
-                </div>
-
-                {/* Kinetic Star Filter Strip - Right Side / Bottom on Mobile */}
-                <div className="flex items-center gap-2 md:gap-5 overflow-x-auto no-scrollbar lg:justify-end py-1 px-1">
-
+                {/* Kinetic Star Filter Strip */}
+                <div className="flex items-center gap-2 md:gap-5 overflow-x-auto no-scrollbar py-1 px-1">
                   {categories.map(cat => (
                     <button
                       key={cat}
@@ -241,47 +222,12 @@ const NewsPage = () => {
                           transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
                         />
                       ) : (
-                         <div className="absolute inset-0 bg-white/50 dark:bg-white/5 border border-gray-100 dark:border-white/10 rounded-2xl -z-10 group-hover/btn:border-indigo-500/50 transition-all" />
-                      )}
-
-                      {activeCategory === cat && (
-                        <div className="absolute inset-0 bg-indigo-500/40 blur-xl rounded-full -z-10 animate-pulse" />
+                         <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/30 rounded-full -z-10 transition-all" />
                       )}
                     </button>
                   ))}
                 </div>
-
-                {/* Animated Accent Line */}
-                <motion.div
-                  animate={{ x: ['-100%', '200%'] }}
-                  transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
-                  className="absolute top-0 left-0 w-1/4 h-px bg-gradient-to-r from-transparent via-indigo-500/40 to-transparent pointer-events-none"
-                />
               </motion.div>
-
-
-              {/* Ultra-Slim Telemetry */}
-              <div className="mt-4 flex items-center justify-between px-6">
-                <div className="flex items-center gap-4">
-                  <div className="h-1 w-10 bg-gray-100 dark:bg-white/5 rounded-full overflow-hidden">
-                    <motion.div
-                      animate={{ x: [-40, 40] }}
-                      transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                      className="w-1/2 h-full bg-indigo-500"
-                    />
-                  </div>
-                  <p className="text-[9px] font-black text-gray-400 dark:text-gray-600 uppercase tracking-[0.2em]">
-                    Displaying <span className="text-indigo-500">{filteredNews.length}</span> Results
-                  </p>
-                </div>
-
-                <div className="hidden md:flex items-center gap-6">
-                  <p className="text-[8px] font-bold text-gray-400 dark:text-gray-700 uppercase tracking-widest">Trending:</p>
-                  {['ምስክርነት', 'ቤተክርስቲያን'].map(tag => (
-                    <button key={tag} onClick={() => setActiveCategory(tag)} className="text-[8px] font-black text-indigo-500/60 hover:text-indigo-500 transition-colors uppercase italic tracking-widest">#{tag}</button>
-                  ))}
-                </div>
-              </div>
             </div>
           </section>
 
@@ -412,6 +358,12 @@ const NewsPage = () => {
       </main>
 
       <Footer />
+      <style dangerouslySetInnerHTML={{ __html: `
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;500;700;900&display=swap');
+        body { font-family: 'Outfit', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      ` }} />
     </div>
   )
 }
