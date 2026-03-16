@@ -26,8 +26,8 @@ const AuthPage = () => {
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-30 pointer-events-none" />
 
             <div className="relative z-10 max-w-4xl space-y-20">
-               <Link to="/" className="inline-flex items-center gap-4 px-8 py-4 bg-white/5 backdrop-blur-3xl rounded-full border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.5em] hover:bg-white/10 transition-all group">
-                  <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> ወደ መነሻ ገጽ
+               <Link to="/news" className="inline-flex items-center gap-4 px-8 py-4 bg-white/5 backdrop-blur-3xl rounded-full border border-white/10 text-white text-[10px] font-black uppercase tracking-[0.5em] hover:bg-white/10 transition-all group">
+                  <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> ወደ ዜና ገጽ
                </Link>
 
                <div className="space-y-12">

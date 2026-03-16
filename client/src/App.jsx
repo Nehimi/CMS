@@ -1,7 +1,6 @@
-import HomePage from './pages/HomePage'
 import RegistrationPage from './pages/RegistrationPage'
 import VisionPage from './pages/VisionPage'
-import ServicesPage from './pages/ServicesPage'
+import SermonsPage from './pages/SermonsPage'
 import NewsPage from './pages/NewsPage'
 import EventsPage from './pages/EventsPage'
 import AuthPage from './pages/AuthPage'
@@ -27,11 +26,10 @@ function App() {
   return (
     <>
       <Routes>
-        <Route path="/" element={<Navigate to="/home" replace />} />
-        <Route path="/home" element={<HomePage />} />
+        <Route path="/" element={<Navigate to="/news" replace />} />
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/vision" element={<VisionPage />} />
-        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/sermons" element={<SermonsPage />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/auth/*" element={<AuthPage />} />

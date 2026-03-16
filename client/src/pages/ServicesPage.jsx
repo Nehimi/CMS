@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Music, 
-  Users2, 
-  Flame, 
-  Baby, 
-  HeartHandshake, 
+import {
+  Music,
+  Users2,
+  Flame,
+  Baby,
+  HeartHandshake,
   Megaphone,
   ArrowRight,
   Sparkles,
@@ -17,7 +17,9 @@ import {
   ArrowUpRight,
   UserPlus2,
   Globe2,
-  Home
+  Home,
+  ChevronRight,
+  Quote
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
@@ -31,226 +33,182 @@ const ServicesPage = () => {
     {
       icon: Music,
       title: "የመዘምራን አገልግሎት",
+      sub: "SACRED WORSHIP",
       desc: "በዝማሬ እግዚአብሔርን የምናመልክበት፣ በቅዱስ ድምፅ የሰዎችን ልብ ወደ ፈጣሪ የምናቀርብበት ታላቅ አገልግሎት።",
-      color: "bg-indigo-600",
-      features: ["ሳምንታዊ ልምምድ", "ልዩ ኮንሰርቶች", "የዝማሬ ስልጠና"],
-      accent: "shadow-indigo-500/20"
+      color: "from-indigo-600 to-blue-600",
+      stats: "50+ Active Members"
     },
     {
       icon: Users2,
       title: "የወጣቶች ሚኒስትሪ",
+      sub: "YOUTH LEGACY",
       desc: "ወጣቶች በቃሉ ታንፀው፣ በባህሪ ተቀይረው እና ለትውልድ ተፅዕኖ ፈጣሪ ሆነው እንዲያድጉ የምንሰራበት ክፍል።",
-      color: "bg-purple-600",
-      features: ["የወጣቶች ኮንፈረንስ", "የስራ ፈጠራ ድጋፍ", "ማህበራዊ ተሳትፎ"],
-      accent: "shadow-purple-500/20"
+      color: "from-purple-600 to-pink-600",
+      stats: "200+ Impacted"
     },
     {
       icon: Flame,
       title: "የጸሎት ተዋጊዎች",
+      sub: "PRAYER WARRIORS",
       desc: "በማንኛውም ሰዓት ለሀገር፣ ለቤተክርስቲያን እና ለምእመናን ፍላጎት በጸሎት የሚቆሙ መንፈሳዊ ዘብ ጠባቂዎች።",
-      color: "bg-orange-600",
-      features: ["የሌሊት ጸሎት", "የጾም ጸሎት ፕሮግราม", "የተማጽኖ ጸሎት"],
-      accent: "shadow-orange-500/20"
+      color: "from-orange-600 to-red-600",
+      stats: "24/7 Spiritual Watch"
     },
     {
       icon: Baby,
       title: "የልጆች አገልግሎት",
+      sub: "KIDS KINGDOM",
       desc: "ህፃናት ከልጅነታቸው ጀምሮ ስለ እግዚአብሔር ፍቅር በትክክለኛው መንገድ እንዲማሩ እና እንዲያድጉ የምንረዳበት ክፍል።",
-      color: "bg-pink-600",
-      features: ["የሰንበት ትምህርት", "የልጆች መዝሙር", "የስዕል እና ጥበብ ትምህርት"],
-      accent: "shadow-pink-500/20"
+      color: "from-pink-600 to-rose-600",
+      stats: "Growing Foundations"
     },
     {
       icon: Megaphone,
       title: "የሚዲያ ሚኒስትሪ",
+      sub: "DIGITAL GOSPEL",
       desc: "የወንጌልን መልዕክት በቴክኖሎጂ፣ በቪዲዮ እና በማህበራዊ ሚዲያ አማካኝነት ለአለም የምናዳርስበት የቤተክርስቲያናችን ዲጂታል ክንፍ።",
-      color: "bg-blue-600",
-      features: ["የቀጥታ ስርጭት", "የቪዲዮ ኤዲቲንግ", "የግራፊክስ ዲዛይን"],
-      accent: "shadow-blue-500/20"
+      color: "from-blue-600 to-cyan-600",
+      stats: "Global Outreach"
     },
     {
       icon: HeartHandshake,
       title: "የማህበራዊ አገልግሎት",
+      sub: "SOCIAL COMPASSION",
       desc: "የተቸገሩ ወገኖችን በመርዳት፣ የተራቡትን በመመገብ እና ማህበራዊ ሃላፊነታችንን በክርስቶስ ፍቅር የምንወጣበት ዘርፍ።",
-      color: "bg-emerald-600",
-      features: ["የምግብ ባንክ", "የህክምና እርዳታ", "የትምህርት ድጋፍ"],
-      accent: "shadow-emerald-500/20"
-    },
-    {
-      icon: UserPlus2,
-      title: "የሴቶች ሚኒስትሪ",
-      desc: "ሴቶች በመንፈሳዊ ህይወታቸው እንዲጠነክሩ፣ በቤተሰብ እና በስራ ውጤታማ እንዲሆኑ የምንደግፍበት አገልግሎት።",
-      color: "bg-rose-500",
-      features: ["የሴቶች ጸሎት", "የእጅ ስራ ስልጠና", "የቤተሰብ ምክር"],
-      accent: "shadow-rose-500/20"
-    },
-    {
-      icon: Globe2,
-      title: "የወንጌል ስርጭት",
-      desc: "የወንጌል ብርሃን ላልደረሰባቸው አካባቢዎች በሙሉ በመሄድ እና በማስተማር የጌታን ታላቅ ተልዕኮ የምንፈጽምበት ክፍል።",
-      color: "bg-amber-600",
-      features: ["የገጠር ሚሲዮን", "የከተማ ወንጌል", "የወንጌላውያን ስልጠና"],
-      accent: "shadow-amber-500/20"
+      color: "from-emerald-600 to-teal-600",
+      stats: "1000+ Assisted"
     }
   ]
 
   return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] selection:bg-indigo-600 selection:text-white overflow-x-hidden transition-colors duration-300">
+    <div className="min-h-screen bg-[#020202] text-white selection:bg-indigo-600 selection:text-white overflow-x-hidden transition-colors duration-1000 font-sans">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-      
-      {/* Ultra Decor Background */}
-      <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden transition-colors">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1000px] bg-gradient-to-b from-indigo-50/50 dark:from-indigo-900/10 to-transparent transition-colors" />
-        <div className="absolute top-[20%] right-[-10%] w-[800px] h-[800px] bg-indigo-100/30 dark:bg-indigo-900/10 blur-[200px] rounded-full animate-pulse transition-colors" />
-        <div className="absolute top-[60%] left-[-10%] w-[600px] h-[600px] bg-purple-50/40 dark:bg-purple-900/10 blur-[150px] rounded-full transition-colors" />
+
+      {/* Cinematic Ambient Background */}
+      <div className="fixed inset-0 -z-10 pointer-events-none">
+        <motion.div animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }} transition={{ duration: 15, repeat: Infinity }} className="absolute -top-[10%] -left-[10%] w-full h-full bg-indigo-900/30 blur-[150px] rounded-full" />
+        <motion.div animate={{ scale: [1.2, 1, 1.2], opacity: [0.2, 0.4, 0.2] }} transition={{ duration: 12, repeat: Infinity }} className="absolute -bottom-[10%] -right-[10%] w-full h-full bg-purple-900/20 blur-[150px] rounded-full" />
+        <div className="absolute inset-0 bg-black/40 backdrop-blur-[50px]" />
       </div>
 
-      <main className="pt-8 md:pt-16 pb-4 md:pb-8">
-        <div className="max-w-[1440px] mx-auto px-6">
+      <main className="relative pt-32 md:pt-48 pb-20">
+        <div className="max-w-[1800px] mx-auto px-6 md:px-12">
           
-          {/* Ultra Header */}
-          <div className="mb-4 md:mb-8 relative border-b border-gray-100 dark:border-white/5 pb-2 md:pb-4 transition-colors">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-              className="max-w-6xl"
-            >
-              <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
-                <div className="w-2 md:w-4 h-[1px] bg-indigo-600 dark:bg-indigo-400" />
-                <span className="text-[6px] md:text-[8px] font-black uppercase tracking-[0.5em] text-indigo-600 dark:text-indigo-400 transition-colors">Service Ecosystem</span>
-              </div>
-              <h1 className="text-xl md:text-3xl lg:text-4xl font-black text-gray-900 dark:text-white tracking-tighter leading-[0.75] uppercase italic transition-colors">
-                የአገልግሎት <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-300 dark:from-gray-600 to-gray-400 dark:to-gray-700 drop-shadow-2xl">ዘርፎች።</span>
-              </h1>
-              <p className="text-xs md:text-xs lg:text-sm text-gray-400 dark:text-gray-500 font-medium max-w-xs md:max-w-sm lg:max-w-lg leading-relaxed italic mt-1 md:mt-3 transition-colors">
-                 እያንዳንዱ ሰው በጸጋው እና በትጋት እንዲያገለግል የሚያስችሉ እጅግ ዘመናዊ እና የተቀናጁ የአግልግሎት ክፍሎች።
-              </p>
-            </motion.div>
-          </div>
+          {/* Editorial Pro Header */}
+          <section className="mb-24 md:mb-40">
+             <motion.div 
+               initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1 }}
+               className="max-w-6xl space-y-8"
+             >
+                <div className="flex items-center gap-4">
+                   <div className="w-16 h-[1px] bg-indigo-500" />
+                   <span className="text-[10px] font-black uppercase tracking-[1em] text-indigo-400">Spirit & Excellence</span>
+                </div>
+                <h1 className="text-5xl md:text-8xl lg:text-[12vw] font-black leading-[0.8] tracking-tighter uppercase italic">
+                   የአገልግሎት <br /> 
+                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-indigo-600 drop-shadow-2xl">ዘርፎች።</span>
+                </h1>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-end">
+                   <p className="text-xl md:text-3xl text-gray-400 font-medium italic leading-[1.2] max-w-2xl border-l-4 border-indigo-500/20 pl-8">
+                      በጸጋ የታነጹ፣ በቅድስና የታተሙ እና ለጌታ ክብር <span className="text-white">የተለዩ</span> የአገልግሎት ማዕከላት።
+                   </p>
+                   <div className="hidden md:flex flex-col items-end text-right">
+                      <span className="text-4xl font-black italic text-white/10 uppercase mb-2">Since 2026</span>
+                      <span className="text-[10px] font-black text-indigo-500/60 uppercase tracking-widest">Global Ministry Standards</span>
+                   </div>
+                </div>
+             </motion.div>
+          </section>
 
-          {/* Ultra Bento Grid of Services */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 md:gap-3 mb-4 md:mb-8">
+          {/* Hyper-Bento Interactive Grid */}
+          <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10 mb-40">
             {ministries.map((m, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 50 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                key={i} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.8 }}
-                onMouseEnter={() => setHoveredIndex(i)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className={`group relative p-2 md:p-4 lg:p-8 bg-white dark:bg-white/5 rounded-[10px] md:rounded-[20px] lg:rounded-[30px] border border-gray-50 dark:border-white/10 shadow-[0_4px_10px_rgba(0,0,0,0.03)] dark:shadow-none hover:shadow-[0_8px_16px_-3px_rgba(79,70,229,0.1)] hover:-translate-y-1 transition-all duration-700 overflow-hidden cursor-pointer`}
+                className="group relative h-[600px] md:h-[700px] lg:h-[800px] rounded-[50px] bg-white/5 border border-white/5 overflow-hidden transition-all duration-1000 active:scale-95"
               >
-                {/* Background Accent Glow */}
-                <div className={`absolute top-0 right-0 w-96 h-96 ${m.color} opacity-0 group-hover:opacity-5 blur-3xl rounded-full transition-opacity duration-700 -translate-y-1/2 translate-x-1/2`} />
-                
-                <div className={`w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 ${m.color} rounded-[8px] md:rounded-[10px] lg:rounded-[12px] flex items-center justify-center mb-2 md:mb-4 shadow-xl group-hover:scale-110 group-hover:rotate-[10deg] transition-all duration-700`}>
-                   <m.icon className="w-3 h-3 md:w-4 md:h-4 lg:w-5 lg:h-5 text-white" />
-                </div>
-                
-                <h3 className="text-sm md:text-lg lg:text-xl font-black text-gray-900 dark:text-white mb-1 md:mb-2 tracking-tighter italic uppercase leading-none group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
-                   {m.title}
-                </h3>
-                <p className="text-[10px] md:text-xs lg:text-sm text-gray-400 dark:text-gray-500 leading-relaxed font-medium mb-2 md:mb-3 italic max-w-xs md:max-w-sm lg:max-w-md group-hover:text-gray-600 dark:group-hover:text-gray-300 transition-colors">
-                   {m.desc}
-                </p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 md:gap-2">
-                   {m.features.map((f, fi) => (
-                     <div key={fi} className="flex items-center gap-1 md:gap-2 text-gray-800 dark:text-gray-300 font-black italic uppercase text-[6px] md:text-[10px] tracking-widest transition-colors">
-                        <div className="w-2 h-2 md:w-3 md:h-3 rounded-sm md:rounded-md bg-gray-50 dark:bg-white/5 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-50 dark:border-white/5 group-hover:bg-indigo-600 dark:group-hover:bg-indigo-500 group-hover:text-white transition-all">
-                           <CheckCircle2 className="w-2 h-2 md:w-2 md:h-2" />
-                         </div>
-                        {f}
-                     </div>
-                   ))}
+                {/* Visual Treatment Background */}
+                <div className="absolute inset-0 z-0">
+                   <div className={`absolute inset-0 bg-gradient-to-br ${m.color} opacity-0 group-hover:opacity-20 transition-opacity duration-1000`} />
+                   <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px]" />
                 </div>
 
-                <div className="mt-2 md:mt-4 flex items-center gap-1 md:gap-2 text-[6px] md:text-[10px] font-black text-indigo-400 dark:text-indigo-500 uppercase tracking-[0.4em] group-hover:gap-1 md:group-hover:gap-2 transition-all">
-                   VIEW DETAILS <ArrowRight className="w-2 h-2 md:w-3 md:h-3" />
+                <div className="relative z-10 h-full flex flex-col p-10 md:p-12">
+                   <div className="flex justify-between items-start mb-16">
+                      <div className={`w-16 h-16 md:w-20 md:h-20 rounded-[24px] bg-gradient-to-br ${m.color} flex items-center justify-center shadow-2xl group-hover:rotate-[15deg] transition-all duration-700`}>
+                        <m.icon className="w-8 h-8 md:w-10 md:h-10 text-white" />
+                      </div>
+                      <span className="text-[10px] font-black text-white/20 uppercase tracking-[0.4em]">{m.sub}</span>
+                   </div>
+
+                   <h3 className="text-3xl md:text-5xl font-black text-white italic uppercase tracking-tighter leading-[0.9] mb-6 group-hover:text-indigo-400 transition-colors">
+                      {m.title}
+                   </h3>
+                   <p className="text-lg md:text-xl text-gray-400 font-medium italic leading-relaxed mb-auto group-hover:text-white/80 transition-colors">
+                      {m.desc}
+                   </p>
+
+                   <div className="mt-8 pt-8 border-t border-white/5 flex items-end justify-between">
+                      <div className="flex flex-col">
+                         <span className="text-[9px] font-black text-indigo-400 uppercase tracking-widest mb-1">Impact Status</span>
+                         <span className="text-lg font-black italic uppercase text-white">{m.stats}</span>
+                      </div>
+                      <Link to="/contact" className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center hover:bg-white hover:text-black transition-all">
+                         <ArrowUpRight className="w-5 h-5" />
+                      </Link>
+                   </div>
                 </div>
+
+                {/* Interactive Overlay */}
+                <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-indigo-500 to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-1000" />
               </motion.div>
             ))}
-          </div>
+          </section>
 
-          {/* Ultra Hero Interstitial for Involvement */}
-          <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 md:gap-12 items-center mb-8 md:mb-16 px-1 md:px-2">
-             <motion.div
-              initial={{ opacity: 0, scale: 0.9, rotate: -5 }}
-              whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative rounded-[8px] md:rounded-[20px] lg:rounded-[30px] overflow-hidden border-[4px] md:border-[8px] lg:border-[10px] border-white dark:border-white/5 shadow-[0_10px_20px_-3px_rgba(0,0,0,0.3)] dark:shadow-none group transition-colors"
+          {/* Vision Interstitial Section */}
+          <section className="relative h-screen min-h-[800px] mb-40 rounded-[60px] overflow-hidden group">
+             <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=2000" className="w-full h-full object-cover grayscale brightness-50 contrast-125 group-hover:scale-105 transition-transform duration-[5000ms]" />
+             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+             
+             <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-6 pb-20">
+                <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}>
+                   <Quote className="w-20 h-20 text-indigo-500 opacity-30 mb-8" />
+                   <h2 className="text-4xl md:text-7xl lg:text-[8vw] font-black text-white italic uppercase tracking-tighter leading-[0.85] mb-8 drop-shadow-2xl">
+                      ጸጋዎን <br /> <span className="text-indigo-500">ያበርክቱ።</span>
+                   </h2>
+                   <p className="max-w-3xl text-xl md:text-3xl text-gray-300 font-medium italic mb-12 drop-shadow-xl">
+                      "እያንዳንዱ ክርስቲያን ለአገልግሎት የተሰጠ ጸጋ አለው። እርስዎም በጸጋዎ ቤተክርስቲያንዎን ለማገልገል ዛሬውኑ ውሳኔ ይውሰዱ።"
+                   </p>
+                   <Link to="/register" className="px-12 py-6 bg-white text-black rounded-full text-xl font-black italic uppercase tracking-tighter hover:bg-indigo-600 hover:text-white transition-all shadow-3xl active:scale-95 inline-flex items-center gap-4">
+                      ተሳታፊ ይሁኑ <ArrowRight className="w-6 h-6" />
+                   </Link>
+                </motion.div>
+             </div>
+          </section>
+
+          {/* Final Call to Action Portal */}
+          <section className="mb-40">
+             <motion.div 
+               initial={{ opacity: 0, y: 100 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+               className="relative p-20 rounded-[80px] bg-gradient-to-br from-indigo-900/40 to-black border border-white/5 overflow-hidden group text-center"
              >
-                <img 
-                  src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&q=80&w=1400" 
-                  alt="Join Legacy" 
-                  className="w-full h-auto grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[3000ms]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/60 via-transparent to-transparent opacity-60 dark:opacity-80 transition-opacity" />
+                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay" />
+                <motion.div animate={{ x: [0, 50, 0], y: [0, 30, 0] }} transition={{ duration: 10, repeat: Infinity }} className="absolute -top-40 -left-40 w-[600px] h-[600px] bg-indigo-600/10 blur-[150px] rounded-full" />
                 
-                {/* Floating badge */}
-                <div className="absolute bottom-2 md:bottom-4 left-2 right-2 md:left-4 md:right-4 px-1 py-1 md:px-2 py-2 bg-white/90 dark:bg-black/90 glass dark:glass-dark rounded-lg md:rounded-xl border border-white/50 dark:border-white/10 backdrop-blur-3xl flex items-center gap-1 md:gap-2 shadow-3xl dark:shadow-none transition-colors">
-                   <div className="w-4 h-4 md:w-6 md:h-6 bg-indigo-600 rounded-sm md:rounded-lg flex items-center justify-center shadow-2xl dark:shadow-none">
-                      <Zap className="w-2 h-2 md:w-3 md:h-3 text-white fill-white" />
-                   </div>
-                   <div>
-                      <h4 className="text-[8px] md:text-sm font-black text-gray-900 dark:text-white italic uppercase transition-colors">ቅድሚያ ለአገልግሎት</h4>
-                      <p className="text-[8px] md:text-[10px] text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-widest transition-colors">100+ Active Servants</p>
-                   </div>
-                </div>
-             </motion.div>
-
-             <motion.div
-               initial={{ opacity: 0, x: 50 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true }}
-               className="space-y-2"
-             >
-                <div className="flex items-center gap-1">
-                  <div className="w-2 h-[2px] bg-red-500 dark:bg-red-400" />
-                  <span className="text-[8px] font-black uppercase tracking-[0.5em] text-red-500 dark:text-red-400 transition-colors">Call to Legacy</span>
-                </div>
-                <h2 className="text-lg md:text-2xl lg:text-3xl font-black text-gray-900 dark:text-white leading-[0.75] tracking-tighter italic uppercase transition-colors">
-                  ጸጋዎን <br /> <span className="text-gray-300 dark:text-gray-700">ያበርክቱ።</span>
+                <h2 className="text-4xl md:text-6xl font-black text-white italic uppercase tracking-tighter mb-8 leading-[0.9]">
+                   ለማንኛውም ጥያቄ <br /> <span className="opacity-20">እዚህ አለን።</span>
                 </h2>
-                <p className="text-xs text-gray-400 dark:text-gray-500 font-medium leading-relaxed italic max-w-xs transition-colors">
-                  እያንዳንዱ ክርስቲያን ለአገልግሎት የተሰጠ ጸጋ አለው። እርስዎም በጸጋዎ ቤተክርስቲያንዎን ለማገልገል ዛሬውኑ ውሳኔ ይውሰዱ።
-                </p>
-                <Link to="/register" className="inline-flex px-2 md:px-4 py-1 md:py-2 bg-gray-900 dark:bg-white text-white dark:text-black rounded-[10px] md:rounded-[15px] shadow-3xl dark:shadow-none group transition-all hover:-translate-y-1 hover:bg-indigo-600 dark:hover:bg-indigo-400 hover:text-white active:scale-95 items-center gap-1 italic uppercase font-black text-xs md:text-sm">
-                   ይቀላቀሉ <HeartHandshake className="w-2 h-2 md:w-4 md:h-4 group-hover:scale-110 transition-transform" />
-                </Link>
+                <div className="flex flex-col md:flex-row gap-6 justify-center">
+                   <button className="px-10 py-5 bg-indigo-600 text-white rounded-3xl font-black italic uppercase text-lg shadow-2xl shadow-indigo-600/20 hover:-translate-y-2 transition-all active:scale-95 flex items-center justify-center gap-3">
+                      <Megaphone className="w-5 h-5" /> ያግኙን
+                   </button>
+                   <Link to="/" className="px-10 py-5 bg-white/5 border border-white/10 text-white rounded-3xl font-black italic uppercase text-lg hover:bg-white/10 transition-all flex items-center justify-center">
+                      ወደ መጀመሪያ ተመለስ
+                   </Link>
+                </div>
              </motion.div>
-          </div>
-
-          {/* Ultra CTA Section */}
-          <motion.div
-            initial={{ opacity: 0, y: 100 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-indigo-600 dark:bg-indigo-900/40 rounded-[10px] md:rounded-[20px] lg:rounded-[30px] p-2 md:p-4 lg:p-8 text-center relative overflow-hidden shadow-[0_10px_20px_-4px_rgba(79,70,229,0.4)] dark:shadow-none border border-transparent dark:border-white/5 transition-colors"
-          >
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 pointer-events-none" />
-            <div className="absolute top-0 right-0 w-[1200px] h-[1200px] bg-white/10 blur-[200px] rounded-full translate-x-1/2 -translate-y-1/2" />
-            
-            <div className="relative z-10 space-y-2 md:space-y-4 max-w-sm md:max-w-xl lg:max-w-2xl mx-auto">
-              <h2 className="text-lg md:text-2xl lg:text-3xl font-black text-white tracking-tighter leading-[0.75] mb-2 md:mb-4 italic uppercase drop-shadow-2xl">
-                ለማንኛውም ጥያቄ <br /> <span className="opacity-40 font-black">እዚህ አለን።</span>
-              </h2>
-              <p className="text-[10px] md:text-xs lg:text-sm text-indigo-100 dark:text-indigo-200 font-medium italic leading-relaxed max-w-md md:max-w-lg lg:max-w-xl mx-auto transition-colors">
-                ስለ አገልግሎቶችን በዝርዝር ማወቅ ከፈለጉ ወይም መጠየቅ የሚሁሉም ወሁሉ ክፍት ነው።
-              </p>
-              <div className="flex flex-col sm:flex-row gap-2 md:gap-4 justify-center items-center">
-                 <button className="px-2 md:px-4 py-1 md:py-2 bg-white dark:bg-white text-indigo-600 dark:text-black rounded-[10px] md:rounded-[15px] font-black italic uppercase text-xs md:text-sm shadow-3xl dark:shadow-none hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-1 md:gap-2">
-                    <Megaphone className="w-2 h-2 md:w-4 md:h-4" /> ያግኙን
-                 </button>
-                 <Link to="/" className="text-white tracking-[0.5em] font-black text-[10px] md:text-xs hover:opacity-70 transition-opacity uppercase border-b-2 border-white/20 pb-1">
-                    Back to Core
-                 </Link>
-              </div>
-            </div>
-          </motion.div>
+          </section>
 
         </div>
       </main>

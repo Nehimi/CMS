@@ -59,7 +59,7 @@ const AdminRoute = ({ children }) => {
     }
 
     if (!isAdmin) {
-        return <Navigate to="/home" replace />;
+        return <Navigate to="/news" replace />;
     }
 
     return children;
