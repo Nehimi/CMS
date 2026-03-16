@@ -37,6 +37,7 @@ const Footer = () => (
                   { name: 'ስለ እኛ', path: '/about' },
                   { name: 'ስብከቶች', path: '/sermons' },
                   { name: 'የዜና ግድግዳ', path: '/news' },
+                  { name: 'የበጎ አድራጎት ማዕከል', path: '/charity' },
                   { name: 'የምስክርነት ክፍል', path: '/testimonies' },
                   { name: 'ኩነቶች', path: '/events' }
                 ].map((link, i) => (
