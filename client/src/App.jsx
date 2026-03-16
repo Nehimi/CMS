@@ -19,6 +19,7 @@ import CookiesPolicyPage from './pages/CookiesPolicyPage'
 import ContactPage from './pages/ContactPage'
 import Dashboard from './pages/Dashboard'
 import AdminRoute from './components/AdminRoute'
+import SermonPlayPage from './pages/SermonPlayPage'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import ScrollToTop from './components/ScrollToTop'
 
@@ -30,6 +31,7 @@ function App() {
         <Route path="/register" element={<RegistrationPage />} />
         <Route path="/vision" element={<VisionPage />} />
         <Route path="/sermons" element={<SermonsPage />} />
+        <Route path="/sermons/play/:id" element={<SermonPlayPage />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/auth/*" element={<AuthPage />} />
