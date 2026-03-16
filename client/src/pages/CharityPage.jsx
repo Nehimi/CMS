@@ -121,24 +121,24 @@ const CharityPage = () => {
         </div>
       </div>
 
-      <main className="pt-28 md:pt-48 pb-16 md:pb-40">
-        <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-2 md:px-6 md:px-12">
+      <main className="pt-24 md:pt-40 pb-12 md:pb-32">
+        <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-4 md:px-12">
           
           {/* Header Section */}
-          <div className="mb-12 md:mb-20">
+          <div className="mb-8 md:mb-16">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              className="space-y-6"
+              className="space-y-4 md:space-y-6"
             >
               <div className="flex items-center gap-3">
                 <div className="w-12 h-[2px] bg-rose-600" />
-                <span className="text-[10px] font-black uppercase tracking-[0.5em] text-rose-600 dark:text-rose-400">Works of Love</span>
+                <span className="text-[9px] md:text-[10px] font-black uppercase tracking-[0.5em] text-rose-600 dark:text-rose-400">Works of Love</span>
               </div>
-              <h1 className="text-6xl md:text-9xl font-black text-gray-900 dark:text-white tracking-tighter italic uppercase leading-[0.8] mb-8">
+              <h1 className="text-5xl md:text-9xl font-black text-gray-900 dark:text-white tracking-tighter italic uppercase leading-[0.8] mb-6 md:mb-8">
                 የፍቅር <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-gray-400 to-gray-600 dark:from-gray-600 dark:to-gray-800 italic stroke-text">ስራዎች።</span>
               </h1>
-              <p className="text-xl md:text-2xl text-gray-500 font-medium italic max-w-3xl leading-relaxed">
+              <p className="text-lg md:text-2xl text-gray-500 font-medium italic max-w-3xl leading-relaxed">
                 በተግባር የሚገለጥ ፍቅር። የተሰበረውን ለመጠገን፣ የወደቀውን ለማንሳት እና ተስፋ የሌላቸውን ለማበረታታት የምናደርጋቸው የበጎ አድራጎት ስራዎች።
               </p>
             </motion.div>
@@ -270,39 +270,35 @@ const CharityPage = () => {
             </AnimatePresence>
           </div>
 
-          {/* Hyper-Premium Newsletter Portal */}
-          <section className="relative py-20 px-4">
-            <div className="max-w-[1400px] mx-auto bg-rose-600 rounded-[50px] md:rounded-[80px] p-8 md:p-24 overflow-hidden shadow-2xl shadow-rose-600/20">
+          {/* Cinematic Abro Lemesirat Button Section - Optimized Space */}
+          <section className="relative py-12 md:py-20 px-4">
+            <motion.div 
+              whileHover={{ scale: 1.01 }}
+              className="max-w-[1400px] mx-auto bg-rose-600 rounded-[40px] md:rounded-[80px] p-10 md:p-24 overflow-hidden shadow-2xl shadow-rose-600/20 text-center space-y-8"
+            >
               <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-white/10 blur-[150px] rounded-full translate-x-1/2 -translate-y-1/2" />
               <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-black/20 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2" />
               
-              <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-16">
-                <div className="max-w-2xl text-center lg:text-left space-y-8">
-                   <div className="inline-flex items-center gap-3 px-6 py-2 bg-white/20 backdrop-blur-md rounded-full text-white text-[10px] font-black uppercase tracking-[0.4em]">
-                     <Star className="w-4 h-4 fill-current" /> Join the Mission
-                   </div>
-                   <h2 className="text-4xl md:text-7xl font-black text-white italic tracking-tighter leading-none uppercase">
-                     ለለውጥ <br /> <span className="text-white/50">ተባባሪ ይሁኑ።</span>
-                   </h2>
-                   <p className="text-xl md:text-2xl text-rose-100 font-medium italic opacity-90 max-w-xl mx-auto lg:mx-0">
-                     የእኛ በጎ አድራጎት ስራ በምእመናን ትብብር ላይ የተመሰረተ ነው። አዳዲስ የድጋፍ መቆያዎችን በኢሜልዎ እንዲደርሶት ይመዝገቡ።
-                   </p>
+              <div className="relative z-10 space-y-6 md:space-y-10 group">
+                <div className="inline-flex items-center gap-3 px-5 py-2 bg-white/20 backdrop-blur-md rounded-full text-white text-[9px] md:text-[10px] font-black uppercase tracking-[0.4em]">
+                  <Star className="w-3 h-3 md:w-4 md:h-4 fill-current" /> Together we can change lives
                 </div>
-
-                <div className="w-full lg:w-auto">
-                   <div className="relative group p-2 bg-white/10 backdrop-blur-2xl rounded-full border border-white/20 flex flex-col md:flex-row items-stretch gap-4 max-w-xl mx-auto">
-                      <input 
-                        type="email" 
-                        placeholder="የኢሜል አድራሻ..." 
-                        className="flex-1 bg-transparent border-none outline-none px-10 py-6 text-white placeholder:text-rose-100/50 font-bold italic"
-                      />
-                      <button className="px-12 py-6 bg-white text-rose-600 rounded-full font-black uppercase tracking-widest text-xs hover:bg-black hover:text-white transition-all shadow-xl active:scale-95">
-                        ይመዝገቡ
-                      </button>
-                   </div>
+                <h2 className="text-4xl md:text-8xl font-black text-white italic tracking-tighter leading-none uppercase">
+                   አብሮ <br /> <span className="text-white/50">ለመሥራት።</span>
+                </h2>
+                <p className="text-lg md:text-2xl text-rose-100 font-medium italic opacity-90 max-w-xl mx-auto leading-relaxed">
+                   የእኛ በጎ አድራጎት ስራ በምእመናን ትብብር ላይ የተመሰረተ ነው። ለውጥ ለማምጣት ዛሬውኑ ይቀላቀሉን።
+                </p>
+                <div className="pt-4 md:pt-10">
+                  <button 
+                    onClick={() => navigate('/charity/register')}
+                    className="group px-10 md:px-16 py-6 md:py-8 bg-white text-rose-600 rounded-[28px] md:rounded-[35px] font-black uppercase tracking-widest text-sm md:text-base hover:bg-black hover:text-white transition-all shadow-2xl active:scale-95 flex items-center justify-center gap-3 md:gap-4 mx-auto"
+                  >
+                    አብሮ ለመሥራት <ArrowRight className="w-6 h-6 md:w-7 md:h-7 group-hover:translate-x-3 transition-transform" />
+                  </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           </section>
 
         </div>
