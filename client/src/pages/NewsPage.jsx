@@ -168,10 +168,10 @@ const NewsPage = () => {
       </div>
 
       {/* Breaking News Ticker */}
-      <div className="fixed top-24 left-0 w-full z-40 bg-white/80 dark:bg-black/40 backdrop-blur-xl border-y border-gray-100 dark:border-white/5 py-4 overflow-hidden hidden md:block">
-        <div className="max-w-[1700px] mx-auto px-12 flex items-center gap-12">
-          <div className="flex items-center gap-3 bg-indigo-600 px-4 py-1 rounded-full text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">
-            <Activity className="w-3 h-3 animate-pulse" /> Breaking News
+      <div className="fixed top-20 md:top-24 left-0 w-full z-40 bg-white/80 dark:bg-black/40 backdrop-blur-xl border-y border-gray-100 dark:border-white/5 py-3 md:py-4 overflow-hidden">
+        <div className="max-w-[1700px] mx-auto px-4 md:px-12 flex items-center gap-4 md:gap-12">
+          <div className="flex items-center gap-2 md:gap-3 bg-indigo-600 px-3 md:px-4 py-1 rounded-full text-[8px] md:text-[10px] font-black uppercase tracking-widest text-white whitespace-nowrap">
+            <Activity className="w-2.5 h-2.5 md:w-3 md:h-3 animate-pulse" /> News
           </div>
           <div className="flex-1 overflow-hidden whitespace-nowrap">
             <motion.div
@@ -191,7 +191,7 @@ const NewsPage = () => {
         </div>
       </div>
 
-      <main className="pt-16 md:pt-48 pb-16 md:pb-40 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 to-black">
+      <main className="pt-36 md:pt-48 pb-16 md:pb-40 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 to-black">
         <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-2 md:px-6 md:px-12">
 
 
