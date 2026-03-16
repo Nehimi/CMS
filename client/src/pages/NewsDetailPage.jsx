@@ -108,7 +108,7 @@ const NewsDetailPage = () => {
       content: `ዕድሜና ጾታ ሳይለይ መላው ማህበረሰብ በአንድነት ተሰብስቦ የእግዚአብሔርን ፊት የፈለገበትና በመለኮታዊ ኃይል የታደሰበት ልዩ የአምልኮ ጊዜ ነበር።
 
 በዚህ የልባዊ አምልኮ ጊዜ፣ ሁሉሉን በመገንባት የተሳተፉትን ሰዎታት እግዚአብሔር በፍቅር አሳደግናል። በአማኛውም ጊዜ የተለመደው መንፈሳዊ ስግኅ ለብዙሃን እድሜዎች መሰደጥ ጀመረ።`,
-      date: "መጋቢት 04, 2018", 
+      date: "መጋቢት 04, 2018",
       image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/517098430_1098557355496308_2072175900409964977_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeE05K2cRlqzLm1d6K9UUATjDV9-stXLQkkNX36y1ctCSZ0tLFA0ItRnph9S6HAlToh1oMWjNB2oB-sknhSnBrAf&_nc_ohc=uszCZkAxS68Q7kNvwEfE-Tq&_nc_oc=AdnryZJ31jZIlJBcyzoc5KJ-5mB2OmPg3wdAFVffDsZR5W6UGBEb0W8ywknG60RdS6Q&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=TzhwMArLAgx3rjZoVPrzRw&_nc_ss=8&oh=00_Afw_o2vWjq9bMiA339xsk875cFNqKffoj-cnayMcds3wTg&oe=69BA1F86",
       author: "የሚዲያ ክፍል",
       readTime: "4 min",
@@ -167,7 +167,7 @@ const NewsDetailPage = () => {
               <ArrowLeft className="w-5 h-5" />
               <span className="font-medium">Back to News</span>
             </Link>
-            
+
             <div className="flex items-center gap-2">
               <button className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                 <Bookmark className="w-5 h-5" />
@@ -183,8 +183,8 @@ const NewsDetailPage = () => {
       {/* Modern Hero Section */}
       <section className="relative">
         <div className="relative h-auto md:h-[600px] overflow-hidden bg-gray-100 dark:bg-gray-900">
-          <img 
-            src={article.image} 
+          <img
+            src={article.image}
             alt={article.title}
             className="w-full h-full object-contain max-h-[600px]"
             onError={(e) => {
@@ -200,7 +200,7 @@ const NewsDetailPage = () => {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
         </div>
-        
+
         <div className="relative -mt-16 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-800 p-6 md:p-8">
             {/* Category and Metadata */}
@@ -255,8 +255,8 @@ const NewsDetailPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {galleryImages.map((img, idx) => (
               <div key={idx} className="aspect-video rounded-lg overflow-hidden">
-                <img 
-                  src={img} 
+                <img
+                  src={img}
                   alt={`Gallery image ${idx + 1}`}
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
                 />
@@ -319,7 +319,7 @@ const NewsDetailPage = () => {
             <article key={news.id} className="bg-white dark:bg-gray-900 rounded-lg border border-gray-200 dark:border-gray-800 overflow-hidden hover:shadow-lg transition-shadow">
               <Link to={`/news/${news.id}`} className="block">
                 <div className="aspect-video overflow-hidden">
-                  <img 
+                  <img
                     src={news.image}
                     alt={news.title}
                     className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"

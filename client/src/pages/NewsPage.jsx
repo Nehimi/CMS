@@ -215,11 +215,6 @@ const NewsPage = () => {
                     placeholder="Search archives..."
                     className="w-full bg-gray-50/50 dark:bg-white/5 border border-transparent focus:border-indigo-500/20 pl-12 pr-12 md:pl-14 md:pr-16 py-3 md:py-4 rounded-[20px] md:rounded-[24px] text-sm md:text-base text-gray-900 dark:text-white placeholder-gray-500 outline-none transition-all italic font-semibold"
                   />
-                  <div className="absolute right-4 inset-y-0 flex items-center">
-                    <div className="hidden sm:flex items-center gap-2 px-3 py-1 bg-white/50 dark:bg-black/20 rounded-lg border border-gray-100 dark:border-white/10 text-[8px] font-black text-gray-400 uppercase tracking-tighter">
-                      <Zap className="w-3 h-3 text-indigo-500" /> AI
-                    </div>
-                  </div>
                 </div>
 
                 {/* Kinetic Star Filter Strip - Right Side / Bottom on Mobile */}
