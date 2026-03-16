@@ -142,13 +142,13 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(234, 179, 8, 0.35);
+  background: rgba(79, 70, 229, 0.35);
   border-radius: 100px;
   transition: background 0.3s ease;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(234, 179, 8, 0.75);
+  background: rgba(79, 70, 229, 0.75);
 }
 
 ::-webkit-scrollbar-corner {
@@ -158,16 +158,16 @@ body {
 /* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(234, 179, 8, 0.35) transparent;
+  scrollbar-color: rgba(79, 70, 229, 0.35) transparent;
 }
 
 /* Dark mode variant — slightly brighter track */
 .dark ::-webkit-scrollbar-thumb {
-  background: rgba(234, 179, 8, 0.5);
+  background: rgba(79, 70, 229, 0.5);
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(234, 179, 8, 0.9);
+  background: rgba(79, 70, 229, 0.9);
 }
 
 /* Remove Clerk Watermark/Branding */
@@ -220,6 +220,6 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgb(234, 179, 8);
+  outline: 2px solid rgb(79, 70, 229);
   outline-offset: 2px;
 }
