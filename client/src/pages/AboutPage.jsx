@@ -1,276 +1,260 @@
-import React from 'react'
-import { motion } from 'framer-motion'
-import { 
-  Sparkles, 
-  ArrowRight, 
-  ShieldCheck, 
-  Heart, 
-  Users, 
-  History, 
-  Target, 
-  Flame, 
-  Zap, 
-  CheckCircle2,
-  Calendar,
-  Award,
-  Globe,
-  Sun
+import React, { useState, useEffect, useRef } from 'react'
+import { motion, useScroll, useTransform, useMotionValue } from 'framer-motion'
+import {
+   ArrowRight,
+   History,
+   Target,
+   Crown,
+   Zap,
+   ArrowUpRight,
+   Orbit,
+   Globe,
+   Compass,
+   Heart,
+   ShieldCheck,
+   Star,
+   Sparkles,
+   Gem
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { useTheme } from '../context/ThemeContext'
+
+const MinistrySlider = () => {
+   const { theme } = useTheme()
+   const scrollRef = useRef(null)
+   const [isPaused, setIsPaused] = useState(false)
+
+   useEffect(() => {
+      let interval
+      if (!isPaused) {
+         interval = setInterval(() => {
+            if (scrollRef.current) {
+               const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current
+               if (scrollLeft + clientWidth >= scrollWidth) {
+                  scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' })
+               } else {
+                  scrollRef.current.scrollBy({ left: 350, behavior: 'smooth' })
+               }
+            }
+         }, 4000)
+      }
+      return () => clearInterval(interval)
+   }, [isPaused])
+
+   const items = [
+      { title: "ወጣቶች", sub: "Youth Empire", icon: <Zap className="w-8 h-8" />, desc: "ቀጣዩን ትውልድ በክርስቶስ እውነት እና በታላቅ ራዕይ መገንባት።" },
+      { title: "ሚዲያ", sub: "Digital Nexus", icon: <Globe className="w-8 h-8" />, desc: "ወንጌልን በዘመናዊ ቴክኖሎጂ እና በፈጠራ ዘዴዎች ለዓለም ማዳረስ።" },
+      { title: "ስርጭት", sub: "Global Reach", icon: <Compass className="w-8 h-8" />, desc: "የእግዚአብሔርን መንግሥት በሁሉም ስፍራዎች ማስፋፋት እና ነፍሳትን ማዳን።" },
+      { title: "አምልኮ", sub: "Worship Core", icon: <Orbit className="w-8 h-8" />, desc: "በመንፈስ እና በእውነት ላይ የተመሠረተ የእግዚአብሔርን ክብር የመግለጥ አገልግሎት።" }
+   ]
+
+   return (
+      <section className="space-y-12" onMouseEnter={() => setIsPaused(true)} onMouseLeave={() => setIsPaused(false)}>
+         <div className="flex justify-between items-end">
+            <div className="space-y-4">
+               <p className="text-amber-500 text-[10px] font-black uppercase tracking-[0.8em]">Engagement</p>
+               <h3 className="text-5xl font-black italic uppercase tracking-tighter text-gray-900 dark:text-white">የአገልግሎት <span className="text-gray-300 dark:text-white/20">ዘርፎች።</span></h3>
+            </div>
+            <p className="text-sm font-black text-gray-300 dark:text-gray-700 uppercase tracking-widest hidden md:block">Scroll to explore</p>
+         </div>
+
+         <div 
+            ref={scrollRef}
+            className="flex gap-8 overflow-x-auto pb-12 snap-x no-scrollbar scroll-smooth"
+         >
+            {items.map((item, i) => (
+               <div key={i} className="min-w-[320px] md:min-w-[450px] snap-center p-10 bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/5 rounded-[48px] space-y-12 group hover:bg-gradient-to-br hover:from-amber-400 hover:to-orange-600 dark:hover:from-amber-500 dark:hover:to-orange-600 transition-all duration-700 shadow-xl hover:shadow-amber-500/40">
+                  <div className="flex justify-between items-start">
+                     <div className="w-16 h-16 bg-white dark:bg-zinc-800 rounded-2xl flex items-center justify-center text-amber-500 group-hover:bg-black group-hover:text-amber-400 transition-colors shadow-sm dark:shadow-none">
+                        {item.icon}
+                     </div>
+                     <span className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest group-hover:text-black/40 transition-colors">{item.sub}</span>
+                  </div>
+                  <div className="space-y-4">
+                     <h4 className="text-3xl font-black italic uppercase text-gray-900 dark:text-white group-hover:text-black transition-colors">{item.title}</h4>
+                     <p className="text-lg text-gray-500 dark:text-gray-400 font-medium italic leading-snug group-hover:text-black transition-colors">{item.desc}</p>
+                  </div>
+               </div>
+            ))}
+         </div>
+      </section>
+   )
+}
 
 const AboutPage = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false)
+   const { theme } = useTheme()
+   const [isMenuOpen, setIsMenuOpen] = useState(false)
+   const containerRef = useRef(null)
+   const mouseX = useMotionValue(0)
+   const mouseY = useMotionValue(0)
 
-  const stats = [
-    { label: "Established", value: "20+ Yrs", icon: Calendar },
-    { label: "Community", value: "5K+", icon: Users },
-    { label: "Success Stories", value: "10K+", icon: Heart },
-    { label: "Excellence", value: "Top Tier", icon: Award },
-  ]
+   useEffect(() => {
+      const handleMouseMove = (e) => {
+         mouseX.set(e.clientX)
+         mouseY.set(e.clientY)
+      }
+      window.addEventListener('mousemove', handleMouseMove)
+      return () => window.removeEventListener('mousemove', handleMouseMove)
+   }, [mouseX, mouseY])
 
-  const pillars = [
-    {
-      title: "እውነተኛ ፍቅር",
-      desc: "በክርስቶስ ኢየሱስ የታየውን መለኮታዊ ፍቅር ለሁሉም ሰው ማሳየት እና መጋራት።",
-      icon: Heart,
-      color: "from-rose-500 to-pink-600",
-      accent: "shadow-rose-500/20"
-    },
-    {
-      title: "መንፈሳዊ ብስለት",
-      desc: "በእግዚአብሔር ቃል ላይ በመመስረት የእግዚአብሔርን ህዝብ ለታላቅ አገልግሎት ማዘጋጀት።",
-      icon: Flame,
-      color: "from-amber-500 to-orange-600",
-      accent: "shadow-amber-500/20"
-    },
-    {
-      title: "የማህበረሰብ አገልግሎት",
-      desc: "በተዘረጋ እጅ የተቸገሩትን በመርዳት እና ለወገኖቻችን ተስፋ በመሆን ማገልገል።",
-      icon: Users,
-      color: "from-indigo-500 to-purple-600",
-      accent: "shadow-indigo-500/20"
-    }
-  ]
+   const pillars = [
+      {
+         title: "ታሪካችን",
+         text: "አገልግሎታችን በመለኮታዊ ጸጋ ተመስርቶ፣ ዛሬ በብዙ ሺዎች የሚቆጠሩ ነፍሳትን ህይወት የሚለውጥ ታላቅ መንፈሳዊ አሻራ እያሳረፈ ይገኛል።",
+         icon: <History className="w-8 h-8" />
+      },
+      {
+         title: "ራዕያችን",
+         text: "በወንጌል እውነት የታነጸ፣ በመንፈስ ቅዱስ ኃይል የሚመራ እና የመለኮታዊውን መንግስት ክብር የሚገልጥ ትውልድ ማፍራት።",
+         icon: <Target className="w-8 h-8" />
+      }
+   ]
 
-  return (
-    <div className="min-h-screen bg-white dark:bg-[#050505] selection:bg-indigo-600 selection:text-white transition-colors duration-500 overflow-x-hidden">
-      <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-      
-      {/* Cinematic Background Elements */}
-      <div className="fixed inset-0 -z-10 pointer-events-none">
-         <div className="absolute top-0 left-0 w-full h-[1200px] bg-gradient-to-b from-indigo-50/40 dark:from-indigo-900/10 via-white dark:via-[#050505] to-transparent transition-colors duration-700" />
-         <div className="absolute top-[10%] right-[-10%] w-[1000px] h-[1000px] bg-purple-100/20 dark:bg-purple-900/5 blur-[250px] rounded-full animate-float transition-colors" />
-         <div className="absolute top-[40%] left-[-5%] w-[800px] h-[800px] bg-indigo-100/20 dark:bg-indigo-900/5 blur-[200px] rounded-full transition-colors" />
-         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 dark:opacity-20 pointer-events-none" />
-      </div>
+   return (
+      <div className="min-h-screen bg-white dark:bg-black text-gray-900 dark:text-white selection:bg-amber-500 overflow-x-hidden pt-20 md:pt-24 transition-colors duration-300" ref={containerRef}>
+         <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
-      <main className="pt-48 md:pt-64 pb-32">
-        <div className="max-w-[1700px] mx-auto px-6 md:px-12">
-          
-          {/* Ultra Cinematic Hero Section */}
-          <section className="mb-64 relative overflow-hidden p-1">
-            <motion.div
-              initial={{ opacity: 0, y: 100 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10"
-            >
-              <div className="flex items-center gap-6 mb-16">
-                 <div className="w-24 h-[1px] bg-indigo-600 dark:bg-indigo-400" />
-                 <span className="text-[12px] font-black uppercase tracking-[0.8em] text-indigo-600 dark:text-indigo-400">Since 2005 • Legacy of Light</span>
-              </div>
-              
-              <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-24">
-                 <h1 className="text-8xl md:text-[220px] font-black text-gray-900 dark:text-white tracking-tighter leading-[0.7] uppercase italic select-none">
-                    በመስቀሉ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-300 transition-colors drop-shadow-2xl">ስራ የዳነ</span> <br /> ትውልድ።
-                 </h1>
-                 
-                 <div className="max-w-3xl space-y-12 pb-8">
-                    <p className="text-3xl md:text-5xl text-gray-400 dark:text-gray-500 font-medium italic leading-[1.1] transition-colors">
-                       ቤተክርስቲያናችን ለዘመናት የቆየ የእግዚአብሔር ታማኝነት እና የታላቅ ጸጋ መገለጫ ናት። 
-                       የእኛ ጉዞ የእግዚአብሔርን ፍጹም ፍቅር ለሰው ልጆች ሁሉ የምናዳርስበት ነው።
-                    </p>
-                    <div className="flex flex-wrap gap-6 items-center pt-8">
-                       <div className="flex items-center gap-4 bg-gray-900 dark:bg-white text-white dark:text-black px-10 py-5 rounded-full text-[10px] font-black uppercase tracking-widest transition-colors">
-                          <ShieldCheck className="w-5 h-5 text-indigo-400" /> Verfied Ministry
-                       </div>
-                       <blockquote className="text-xl font-bold text-indigo-600 dark:text-indigo-400 italic transition-colors">
-                          "እኛ የምንሰብከው ክርስቶስን ነው!"
-                       </blockquote>
-                    </div>
-                 </div>
-              </div>
-            </motion.div>
-            
-            {/* Background Text Overlay */}
-            <div className="absolute top-0 right-0 text-[400px] font-black text-gray-900/5 dark:text-white/5 leading-none select-none pointer-events-none italic translate-x-1/4 translate-y-[-15%] transition-colors">
-               ABOUT
-            </div>
-          </section>
+         {/* Cinematic Background Glows for Dark Mode */}
+         <div className="fixed inset-0 pointer-events-none opacity-0 dark:opacity-100 transition-opacity">
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-amber-500/10 blur-[180px] rounded-full animate-pulse" />
+            <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-indigo-500/5 blur-[180px] rounded-full" />
+         </div>
 
-          {/* Premium Stats Grid */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 mb-64 transition-colors">
-             {stats.map((stat, i) => (
+         <main className="relative z-10 max-w-[1400px] mx-auto px-6 py-8 md:py-20 space-y-16 md:space-y-32">
+
+            {/* Condensed Majesty Hero */}
+            <section className="text-center space-y-6 md:space-y-8 py-4 md:py-10">
                <motion.div
-                 key={i}
-                 initial={{ opacity: 0, scale: 0.9 }}
-                 whileInView={{ opacity: 1, scale: 1 }}
-                 viewport={{ once: true }}
-                 transition={{ delay: i * 0.1, duration: 0.8 }}
-                 className="group relative p-12 bg-white dark:bg-white/5 rounded-[60px] border border-gray-100 dark:border-white/5 shadow-2xl dark:shadow-none hover:-translate-y-4 hover:bg-gray-50 dark:hover:bg-white/10 transition-all duration-700 text-center overflow-hidden"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="w-20 h-20 rounded-[24px] bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-black mx-auto shadow-2xl shadow-amber-500/20"
                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                  <div className="relative z-10">
-                    <div className="w-20 h-20 bg-indigo-50 dark:bg-indigo-900/20 rounded-[30px] flex items-center justify-center mx-auto mb-8 text-indigo-600 dark:text-indigo-400 group-hover:scale-110 group-hover:rotate-[10deg] transition-all">
-                       <stat.icon className="w-10 h-10" />
-                    </div>
-                    <p className="text-6xl font-black text-gray-900 dark:text-white tracking-tighter italic uppercase mb-2 transition-colors">{stat.value}</p>
-                    <p className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-[0.4em] transition-colors">{stat.label}</p>
+                  <Crown className="w-10 h-10" />
+               </motion.div>
+               <div className="space-y-4">
+                  <motion.h1 
+                     initial={{ y: 20, opacity: 0 }}
+                     animate={{ y: 0, opacity: 1 }}
+                     className="text-[12vw] md:text-[8vw] font-black italic uppercase leading-tight tracking-tight px-4"
+                  >
+                     የእግዚአብሔር <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">መንግሥት</span>
+                  </motion.h1>
+                  <p className="text-xl md:text-3xl font-medium italic text-gray-400 dark:text-gray-500 max-w-2xl mx-auto">
+                     እኛ <span className="text-gray-900 dark:text-white font-bold">በመለኮታዊ እንቅስቃሴ</span> የወንጌልን እውነት እና <span className="text-amber-500">የመንግሥቱን የበላይነት</span> የምናበስር ማህበረሰብ ነን።
+                  </p>
+               </div>
+            </section>
+
+            {/* Compact Islands */}
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+               {pillars.map((p, i) => (
+                  <div key={i} className="group p-10 bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/5 rounded-[48px] hover:bg-gradient-to-br hover:from-amber-400 hover:to-orange-600 transition-all duration-500 shadow-xl hover:shadow-amber-500/20">
+                     <div className="w-14 h-14 bg-white dark:bg-zinc-800 rounded-2xl flex items-center justify-center text-amber-500 mb-8 group-hover:bg-black group-hover:text-amber-400 transition-all shadow-sm dark:shadow-none">
+                        {p.icon}
+                     </div>
+                     <h3 className="text-4xl font-black italic uppercase mb-2 text-gray-900 dark:text-white group-hover:text-black transition-colors">{p.title}</h3>
+                     <p className="text-lg text-gray-500 dark:text-gray-400 font-medium italic leading-tight group-hover:text-black transition-colors">{p.text}</p>
+                  </div>
+               ))}
+            </section>
+
+            {/* Core Values Section */}
+            <section className="space-y-12">
+               <div className="text-center md:text-left space-y-4">
+                  <p className="text-amber-500 text-[10px] font-black uppercase tracking-[0.8em]">Foundation</p>
+                  <h3 className="text-5xl font-black italic uppercase tracking-tighter text-gray-900 dark:text-white">የክብር <span className="text-gray-300 dark:text-white/20">እሴቶቻችን።</span></h3>
+               </div>
+
+               <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
+                  {[
+                     { title: "ፍቅር", label: "Pure Love", icon: <Heart className="w-6 h-6" />, desc: "ሁሉንም ሰው በክርስቶስ ፍቅር መቀበልና ማገልገል።" },
+                     { title: "ቅድስና", label: "Holiness", icon: <ShieldCheck className="w-6 h-6" />, desc: "በእግዚአብሔር ቃል ላይ የተመሠረተ የተቀደሰ ሕይወት።" },
+                     { title: "ታማኝነት", label: "Integrity", icon: <Target className="w-6 h-6" />, desc: "በተሰጠን አገልግሎት ሁሉ የታመነ አገልጋይ መሆን።" },
+                     { title: "ልቀት", label: "Excellence", icon: <Gem className="w-6 h-6" />, desc: "በምንሠራቸው ሥራዎች ሁሉ ምርጡንና ጥራት ያለውን ማቅረብ።" }
+                  ].map((val, i) => (
+                     <div key={i} className="group p-8 bg-gray-50 dark:bg-zinc-900/50 border border-gray-100 dark:border-white/5 rounded-[40px] hover:bg-gradient-to-br hover:from-amber-400 hover:to-orange-500 hover:scale-[1.05] transition-all duration-500 shadow-xl hover:shadow-amber-500/30">
+                        <div className="w-12 h-12 bg-white dark:bg-zinc-800 rounded-2xl flex items-center justify-center text-amber-500 mb-6 group-hover:bg-black group-hover:text-amber-400 transition-all shadow-sm dark:shadow-none">
+                           {val.icon}
+                        </div>
+                        <h4 className="text-2xl font-black italic uppercase text-gray-900 dark:text-white group-hover:text-black transition-colors mb-2">{val.title}</h4>
+                        <p className="text-[10px] font-black text-gray-400 dark:text-gray-500 uppercase tracking-widest mb-4 group-hover:text-black/60 transition-colors uppercase italic">{val.label}</p>
+                        <p className="text-sm text-gray-500 dark:text-gray-400 font-medium italic leading-tight group-hover:text-black/80 transition-colors">{val.desc}</p>
+                     </div>
+                  ))}
+               </div>
+            </section>
+
+            {/* Majesty Nexus Story - Immersive & Full */}
+            <section className="relative min-h-[60vh] rounded-[60px] overflow-hidden border border-gray-100 dark:border-white/5 flex items-center group shadow-2xl">
+               <motion.div
+                  initial={{ scale: 1.1 }}
+                  whileInView={{ scale: 1 }}
+                  transition={{ duration: 2 }}
+                  className="absolute inset-0 z-0"
+               >
+                  <img
+                     src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&q=80&w=1500"
+                     className="w-full h-full object-cover brightness-[0.5] dark:brightness-[0.25]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-white via-white/60 dark:from-black dark:via-black/70 to-transparent" />
+               </motion.div>
+
+               <div className="relative z-10 w-full p-12 md:p-24 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+                  <div className="space-y-12">
+                     <div className="space-y-4">
+                        <p className="text-amber-500 text-[10px] font-black uppercase tracking-[1em]">Core Narrative</p>
+                        <h3 className="text-6xl md:text-8xl font-black italic uppercase tracking-tighter leading-none text-gray-900 dark:text-white">
+                           ወሰን የሌለው <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500">ተጽዕኖ።</span>
+                        </h3>
+                     </div>
+                     <p className="text-2xl text-gray-600 dark:text-gray-400 font-medium italic leading-relaxed max-w-xl">
+                        በክርስቶስ ፍቅር የታነጸው አገልግሎታችን ድንበር ሳይገድበው በዓለም ዙሪያ ተስፋን እና ብርሃንን እያበራ ይቀጥላል። እኛ የምንተጋው ለእግዚአብሔር መንግሥት ክብር ነው።
+                     </p>
+                  </div>
+               </div>
+            </section>
+
+            {/* Ministry Focus - Auto-sliding Narrative */}
+            <MinistrySlider />
+
+            {/* Super Compact Portal Finale */}
+            <section className="relative max-w-4xl mx-auto px-4">
+               <motion.div
+                  whileHover={{ scale: 0.995 }}
+                  className="bg-gray-900 dark:bg-white rounded-[48px] p-8 md:p-10 text-center relative overflow-hidden group shadow-2xl shadow-amber-500/10"
+               >
+                  <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500 blur-[80px] rounded-full opacity-10 group-hover:scale-155 transition-transform duration-[2000ms]" />
+                  <div className="relative z-10 space-y-6">
+                     <div className="space-y-2">
+                        <h2 className="text-4xl md:text-6xl font-black italic text-white dark:text-black leading-none uppercase tracking-tighter">
+                           አዲስ ታሪክ <span className="text-amber-500 dark:text-amber-600">አብረን እንጀምር.</span>
+                        </h2>
+                        <p className="text-base text-gray-400 dark:text-gray-600 font-semibold italic">የመንግስቱ ተካፋይ በመሆን የታላቁ ለውጥ አካል ለመሆን ተጠርተዋል፤ ዛሬውኑ ይቀላቀሉን።</p>
+                     </div>
+                     <Link to="/auth" className="inline-flex px-8 py-4 bg-white dark:bg-black text-black dark:text-white rounded-full font-black italic uppercase text-lg hover:bg-amber-500 hover:text-black transition-all items-center gap-4 group/btn shadow-lg hover:shadow-amber-500/30">
+                        አሁን ይጀምሩ <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-2 transition-transform" />
+                     </Link>
                   </div>
                </motion.div>
-             ))}
-          </div>
+            </section>
 
-          {/* The Narrative Section - Asymmetric Bento Feel */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-24 items-center mb-64 transition-colors">
-             <motion.div
-               initial={{ opacity: 0, x: -50 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true }}
-               className="lg:col-span-12 xl:col-span-7 relative"
-             >
-                <div className="absolute top-0 right-[-10%] w-[800px] h-[800px] bg-indigo-600/10 blur-[200px] rounded-full -z-10 transition-colors" />
-                <div className="relative group perspective-1000">
-                   <div className="absolute inset-0 bg-indigo-600 dark:bg-indigo-900 rotate-2 rounded-[120px] opacity-10 blur-2xl group-hover:rotate-0 transition-all duration-1000" />
-                   <div className="relative aspect-video rounded-[120px] overflow-hidden border-[20px] border-white dark:border-white/5 shadow-[0_80px_150px_-30px_rgba(0,0,0,0.3)] transition-colors">
-                      <img 
-                        src="https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&q=80&w=1200" 
-                        alt="Our Legacy" 
-                        className="w-full h-full object-cover grayscale-[50%] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-[3000ms]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60 transition-opacity" />
-                   </div>
-                   
-                   <div className="absolute -bottom-16 -right-16 glass dark:glass-dark p-16 rounded-[60px] shadow-3xl border border-white dark:border-white/10 max-w-[450px] transition-all group-hover:scale-[1.02]">
-                      <History className="w-14 h-14 text-indigo-600 dark:text-indigo-400 mb-8 transition-colors" />
-                      <h4 className="text-3xl font-black text-gray-900 dark:text-white mb-6 uppercase italic transition-colors">ታሪካችን (The History)</h4>
-                      <p className="text-xl text-gray-500 dark:text-gray-400 font-medium italic leading-relaxed transition-colors">
-                         ከሁለት አስርት አመታት በፊት በትንሽ የጸሎት ቤት የተጀመረው አገልግሎታችን ዛሬ በሺዎች የሚቆጠሩ ሰዎችን ህይወት የሚለውጥ ታላቅ ማህበረሰብ ለመሆን በቅቷል።
-                      </p>
-                   </div>
-                </div>
-             </motion.div>
+            {/* Minimal Footer */}
+            <footer className="pt-20 border-t border-gray-100 dark:border-white/5 flex justify-between items-center opacity-30">
+               <span className="text-[10px] font-black uppercase tracking-widest leading-none text-gray-900 dark:text-white">ALPHA © 2026</span>
+               <div className="flex gap-6 text-gray-900 dark:text-white">
+                  <Orbit className="w-5 h-5" />
+                  <Crown className="w-5 h-5" />
+               </div>
+               <span className="text-[10px] font-black uppercase tracking-widest leading-none text-gray-900 dark:text-white">NEXUS.V70</span>
+            </footer>
 
-             <motion.div
-               initial={{ opacity: 0, x: 50 }}
-               whileInView={{ opacity: 1, x: 0 }}
-               viewport={{ once: true }}
-               className="lg:col-span-12 xl:col-span-5 space-y-16"
-             >
-                <div className="relative pl-12">
-                   <div className="absolute left-0 top-0 w-2 h-full bg-gradient-to-b from-indigo-600 to-transparent rounded-full" />
-                   <div className="inline-flex items-center gap-3 text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.5em] text-xs mb-8 transition-colors">
-                      <Target className="w-6 h-6" /> Mission 2030
-                   </div>
-                   <h2 className="text-7xl md:text-[100px] font-black text-gray-900 dark:text-white leading-[0.85] tracking-tighter mb-12 italic uppercase transition-colors">
-                      ትኩረታችን <br /> <span className="opacity-40">ምእመኑ ነው።</span>
-                   </h2>
-                   <p className="text-2xl text-gray-400 dark:text-gray-500 font-medium leading-relaxed italic transition-colors">
-                      እኛ በቃላት ብቻ ሳይሆን በተግባር የእግዚአብሔርን መንግስት ለመገንባት የምንተጋ ሰዎች ነን። እያንዳንዱ አገልግሎታችን የአንድን ሰው ህይወት ለዘላለም የመለወጥ አቅም አለው።
-                   </p>
-                </div>
+         </main>
 
-                <div className="grid gap-6">
-                   {[
-                     "በመንፈስ ቅዱስ ኃይል መመራት",
-                     "እውነተኛውን የክርስቶስ ህይወት መኖር",
-                     "ለትውልድ የሚተርፍ ቅርስ መገንባት",
-                     "ፍቅርን ለጥማተኞች ሁሉ ማዳረስ"
-                   ].map((text, i) => (
-                     <div key={i} className="flex items-center gap-8 p-10 rounded-[45px] bg-white dark:bg-white/5 border border-gray-100 dark:border-white/5 hover:border-indigo-500/30 dark:hover:border-indigo-400/20 shadow-xl hover:shadow-2xl transition-all group cursor-default">
-                        <div className="w-14 h-14 bg-indigo-50 dark:bg-indigo-900/40 rounded-3xl flex items-center justify-center text-indigo-600 dark:text-indigo-400 shadow-inner group-hover:scale-110 group-hover:rotate-6 transition-all">
-                           <CheckCircle2 className="w-8 h-8" />
-                        </div>
-                        <span className="text-2xl font-black text-gray-800 dark:text-white italic uppercase tracking-wider transition-colors">{text}</span>
-                     </div>
-                   ))}
-                </div>
-             </motion.div>
-          </div>
-
-          {/* Core Values Section - Ultra Card Layout */}
-          <section className="mb-64">
-             <div className="text-center mb-40 relative">
-                <div className="absolute -top-32 left-1/2 -translate-x-1/2 text-[180px] font-black text-gray-900/5 dark:text-white/5 select-none pointer-events-none transition-colors">VALUES</div>
-                <h4 className="text-[12px] font-black uppercase tracking-[1.2em] text-indigo-600 dark:text-indigo-400 mb-10 transition-colors">Our Essence</h4>
-                <h2 className="text-8xl md:text-[120px] font-black text-gray-900 dark:text-white tracking-tighter italic uppercase transition-colors">መሰረቶቻችን።</h2>
-             </div>
-
-             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 transition-colors">
-                {pillars.map((pillar, i) => (
-                  <motion.div
-                    key={i}
-                    initial={{ opacity: 0, y: 50 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.15, duration: 0.8 }}
-                    className="group relative p-16 rounded-[110px] overflow-hidden border border-gray-100 dark:border-white/5 bg-white/40 dark:bg-white/5 backdrop-blur-xl transition-all duration-700 hover:-translate-y-8 hover:shadow-[0_80px_150px_-30px_rgba(0,0,0,0.1)] dark:hover:shadow-none"
-                  >
-                     <div className={`absolute top-0 right-0 w-80 h-80 bg-gradient-to-br ${pillar.color} opacity-0 group-hover:opacity-10 dark:group-hover:opacity-20 blur-[80px] transition-all duration-1000`} />
-                     <div className={`w-36 h-36 bg-gradient-to-br ${pillar.color} ${pillar.accent} rounded-[45px] flex items-center justify-center mb-20 shadow-2xl transition-all duration-1000 group-hover:scale-110 group-hover:rotate-[15deg]`}>
-                        <pillar.icon className="w-16 h-16 text-white" />
-                     </div>
-                     <h3 className="text-5xl font-black text-gray-900 dark:text-white mb-10 tracking-tighter italic uppercase transition-colors">{pillar.title}</h3>
-                     <p className="text-2xl text-gray-500 dark:text-gray-400 leading-relaxed font-medium italic transition-colors">
-                        {pillar.desc}
-                     </p>
-                  </motion.div>
-                ))}
-             </div>
-          </section>
-
-          {/* Massive Cinematic CTA */}
-          <section className="relative">
-             <motion.div
-               initial={{ opacity: 0, scale: 0.95 }}
-               whileInView={{ opacity: 1, scale: 1 }}
-               viewport={{ once: true }}
-               className="relative rounded-[150px] bg-gray-900 dark:bg-white p-32 md:p-64 text-center overflow-hidden transition-colors duration-700 shadow-[0_100px_200px_-50px_rgba(0,0,0,0.4)] dark:shadow-none"
-             >
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10 dark:opacity-5 transition-opacity" />
-                <div className="absolute top-0 right-0 w-[1400px] h-[1400px] bg-indigo-600/30 dark:bg-indigo-600/10 blur-[200px] rounded-full translate-x-1/2 -translate-y-1/2" />
-                
-                <div className="relative z-10 max-w-6xl mx-auto space-y-20">
-                   <div className="inline-flex items-center gap-6 px-12 py-5 bg-white/10 dark:bg-black/5 backdrop-blur-3xl rounded-full border border-white/20 dark:border-black/5 text-white dark:text-black text-[12px] font-black uppercase tracking-[0.8em] transition-colors">
-                      <Zap className="w-8 h-8 text-yellow-400 fill-yellow-400" /> Start Your Journey
-                   </div>
-                   <h2 className="text-8xl md:text-[180px] font-black text-white dark:text-black tracking-tighter leading-none mb-12 uppercase italic transition-colors">
-                      አዲስ ታሪክ <br /> <span className="opacity-40 font-black">አብረን እንጽፍ።</span>
-                   </h2>
-                   <p className="text-3xl md:text-5xl text-gray-400 dark:text-gray-500 font-medium italic leading-tight transition-colors">
-                      የእግዚአብሔር ቤተሰብ በመሆን ታላቅ ለውጥ ለማምጣት ዝግጁ ነዎት? ዛሬውኑ ይቀላቀሉን።
-                   </p>
-                   
-                   <div className="flex flex-col md:flex-row gap-16 justify-center items-center pt-16">
-                      <Link to="/auth" className="group px-24 py-12 bg-indigo-600 text-white dark:bg-black rounded-[50px] font-black italic uppercase text-4xl shadow-3xl hover:bg-white hover:text-indigo-600 dark:hover:bg-indigo-600 dark:hover:text-white transition-all active:scale-95 flex items-center gap-8">
-                         አሁን ይጀምሩ <ArrowRight className="w-12 h-12 group-hover:translate-x-4 transition-transform" />
-                      </Link>
-                      <Link to="/" className="text-2xl font-black text-white dark:text-black uppercase tracking-[0.8em] hover:opacity-60 transition-all transition-colors">
-                         BACK TO CORE
-                      </Link>
-                   </div>
-                </div>
-             </motion.div>
-          </section>
-
-        </div>
-      </main>
-
-      <Footer />
-    </div>
-  )
+         <Footer />
+      </div>
+   )
 }
 
 export default AboutPage
