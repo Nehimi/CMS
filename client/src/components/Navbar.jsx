@@ -116,36 +116,17 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
             {/* Majesty v20 Side Panel */}
             <motion.div
-              initial={{ x: '-100%', skewX: 2 }}
-              animate={{ x: 0, skewX: 0 }}
-              exit={{ x: '-100%', skewX: -2 }}
-              transition={{ type: "spring", damping: 30, stiffness: 200 }}
+              initial={{ x: '-100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '-100%' }}
+              transition={{ type: "spring", damping: 25, stiffness: 200 }}
               className="absolute left-0 top-0 h-[100dvh] w-[85%] max-w-[380px] bg-white dark:bg-[#050508] border-r border-gray-100 dark:border-white/10 flex flex-col overflow-hidden shadow-2xl transition-colors duration-300"
               onClick={e => e.stopPropagation()}
             >
-              {/* Cinematic Background Elements */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <motion.div
-                  animate={{
-                    scale: [1, 1.2, 1],
-                    opacity: [0.1, 0.2, 0.1],
-                    x: [0, 50, 0],
-                    y: [0, -30, 0]
-                  }}
-                  transition={{ duration: 10, repeat: Infinity }}
-                  className="absolute -top-[10%] -left-[10%] w-[80%] h-[40%] bg-indigo-600/20 rounded-full blur-[100px]"
-                />
-                <motion.div
-                  animate={{
-                    scale: [1.2, 1, 1.2],
-                    opacity: [0.05, 0.15, 0.05],
-                    x: [0, -40, 0],
-                    y: [0, 60, 0]
-                  }}
-                  transition={{ duration: 15, repeat: Infinity }}
-                  className="absolute bottom-0 right-0 w-[60%] h-[30%] bg-purple-600/10 rounded-full blur-[80px]"
-                />
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.03] contrast-150 brightness-150" />
+              {/* Cinematic Background Elements (Optimized for Mobile) */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-50 dark:opacity-100">
+                <div className="absolute -top-[10%] -left-[10%] w-[80%] h-[40%] bg-indigo-600/10 rounded-full blur-[60px]" />
+                <div className="absolute bottom-0 right-0 w-[60%] h-[30%] bg-purple-600/5 rounded-full blur-[50px]" />
               </div>
 
               {/* Majesty Pro Header: User-Centric Portal */}
