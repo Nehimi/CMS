@@ -122,7 +122,7 @@ const NewsDetailPage = () => {
 
 በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላችን እና የለጣቶች ተሳትፎ የታየበት ነበር።`,
       date: "መጋቢት 05, 2026",
-      image: "https://z-p3-scontent.fadd1-1.fna.fbcdn.net/v/t39.30808-6/648979882_1284646546887387_8914988923508547750_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEO3Y6v86qLXopnsxEG0Yauz-h7e_vdBWrP6Ht7-90Fav-UY31_qp7f9eiNQ25sGwIPBTAO6L0hLYj8wztcGYA6&_nc_ohc=Y4S-tvkrKIkQ7kNvwGEHcSn&_nc_oc=Adk9GLeZHW3UTjtOGSXOa4i-fcae8dXpxJVwF4w-dneIv-tC6KRc5SNjBcPiVopJ3O4&_nc_zt=23&_nc_ht=z-p3-scontent.fadd1-1.fna&_nc_gid=gLmQmAjZ-kFwfrgswnHeNQ&_nc_ss=8&oh=00_AfxqH1KMgxh5XIzLp6waU75uWb0eC7r2hDTAUxkEp_FM_g&oe=69BA1FFC",
+      image: "https://imgur.com/83XEqX1",
       author: "የሚዲያ ክፍል",
       readTime: "5 min",
       views: "1,850"
@@ -133,7 +133,7 @@ const NewsDetailPage = () => {
       title: "ራዕይን መከተልና በትውልድ ላይ ተፅዕኖ መፍጠር",
       content: `ራዕይ የነገው ማንነታችን መነጽር ነው። በዚህ ልዩ የትምህርት መርሃ-ግብር ላይ ባለራዕዩ መሪ መጋቢ (ፓስተር) ለአገልግሎታችን እና ለማህበረሰባችን ያለውን ትልቅ ራዕይ አጋርተዋል። ትውልድን በወንጌልና በቴክኖሎጂ የማነጽ ጉዟችን የዚሁ ትልቅ ራዕይ አካል ሲሆን፣ እያንዳንዱ አማኝ የራሱን ድርሻ እንዲወጣ ጥሪ ቀርቧል።`,
       date: "መጋቢት 04, 2026",
-      image: "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=gfaMYuelmEO-ppq73OqdLQ&_nc_ss=8&oh=00_AfyPrJtGqF6-joiIJY-ynb6wP9me0LM_YwYCV9GAz-wQeg&oe=69BA377B",
+      image: "https://i.imgur.com/lnMY61P.jpeg",
       author: "የአመራር ዘርፍ",
       readTime: "7 min",
       views: "2.8k"
@@ -145,9 +145,9 @@ const NewsDetailPage = () => {
   const relatedNews = newsItems.filter(n => n.id !== article.id).slice(0, 3)
 
   const galleryImages = [
-    "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475639188_983558176996227_5658234393225408581_n.jpg?stp=dst-jpg_s565x565_tt6&_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeHotvvnZlj8bxf9TIdjGr8PzxCysljeaefPELKyWN5p57r-QQeC_5o6AUPH6yVdHEQ16oxnBH4dLv8z-Z11-01V&_nc_ohc=QrdrFBNABuMQ7kNvwEZ4Msz&_nc_oc=Adls8cqo3GgRhQDnZXuZccqdTXNc30wYbDZ6EQVJRA6XjBvo_Qk37mVSRESYCmDg56Y&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=gfaMYuelmEO-ppq73OqdLQ&_nc_ss=8&oh=00_AfyPrJtGqF6-joiIJY-ynb6wP9me0LM_YwYCV9GAz-wQeg&oe=69BA377B",
-    "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/475775027_983196753699036_8820102333281162010_n.jpg?stp=dst-jpg_s590x590_tt6&_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeGymnx5mwfAwdD-d5Im6EsqiqKvxDKo5QGKoq_EMqjlAUVe5huWah_XDTPUHMIm4xGyAVbdPx_WlQf9hmHLq7TL&_nc_ohc=UvPfgiPqtN0Q7kNvwHvmXBL&_nc_oc=AdnqawK-8o4lcAzNSmiDuF2leqQl5U2lc3l0cfBN4VtOeutva1Kg5DsZ4rRkf22S5pM&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=i79iq0vtja3O5YmHYKf6Yg&_nc_ss=8&oh=00_Afzr2n0EBjH4r02Ai6RImlJqdWshKf577WqP-oDbzWbkIg&oe=69BA19F5",
-    "https://z-p3-scontent.fadd2-1.fna.fbcdn.net/v/t39.30808-6/474874376_979110414107670_8079655395421292199_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeERimPLrGtAyP_nvmClBTTa34JJ5ydVW4LfgknnJ1VbggMctfQYBr0cUom1LM_4ts2SZW9XrN_WyZ2Ov4lwffbV&_nc_ohc=CrNNB--MO7wQ7kNvwEB9B3G&_nc_oc=Adl1xoq1Cfe1EWqX6ZFU1Ep4RiALAqGdT9HouJqUNUEct6w0DXA8hnSjW_UBm58lBIQ&_nc_zt=23&_nc_ht=z-p3-scontent.fadd2-1.fna&_nc_gid=v6Cpno4IR9oPmVgLCTpOqw&_nc_ss=8&oh=00_AfwQKGP-beicdpQs4PF1Or4KqnYmmHi908b7AIT5Afj-FQ&oe=69BA238C"
+    "https://imgur.com/WN2E9M0",
+    "https://imgur.com/UWkPW73",
+    "https://imgur.com/r9acn25"
   ]
 
   const comments = [
