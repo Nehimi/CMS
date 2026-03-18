@@ -115,7 +115,14 @@ const AuthPage = () => {
 
          {/* Right Side: High-End Auth Container */}
          <div className="w-full lg:w-[45%] flex flex-col justify-center p-4 md:p-24 relative z-20">
-            <div className="max-w-[540px] mx-auto w-full space-y-16">
+            <div className="max-w-[540px] mx-auto w-full space-y-10 md:space-y-16">
+
+               {/* Mobile Back Button */}
+               <div className="lg:hidden flex mb-2 mt-4">
+                  <Link to="/news" className="inline-flex items-center gap-3 px-6 py-3 bg-white dark:bg-white/5 backdrop-blur-md rounded-[20px] border border-gray-100 dark:border-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] transition-all shadow-sm hover:bg-gray-50 dark:hover:bg-white/10">
+                     <ChevronLeft className="w-4 h-4" /> ተመለስ
+                  </Link>
+               </div>
 
                {/* Mobile Logo & Brand - Removed per user request */}
 
@@ -143,23 +150,7 @@ const AuthPage = () => {
                   </button>
                </div>
 
-               {/* Form Header */}
-               <div className="space-y-8">
-                  <div className="flex items-center gap-5">
-                     <div className="w-12 h-[3px] bg-indigo-600 dark:bg-indigo-400" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.8em] text-indigo-600 dark:text-indigo-400">
-                        {isLogin ? 'Secure Access' : 'System Enrollment'}
-                     </span>
-                  </div>
-                  <h2 className="text-7xl font-black text-gray-950 dark:text-white tracking-tighter leading-none italic uppercase">
-                     {isLogin ? 'መግቢያ።' : 'ምዝገባ።'}
-                  </h2>
-                  <p className="text-xl text-gray-500 dark:text-gray-400 font-medium italic transition-colors leading-relaxed">
-                     {isLogin 
-                        ? 'የተጠቃሚ መረጃዎን በማስገባት ወደ ሲስተሙ ይግቡ።' 
-                        : 'የሲስተም ተጠቃሚ ለመሆን አስፈላጊውን መረጃ ይሙሉ እና ይመዝገቡ።'}
-                  </p>
-               </div>
+               {/* Form Header - Removed */}
 
                {/* Clerk Component Integration with 'Majesty' Styles */}
                <div className="relative group">

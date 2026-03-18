@@ -85,27 +85,17 @@ const LoginPage = () => {
 
          {/* Right Side: High-End Login Container */}
          <div className="w-full lg:w-[45%] flex flex-col justify-center p-4 md:p-24 relative z-20">
-            <div className="max-w-[540px] mx-auto w-full space-y-16">
+            <div className="max-w-[540px] mx-auto w-full space-y-10 md:space-y-16">
 
-               {/* Mobile Logo & Brand */}
-               <div className="lg:hidden flex flex-col items-center gap-6 mb-16 text-center">
-                  <div className="w-20 h-20 bg-indigo-600 rounded-[30px] flex items-center justify-center shadow-2xl shadow-indigo-200 transition-all transform hover:rotate-12">
-                     <ShieldCheck className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl font-black tracking-tighter text-gray-900 dark:text-white uppercase italic">በመስቀሉ ስራ የተዋጀን</h3>
+               {/* Mobile Back Button */}
+               <div className="lg:hidden flex mb-2 mt-4">
+                  <Link to="/news" className="inline-flex items-center gap-3 px-6 py-3 bg-white dark:bg-white/5 backdrop-blur-md rounded-[20px] border border-gray-100 dark:border-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] transition-all shadow-sm hover:bg-gray-50 dark:hover:bg-white/10">
+                     <ChevronLeft className="w-4 h-4" /> ተመለስ
+                  </Link>
                </div>
 
-               {/* Form Header */}
-               <div className="space-y-8">
-                  <div className="flex items-center gap-5">
-                     <div className="w-12 h-[3px] bg-indigo-600 dark:bg-indigo-400" />
-                     <span className="text-[10px] font-black uppercase tracking-[0.8em] text-indigo-600 dark:text-indigo-400">
-                        Secure Access
-                     </span>
-                  </div>
-                  <h2 className="text-7xl font-black text-gray-950 dark:text-white tracking-tighter leading-none italic uppercase transition-colors">መግቢያ።</h2>
-                  <p className="text-xl text-gray-500 dark:text-gray-400 font-medium italic leading-relaxed transition-colors">ኢሜይል እና የይለፍ ቃልዎን ያስገቡ።</p>
-               </div>
+               {/* Mobile Logo & Brand - Removed */}
+               {/* Form Header - Removed */}
 
                {/* Clerk Integration */}
                <div className="relative group">
