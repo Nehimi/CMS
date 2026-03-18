@@ -103,6 +103,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
             className="fixed inset-0 z-[1500] lg:hidden"
           >
             {/* Optimized Backdrop */}
@@ -110,6 +111,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
               className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setIsMenuOpen(false)}
             />
@@ -119,7 +121,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               initial={{ x: '-100%' }}
               animate={{ x: 0 }}
               exit={{ x: '-100%' }}
-              transition={{ type: "spring", damping: 25, stiffness: 200 }}
+              transition={{ type: "tween", ease: [0.32, 0.72, 0, 1], duration: 0.5 }}
               className="absolute left-0 top-0 h-[100dvh] w-[85%] max-w-[380px] bg-white dark:bg-[#050508] border-r border-gray-100 dark:border-white/10 flex flex-col overflow-hidden shadow-2xl transition-colors duration-300"
               onClick={e => e.stopPropagation()}
             >
