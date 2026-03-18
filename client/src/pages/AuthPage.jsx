@@ -114,16 +114,10 @@ const AuthPage = () => {
          </div>
 
          {/* Right Side: High-End Auth Container */}
-         <div className="w-full lg:w-[45%] flex flex-col justify-center p-8 md:p-24 relative z-20">
+         <div className="w-full lg:w-[45%] flex flex-col justify-center p-4 md:p-24 relative z-20">
             <div className="max-w-[540px] mx-auto w-full space-y-16">
 
-               {/* Mobile Logo & Brand */}
-               <div className="lg:hidden flex flex-col items-center gap-6 mb-16 text-center">
-                  <div className="w-20 h-20 bg-indigo-600 rounded-[30px] flex items-center justify-center shadow-2xl shadow-indigo-200 transition-all transform hover:rotate-12">
-                     <ShieldCheck className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl font-black tracking-tighter text-gray-900 dark:text-white uppercase italic">በመስቀሉ ስራ የተዋጀን</h3>
-               </div>
+               {/* Mobile Logo & Brand - Removed per user request */}
 
                {/* Premium Toggle with Magnetic Feel */}
                <div className="flex items-center justify-center p-2 bg-gray-100 dark:bg-white/5 backdrop-blur-3xl rounded-[35px] border border-gray-200 dark:border-white/10 shadow-inner">
@@ -171,7 +165,7 @@ const AuthPage = () => {
                <div className="relative group">
                   <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-[50px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                   
-                  <div className="relative bg-white/70 dark:bg-white/5 backdrop-blur-3xl rounded-[50px] p-10 md:p-14 border border-gray-100 dark:border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] dark:shadow-none">
+                  <div className="relative bg-white/70 dark:bg-white/5 backdrop-blur-3xl rounded-[30px] md:rounded-[50px] p-6 sm:p-10 md:p-14 border border-gray-100 dark:border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] dark:shadow-none w-full max-w-full overflow-hidden">
                      <AnimatePresence mode="wait">
                         {isLogin ? (
                            <motion.div
@@ -248,17 +242,7 @@ const AuthPage = () => {
                   </div>
                </div>
 
-               {/* Redesigned Footer */}
-               <div className="pt-12 flex flex-col items-center gap-8">
-                  <div className="flex items-center gap-10">
-                     <span className="w-16 h-[1px] bg-gray-200 dark:bg-white/5" />
-                     <Sparkles className="w-5 h-5 text-indigo-400 animate-pulse" />
-                     <span className="w-16 h-[1px] bg-gray-200 dark:bg-white/5" />
-                  </div>
-                  <p className="text-[11px] font-black text-gray-300 dark:text-gray-700 uppercase tracking-[0.6em] transition-colors text-center">
-                     Powering the Future of Church Management
-                  </p>
-               </div>
+               {/* Redesigned Footer - Removed per user request */}
             </div>
          </div>
       </div>
