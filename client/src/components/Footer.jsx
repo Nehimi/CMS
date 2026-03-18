@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { ShieldCheck, Facebook, Instagram, Twitter, Mail, Globe } from 'lucide-react'
-import logo from '../assets/logo.png'
+import CrossLogo from './CrossLogo'
 
 const Footer = () => (
   <footer className="py-12 md:py-24 bg-gray-900 text-white relative overflow-hidden">
@@ -11,9 +11,9 @@ const Footer = () => (
         {/* Branding & Socials */}
         <div className="space-y-6 md:space-y-8 lg:col-span-1">
            <div className="flex items-center gap-4">
-               <div className="w-12 h-12 md:w-16 md:h-16 bg-white rounded-2xl md:rounded-3xl flex items-center justify-center p-1 overflow-hidden shadow-xl">
-                 <img src={logo} alt="Logo" className="w-full h-full object-contain" />
-               </div>
+                <div className="w-12 h-12 md:w-16 md:h-16 bg-white dark:bg-white/5 rounded-2xl md:rounded-3xl flex items-center justify-center p-2.5 md:p-3.5 overflow-hidden shadow-xl border border-white/20">
+                  <CrossLogo className="w-full h-full text-indigo-600 drop-shadow-lg" />
+                </div>
               <div className="flex flex-col">
                 <span className="text-lg md:text-xl font-black tracking-tighter text-white leading-none uppercase">በመስቀሉ ስራ <br className="md:hidden"/> የተዋጀች</span>
                 <span className="text-[10px] md:text-xs font-bold text-indigo-400 uppercase tracking-widest mt-1">ቤተክርስቲያን</span>
