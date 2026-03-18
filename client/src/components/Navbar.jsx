@@ -56,8 +56,8 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
         <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400" />
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-24 flex items-center justify-between">
           <Link to="/news" className="flex items-center gap-2 md:gap-4 group cursor-pointer">
-            <div className="w-10 h-10 md:w-16 md:h-16 bg-white dark:bg-white rounded-full flex items-center justify-center shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-500 p-1">
-              <img src={logo} alt="Logo" className="w-full h-full object-contain" />
+            <div className="w-10 h-10 md:w-16 md:h-16 bg-white dark:bg-white/5 rounded-full flex items-center justify-center shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-500 p-2 md:p-3 border border-white/20">
+              <CrossLogo className="w-full h-full text-indigo-600 drop-shadow-lg" />
             </div>
             <div className="flex flex-col">
               <span className="text-sm md:text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-tight md:leading-none uppercase italic transition-all">በመስቀሉ ስራ <span className="text-indigo-600">ተዋጀች</span></span>
@@ -151,7 +151,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                   <SignedOut>
                     <div className="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center relative overflow-hidden group">
                       <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <img src={logo} alt="Logo" className="w-8 h-8 object-contain opacity-40 group-hover:opacity-60 transition-opacity" />
+                      <CrossLogo className="w-8 h-8 opacity-60 group-hover:opacity-100 transition-opacity drop-shadow-md" />
                     </div>
                     <div>
                       <h2 className="text-gray-400 dark:text-white/40 font-black text-sm tracking-widest uppercase leading-none mb-1.5">Guest User</h2>
@@ -307,3 +307,24 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 }
 
 export default Navbar
+
+const CrossLogo = ({ className }) => (
+  <svg viewBox="0 0 24 24" fill="none" className={className}>
+    <g filter="url(#crossGlow)">
+      <path d="M12 2v20 M7 7h10" stroke="url(#crossGradient)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+    <defs>
+      <linearGradient id="crossGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#818cf8"/>
+        <stop offset="100%" stopColor="#c084fc"/>
+      </linearGradient>
+      <filter id="crossGlow">
+        <feGaussianBlur stdDeviation="1" result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+)
