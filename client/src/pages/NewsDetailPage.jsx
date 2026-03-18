@@ -145,9 +145,9 @@ const NewsDetailPage = () => {
   const relatedNews = newsItems.filter(n => n.id !== article.id).slice(0, 3)
 
   const galleryImages = [
-    "https://imgur.com/WN2E9M0",
-    "https://imgur.com/UWkPW73",
-    "https://imgur.com/r9acn25"
+    "https://imgur.com/WN2E9M0.jpeg",
+    "https://imgur.com/UWkPW73.jpeg",
+    "https://imgur.com/r9acn25.jpeg"
   ]
 
   const comments = [

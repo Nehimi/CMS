@@ -114,7 +114,7 @@ const NewsPage = () => {
       excerpt: "በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላበት እና የወጣቶች ተሳትፎ በላቀ ሁኔታ የታየበት ነበር።",
       content: `በሆሳዕና አማሮ ከለ አካባቢ በሚገኘው ማዕከላችን የተካሄደው ይህ ልዩ የምስጋና ፕሮግራም በዝማሬ፣ በቃል እና በታላቅ አምልኮ የታጀበ ነበር። በዕለቱም በርካታ ወጣቶች በንቃት የተሳተፉበት ሲሆን፣ በመለኮታዊ ኃይል የታደሰ ድንቅ የአምልኮ ጊዜን በጋራ አሳልፈናል። ይህ መንፈሳዊ ጉዞ ወንጌልን በዘመናዊ መንገድ ለማድረስ ለምናደርገው ጥረት ትልቅ መነሳሳትን ፈጥሯል።`,
       date: "መጋቢት 05, 2026",
-      image: "https://z-p3-scontent.fadd1-1.fna.fbcdn.net/v/t39.30808-6/648979882_1284646546887387_8914988923508547750_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_eui2=AeEO3Y6v86qLXopnsxEG0Yauz-h7e_vdBWrP6Ht7-90Fav-UY31_qp7f9eiNQ25sGwIPBTAO6L0hLYj8wztcGYA6&_nc_ohc=Y4S-tvkrKIkQ7kNvwGEHcSn&_nc_oc=Adk9GLeZHW3UTjtOGSXOa4i-fcae8dXpxJVwF4w-dneIv-tC6KRc5SNjBcPiVopJ3O4&_nc_zt=23&_nc_ht=z-p3-scontent.fadd1-1.fna&_nc_gid=gLmQmAjZ-kFwfrgswnHeNQ&_nc_ss=8&oh=00_AfxqH1KMgxh5XIzLp6waU75uWb0eC7r2hDTAUxkEp_FM_g&oe=69BA1FFC", // image URL
+      image: "https://imgur.com/83XEqX1.jpg",
       author: "የሚዲያ ክፍል",
       size: "landscape",
       readTime: "5 min",
