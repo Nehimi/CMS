@@ -52,7 +52,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[1000] border-b border-gray-100 dark:border-white/5 bg-white/70 dark:bg-black/70 backdrop-blur-3xl transition-colors duration-300">
+      <nav className="fixed top-0 w-full z-[1000] border-b border-gray-100 dark:border-white/5 bg-white/90 dark:bg-black/80 backdrop-blur-md transition-colors duration-300">
         <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400" />
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-24 flex items-center justify-between">
           <Link to="/news" className="flex items-center gap-2 md:gap-4 group cursor-pointer">
@@ -105,12 +105,12 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[1500] lg:hidden"
           >
-            {/* Ultra-pure Backdrop */}
+            {/* Optimized Backdrop */}
             <motion.div
-              initial={{ backdropFilter: "blur(0px)", backgroundColor: "rgba(0,0,0,0)" }}
-              animate={{ backdropFilter: "blur(8px)", backgroundColor: "rgba(0,0,0,0.7)" }}
-              exit={{ backdropFilter: "blur(0px)", backgroundColor: "rgba(0,0,0,0)" }}
-              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
               onClick={() => setIsMenuOpen(false)}
             />
 
@@ -123,10 +123,9 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               className="absolute left-0 top-0 h-[100dvh] w-[85%] max-w-[380px] bg-white dark:bg-[#050508] border-r border-gray-100 dark:border-white/10 flex flex-col overflow-hidden shadow-2xl transition-colors duration-300"
               onClick={e => e.stopPropagation()}
             >
-              {/* Cinematic Background Elements (Optimized for Mobile) */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-50 dark:opacity-100">
-                <div className="absolute -top-[10%] -left-[10%] w-[80%] h-[40%] bg-indigo-600/10 rounded-full blur-[60px]" />
-                <div className="absolute bottom-0 right-0 w-[60%] h-[30%] bg-purple-600/5 rounded-full blur-[50px]" />
+              {/* Removed Heavy Background Elements to boost performance */}
+              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 dark:opacity-40">
+                <div className="absolute -top-[10%] -left-[10%] w-[80%] h-[40%] bg-indigo-600/20 rounded-full blur-[40px]" />
               </div>
 
               {/* Majesty Pro Header: User-Centric Portal */}
@@ -134,15 +133,15 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                 <div className="flex items-center gap-4">
                   <SignedIn>
                     <div className="relative group/avatar">
-                      <div className="absolute -inset-1.5 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-2xl blur-[8px] opacity-40 animate-pulse" />
+                      <div className="absolute -inset-1 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-2xl opacity-20" />
                       <div className="relative">
-                        <UserButton appearance={{ elements: { avatarBox: "w-14 h-14 rounded-2xl border border-white/20 shadow-2xl" } }} />
+                        <UserButton appearance={{ elements: { avatarBox: "w-14 h-14 rounded-2xl border border-white/20 shadow-lg" } }} />
                       </div>
                     </div>
                     <div>
                       <h2 className="text-gray-900 dark:text-white font-black text-base tracking-tighter uppercase leading-none mb-1.5">{user?.firstName || 'User'}</h2>
                       <div className="flex items-center gap-1.5">
-                        <div className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
+                        <div className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                         <p className="text-indigo-400 text-[9px] font-black tracking-[0.2em] uppercase">{isAdmin ? 'System Admin' : 'Pro Account'}</p>
                       </div>
                     </div>
@@ -191,9 +190,8 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
                 <SignedOut>
                   <div className="relative group p-6 rounded-3xl bg-gray-50 dark:bg-[#0a0a0f] border border-gray-200 dark:border-indigo-500/20 overflow-hidden">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-600/10 blur-[50px] pointer-events-none" />
                     <div className="relative z-10 text-center">
-                      <div className="w-12 h-12 bg-indigo-600/20 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-indigo-500/30">
+                      <div className="w-12 h-12 bg-indigo-600/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-indigo-500/20">
                         <UserPlus className="w-6 h-6 text-indigo-400" />
                       </div>
                       <h3 className="text-gray-900 dark:text-white font-black text-sm uppercase tracking-wider mb-1">Get Started</h3>
