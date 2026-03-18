@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
@@ -147,9 +147,44 @@ const NewsPage = () => {
 
   ]
 
-  const filteredNews = newsItems.filter(item => {
+  // Simulate a larger database (32 items) for the infinite scroll demonstration
+  const extendedNewsItems = Array.from({ length: 4 }).flatMap((_, i) => 
+    newsItems.map(n => ({ ...n, id: n.id + i * 100 }))
+  );
+
+  const filteredNews = extendedNewsItems.filter(item => {
     return activeCategory === 'ሁሉም' || item.category === activeCategory
   })
+
+  // Pagination & Infinite Scroll State
+  const [visibleCount, setVisibleCount] = useState(6);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const loaderRef = useRef(null);
+
+  // Reset pagination when category changes
+  useEffect(() => {
+    setVisibleCount(6);
+  }, [activeCategory]);
+
+  // Intersection Observer for Infinite Scrolling
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      const target = entries[0];
+      if (target.isIntersecting && visibleCount < filteredNews.length && !isLoadingMore) {
+        setIsLoadingMore(true);
+        // Simulate network delay for smooth UX
+        setTimeout(() => {
+          setVisibleCount(prev => prev + 6);
+          setIsLoadingMore(false);
+        }, 1200); 
+      }
+    }, { threshold: 0.1 });
+
+    if (loaderRef.current) observer.observe(loaderRef.current);
+    return () => observer.disconnect();
+  }, [visibleCount, filteredNews.length, isLoadingMore]);
+
+  const visibleNews = filteredNews.slice(0, visibleCount);
 
   return (
     <div className="min-h-screen bg-[#fafafa] dark:bg-[#080808] selection:bg-indigo-600 selection:text-white transition-colors duration-700 overflow-x-hidden">
@@ -234,8 +269,8 @@ const NewsPage = () => {
 
 
           {/* Professional Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-12 md:mb-32">
-            {filteredNews.map((item, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 lg:gap-8 mb-8 md:mb-12">
+            {visibleNews.map((item, i) => (
               <article
                 key={item.id}
                 onClick={() => navigate(`/news/${item.id}`)}
@@ -295,6 +330,20 @@ const NewsPage = () => {
               </article>
             ))}
           </div>
+
+          {/* Infinite Scroll Loader Component */}
+          {visibleCount < filteredNews.length && (
+            <div ref={loaderRef} className="w-full py-12 flex items-center justify-center mb-12 md:mb-32">
+              <div className="flex flex-col items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-2.5 h-2.5 bg-indigo-500 rounded-full animate-bounce" style={{ animationDelay: '-0.3s' }} />
+                  <div className="w-2.5 h-2.5 bg-purple-500 rounded-full animate-bounce" style={{ animationDelay: '-0.15s' }} />
+                  <div className="w-2.5 h-2.5 bg-indigo-500 rounded-full animate-bounce" />
+                </div>
+                <p className="text-[10px] sm:text-xs font-black uppercase tracking-[0.3em] text-gray-400">Loading More...</p>
+              </div>
+            </div>
+          )}
 
           {/* Hyper-Premium Newsletter Portal */}
           <section className="relative px-2">
