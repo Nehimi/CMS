@@ -294,15 +294,7 @@ const NewsPage = () => {
                       <Star className="w-2.5 h-2.5 fill-indigo-500 text-indigo-500" />
                       {item.category}
                     </div>
-                    {item.size === 'featured' && (
-                      <motion.div
-                        animate={{ scale: [1, 1.2, 1] }}
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className="p-1.5 bg-indigo-600 rounded-xl shadow-lg shadow-indigo-600/40"
-                      >
-                        <Sparkles className="w-3.5 h-3.5 text-white" />
-                      </motion.div>
-                    )}
+
                   </div>
                   <div className="absolute bottom-4 left-4">
                     <div className="px-3 py-1 bg-black/60 backdrop-blur-md rounded-full text-[9px] text-white font-black italic uppercase tracking-wider flex items-center gap-2">
