@@ -132,8 +132,8 @@ const AuthPage = () => {
                      onClick={() => setIsLogin(true)}
                      className={`flex-1 flex items-center justify-center gap-3 px-8 py-5 rounded-[28px] font-black text-[10px] uppercase tracking-[0.3em] transition-all duration-500 ${
                         isLogin
-                           ? 'bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-2xl scale-[1.02]'
-                           : 'text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                           ? 'bg-indigo-600 text-white shadow-[0_10px_30px_-10px_rgba(79,70,229,0.6)] scale-[1.02]'
+                           : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
                      }`}
                   >
                      <LogIn className="w-4 h-4" /> መግቢያ
@@ -142,8 +142,8 @@ const AuthPage = () => {
                      onClick={() => setIsLogin(false)}
                      className={`flex-1 flex items-center justify-center gap-3 px-8 py-5 rounded-[28px] font-black text-[10px] uppercase tracking-[0.3em] transition-all duration-500 ${
                         !isLogin
-                           ? 'bg-white dark:bg-indigo-600 text-indigo-600 dark:text-white shadow-2xl scale-[1.02]'
-                           : 'text-gray-400 hover:text-gray-900 dark:hover:text-white'
+                           ? 'bg-indigo-600 text-white shadow-[0_10px_30px_-10px_rgba(79,70,229,0.6)] scale-[1.02]'
+                           : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
                      }`}
                   >
                      <UserPlus className="w-4 h-4" /> ይመዝገቡ
@@ -156,7 +156,7 @@ const AuthPage = () => {
                <div className="relative group">
                   <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-[50px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                   
-                  <div className="relative bg-white/70 dark:bg-white/5 backdrop-blur-3xl rounded-[30px] md:rounded-[50px] p-6 sm:p-10 md:p-14 border border-gray-100 dark:border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] dark:shadow-none w-full max-w-full overflow-hidden">
+                  <div className="relative bg-white dark:bg-[#0a0a0a] backdrop-blur-3xl rounded-[30px] md:rounded-[50px] p-4 sm:p-6 md:p-14 border border-gray-200/60 dark:border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] dark:shadow-none w-full max-w-[100vw] box-border">
                      <AnimatePresence mode="wait">
                         {isLogin ? (
                            <motion.div
@@ -174,10 +174,10 @@ const AuthPage = () => {
                                        card: "bg-transparent shadow-none w-full p-0 flex flex-col mx-auto",
                                        main: "w-full p-0 flex flex-col gap-8",
                                        header: "hidden",
-                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
-                                       socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95",
-                                       formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.4em] text-[10px]",
-                                       formFieldInput: "w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-300 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 outline-none transition-all shadow-inner",
+                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200/70 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95 shadow-sm",
+                                       socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200/70 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95 shadow-sm",
+                                       formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-[25px] hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_15px_30px_-10px_rgba(79,70,229,0.5)] uppercase tracking-[0.4em] text-[10px]",
+                                       formFieldInput: "w-full bg-gray-50/50 dark:bg-black/40 border border-gray-200/70 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 focus:shadow-[0_0_0_4px_rgba(79,70,229,0.1)] outline-none transition-all shadow-inner",
                                        formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.5em] ml-2",
                                        footerActionText: "text-gray-400 font-medium italic",
                                        footerActionLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] hover:underline ml-2 text-[10px]",
