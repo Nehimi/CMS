@@ -148,7 +148,7 @@ const NewsPage = () => {
   ]
 
   // Simulate a larger database (32 items) for the infinite scroll demonstration
-  const extendedNewsItems = Array.from({ length: 4 }).flatMap((_, i) => 
+  const extendedNewsItems = Array.from({ length: 4 }).flatMap((_, i) =>
     newsItems.map(n => ({ ...n, id: n.id + i * 100 }))
   );
 
@@ -176,7 +176,7 @@ const NewsPage = () => {
         setTimeout(() => {
           setVisibleCount(prev => prev + 6);
           setIsLoadingMore(false);
-        }, 1200); 
+        }, 1200);
       }
     }, { threshold: 0.1 });
 
@@ -222,53 +222,50 @@ const NewsPage = () => {
         </div>
       </div>
 
-      <main className="pt-36 md:pt-48 pb-16 md:pb-40 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 to-black">
-        <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-2 md:px-6 md:px-12">
+      <main className="pt-40 md:pt-48 pb-16 md:pb-40 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 to-black">
+        <div className="max-w-[900px] md:max-w-[1700px] mx-auto px-4 md:px-12">
 
-
-          {/* Majesty Slim Nexus Filter Portal */}
-          <section className="relative mb-8 md:mb-16 px-4">
+          {/* Majesty Slim Nexus Filter Portal - Ultra Modern Edition */}
+          <section className="relative mb-12 md:mb-16 px-1">
             <div className="max-w-[1400px] mx-auto flex justify-start md:justify-center overflow-hidden">
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group p-1.5 md:p-2.5 rounded-[30px] md:rounded-[40px] bg-white/60 dark:bg-black/40 backdrop-blur-2xl border border-white/80 dark:border-white/10 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] w-full md:w-auto"
+                className="relative group p-1.5 rounded-2xl md:rounded-3xl bg-white/5 dark:bg-white/[0.03] backdrop-blur-3xl border border-white/10 dark:border-white/5 shadow-2xl w-full md:w-auto"
               >
-                {/* V70 Ambient Inner Light/Glow */}
-                <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 via-transparent to-purple-500/5 opacity-50 group-hover:opacity-100 transition-opacity duration-1000 rounded-full" />
-                <div className="absolute inset-0 rounded-[30px] md:rounded-[40px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] pointer-events-none" />
-
-                <div className="relative flex md:inline-flex items-center gap-2 overflow-x-auto no-scrollbar">
+                {/* Visual Lens Flare / Ambient Glow */}
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/10 via-transparent to-purple-500/10 opacity-30 pointer-events-none" />
+                
+                <div className="relative flex md:inline-flex items-center gap-1 overflow-x-auto no-scrollbar scroll-smooth">
                   {/* Premium Filter Strip */}
-                  <div className="flex items-center gap-2 md:gap-4 py-1 px-4 md:px-2">
-                  {categories.map(cat => (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      className={`flex-shrink-0 px-6 md:px-10 py-3 md:py-4 text-[8px] md:text-[10px] font-black uppercase tracking-widest transition-all duration-700 relative flex items-center justify-center gap-2 group/btn ${activeCategory === cat
-                        ? 'text-white'
-                        : 'text-gray-500 dark:text-gray-400 hover:text-indigo-500 transition-colors'
-                        }`}
-                    >
-                      <span className="relative z-10">{cat}</span>
+                  <div className="flex items-center gap-1 py-1 px-1">
+                    {categories.map(cat => (
+                      <button
+                        key={cat}
+                        onClick={() => setActiveCategory(cat)}
+                        className={`flex-shrink-0 px-6 md:px-10 py-2.5 md:py-4 text-[9px] md:text-[11px] font-black uppercase tracking-[0.2em] md:tracking-[0.3em] transition-all duration-500 relative flex items-center justify-center gap-2 group/btn ${activeCategory === cat
+                          ? 'text-white'
+                          : 'text-gray-500 hover:text-indigo-400 dark:text-gray-400'
+                          }`}
+                      >
+                        <span className="relative z-10">{cat}</span>
 
-                      {activeCategory === cat ? (
-                        <motion.div
-                          layoutId="starTab"
-                          className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 z-0"
-                          style={{
-                            clipPath: 'polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%)',
-                          }}
-                          transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/20 rounded-full -z-10 transition-all" />
-                      )}
-                    </button>
-                  ))}
+                        {activeCategory === cat && (
+                          <motion.div
+                            layoutId="activeTab"
+                            className="absolute inset-0 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-xl md:rounded-2xl shadow-xl shadow-indigo-600/30"
+                            transition={{ type: "spring", bounce: 0.15, duration: 0.6 }}
+                          />
+                        )}
+                        
+                        {activeCategory !== cat && (
+                          <div className="absolute inset-0 bg-transparent group-hover/btn:bg-white/5 dark:group-hover/btn:bg-white/[0.02] rounded-xl md:rounded-2xl transition-all duration-300" />
+                        )}
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            </motion.div>
+              </motion.div>
             </div>
           </section>
 
