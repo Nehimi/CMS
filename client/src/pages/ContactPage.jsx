@@ -37,22 +37,14 @@ const ContactPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#080808] text-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden pt-16 md:pt-24">
+    <div className="min-h-screen bg-[#fafafa] dark:bg-[#080808] text-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden pt-16 md:pt-20">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
       {/* ── Header ── */}
-      <section className="relative py-12 md:py-24 bg-white dark:bg-black border-b border-gray-100 dark:border-white/5 overflow-hidden">
+      <section className="relative py-8 md:py-16 bg-white dark:bg-black border-b border-gray-100 dark:border-white/5 overflow-hidden">
         <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-600/5 blur-[150px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
 
         <div className="max-w-4xl md:max-w-7xl mx-auto px-4 md:px-6 relative z-10 text-center">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="w-12 h-12 md:w-20 md:h-20 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 rounded-2xl md:rounded-3xl flex items-center justify-center mx-auto mb-4 md:mb-8 shadow-xl border border-indigo-100 dark:border-white/5"
-          >
-            <Globe className="w-6 h-6 md:w-10 md:h-10" />
-          </motion.div>
-
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -92,7 +84,7 @@ const ContactPage = () => {
                 </div>
                 <div>
                   <h4 className="text-base md:text-xl font-black uppercase tracking-widest mb-1 md:mb-2">Location</h4>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">አዲስ አበባ፣ ኢትዮጵያ <br /> ፒያሳ፣ መስቀል አደባባይ ፊት ለፊት</p>
+                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">አማሮ ኬሌ <br /> ከ አስደዳደር ህንጻ ወረዲ ቢሎ </p>
                 </div>
               </div>
 
@@ -102,7 +94,7 @@ const ContactPage = () => {
                 </div>
                 <div>
                   <h4 className="text-base md:text-xl font-black uppercase tracking-widest mb-1 md:mb-2">Call Us</h4>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">+251 911 00 00 00 <br />+251 922 11 11 11</p>
+                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">+251 964174098 <br />+251 985109283</p>
                 </div>
               </div>
 

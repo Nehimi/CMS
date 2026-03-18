@@ -76,7 +76,19 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               </Link>
             ))}
             <div className="h-4 w-px bg-gray-200 dark:bg-white/10 mx-2" />
-            <Link to="/offerings" className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-500 text-[10px] font-black uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all duration-300"><HeaderHeart className="w-4 h-4 fill-current" /> ለመርዳት</Link>
+            <Link 
+              to="/offerings" 
+              className="relative group flex items-center gap-2.5 px-6 py-3 rounded-[18px] bg-indigo-500/5 dark:bg-indigo-500/[0.03] text-indigo-600 dark:text-indigo-400 text-[9px] font-black uppercase tracking-[0.25em] transition-all duration-700 hover:text-white border border-indigo-500/20 hover:border-indigo-500/0 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-500/20"
+            >
+              {/* Celestial Indigo Slider */}
+              <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-cyan-500 to-indigo-600 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-700 ease-[0.22,1,0.36,1]" />
+              
+              <HeaderHeart className="relative z-10 w-3.5 h-3.5 fill-current group-hover:scale-110 transition-transform duration-500" />
+              <span className="relative z-10 italic">ለመስጠት</span>
+              
+              {/* Electric Glow */}
+              <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+            </Link>
             {isAdmin && <Link to="/admin" className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all duration-300"><LayoutDashboard className="w-4 h-4" /> ዳሽቦርድ</Link>}
             <button onClick={toggleTheme} className="p-3 bg-gray-100 dark:bg-white/5 rounded-xl text-gray-900 dark:text-white hover:bg-indigo-50 transition-all">{theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}</button>
             <SignedOut><Link to="/auth"><button className="px-6 py-3 bg-indigo-600 text-white text-[9px] font-black rounded-2xl hover:bg-indigo-700 transition-all uppercase tracking-[0.2em] flex items-center gap-2 shadow-lg"><UserPlus className="w-3.5 h-3.5" /> ይመዝገቡ</button></Link></SignedOut>
@@ -256,19 +268,19 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                   <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 dark:text-white/30 ml-4 mb-4">Strategic</p>
                   <motion.div
                     initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-                    className="p-1 rounded-[2.2rem] bg-gradient-to-r from-red-600/30 via-orange-600/30 to-red-600/30"
+                    className="p-1 rounded-[2.2rem] bg-gradient-to-r from-indigo-600/30 via-cyan-600/30 to-indigo-600/30"
                   >
                     <Link
                       to="/offerings"
                       onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center gap-4 p-5 rounded-[2rem] bg-gray-900 dark:bg-[#050508] hover:bg-red-600/5 transition-all group shadow-xl shadow-red-600/5 dark:shadow-none"
+                      className="flex items-center gap-4 p-5 rounded-[2rem] bg-gray-900 dark:bg-[#050508] hover:bg-indigo-600/5 transition-all group shadow-xl shadow-indigo-600/5 dark:shadow-none"
                     >
-                      <div className="w-14 h-14 rounded-3xl bg-red-600/10 border border-red-600/20 flex items-center justify-center group-hover:scale-110 transition-all">
-                        <HeaderHeart className="w-6 h-6 text-red-500 fill-red-500/20" />
+                      <div className="w-14 h-14 rounded-3xl bg-indigo-600/10 border border-indigo-600/20 flex items-center justify-center group-hover:scale-110 transition-all">
+                        <HeaderHeart className="w-6 h-6 text-indigo-400 fill-indigo-400/20" />
                       </div>
                       <div>
-                        <span className="block text-lg font-black text-white group-hover:text-red-500 transition-colors">ለመርዳት</span>
-                        <span className="block text-[9px] font-bold text-red-500/50 uppercase tracking-[0.2em]">Support The Mission</span>
+                        <span className="block text-lg font-black text-white group-hover:text-indigo-400 transition-colors">ለመስጠት</span>
+                        <span className="block text-[9px] font-bold text-indigo-400/50 uppercase tracking-[0.2em]">Support The Mission</span>
                       </div>
                     </Link>
                   </motion.div>
