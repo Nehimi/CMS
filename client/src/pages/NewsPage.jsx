@@ -232,10 +232,15 @@ const NewsPage = () => {
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="relative group flex md:inline-flex items-center gap-2 p-2 md:p-3 bg-transparent rounded-full overflow-x-auto no-scrollbar w-full md:w-auto"
+                className="relative group p-1.5 md:p-2.5 rounded-[30px] md:rounded-[40px] bg-white/60 dark:bg-black/40 backdrop-blur-2xl border border-white/80 dark:border-white/10 shadow-[0_10px_40px_-10px_rgba(0,0,0,0.08)] dark:shadow-[0_10px_40px_-10px_rgba(0,0,0,0.3)] w-full md:w-auto"
               >
-                {/* Kinetic Star Filter Strip */}
-                <div className="flex items-center gap-2 md:gap-5 py-1 px-4 md:px-1">
+                {/* V70 Ambient Inner Light/Glow */}
+                <div className="absolute inset-0 bg-gradient-to-r from-indigo-500/5 via-transparent to-purple-500/5 opacity-50 group-hover:opacity-100 transition-opacity duration-1000 rounded-full" />
+                <div className="absolute inset-0 rounded-[30px] md:rounded-[40px] shadow-[inset_0_1px_1px_rgba(255,255,255,0.6)] dark:shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] pointer-events-none" />
+
+                <div className="relative flex md:inline-flex items-center gap-2 overflow-x-auto no-scrollbar">
+                  {/* Premium Filter Strip */}
+                  <div className="flex items-center gap-2 md:gap-4 py-1 px-4 md:px-2">
                   {categories.map(cat => (
                     <button
                       key={cat}
@@ -250,19 +255,20 @@ const NewsPage = () => {
                       {activeCategory === cat ? (
                         <motion.div
                           layoutId="starTab"
-                          className="absolute inset-0 bg-indigo-600 z-0"
+                          className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-500 z-0"
                           style={{
                             clipPath: 'polygon(50% 0%, 63% 38%, 100% 38%, 69% 59%, 82% 100%, 50% 75%, 18% 100%, 31% 59%, 0% 38%, 37% 38%)',
                           }}
                           transition={{ type: "spring", bounce: 0.3, duration: 0.8 }}
                         />
                       ) : (
-                        <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/30 rounded-full -z-10 transition-all" />
+                        <div className="absolute inset-0 bg-transparent border border-transparent group-hover/btn:border-indigo-500/20 rounded-full -z-10 transition-all" />
                       )}
                     </button>
                   ))}
                 </div>
-              </motion.div>
+              </div>
+            </motion.div>
             </div>
           </section>
 
