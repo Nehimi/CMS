@@ -60,8 +60,10 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               <CrossLogo className="w-full h-full text-indigo-600 drop-shadow-lg" />
             </div>
             <div className="flex flex-col">
-              <span className="text-sm md:text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-tight md:leading-none uppercase italic transition-all">በመስቀሉ ስራ <span className="text-indigo-600">ተዋጀች</span></span>
-              <span className="text-[6px] md:text-[10px] font-black text-indigo-600 dark:text-indigo-400 uppercase tracking-widest md:tracking-[0.3em] transition-all">ዓለም አቀፍ ቤተክርስቲያን</span>
+              <span className="text-sm md:text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-tight md:leading-none uppercase italic transition-all">
+                በመስቀሉ ስራ <span className="bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent drop-shadow-sm">የተዋጀች</span>
+              </span>
+              <span className="text-[6px] md:text-[10px] font-black text-indigo-600/80 dark:text-indigo-400/80 uppercase tracking-widest md:tracking-[0.3em] transition-all">ዓለም አቀፍ ቤተክርስቲያን</span>
             </div>
           </Link>
 
