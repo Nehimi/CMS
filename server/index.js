@@ -111,7 +111,7 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 app.use(cors({
     origin: [
         process.env.FRONTEND_URL || 'http://localhost:5173',
-        'https://mesikel.vercel.app',
+        'https://amiliko.vercel.app',
         'https://alpha-backend-psi.vercel.app'
     ],
     credentials: true
