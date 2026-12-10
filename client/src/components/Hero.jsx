@@ -21,7 +21,7 @@ const Hero = () => (
         </h1>
 
         <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-xl">
-          በመስቀሉ ስራ የተዋጀን ቤተክርስቲያን ዘመናዊ የአስተዳደር ስርዓት። ሰዎችን ለማገልገል እና ወንጌልን ለማዳረስ የተዘጋጀ።
+          የኢትዮጵያ ሙሉ ወንጌል ቤተክርስቲያን ዘመናዊ የአስተዳደር ስርዓት። ሰዎችን ለማገልገል እና ወንጌልን ለማዳረስ የተዘጋጀ።
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3">

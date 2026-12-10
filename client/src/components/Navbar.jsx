@@ -57,7 +57,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
             to="/news"
             className="text-base font-bold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors shrink-0"
           >
-            በመስቀሉ<span className="text-[var(--accent-primary)]">.</span>ቤተክርስቲያን
+            ኢትዮጵያ<span className="text-[var(--accent-primary)]">.</span>ሙሉወንጌል
           </Link>
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]">

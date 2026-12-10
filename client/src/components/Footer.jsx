@@ -5,7 +5,7 @@ const Footer = () => (
   <footer className="border-t border-[var(--border-subtle)] py-10 mt-auto">
     <div className="max-w-4xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-secondary)]">
       <div>
-        © {new Date().getFullYear()} በመስቀሉ ስራ የተዋጀች ዓለም አቀፍ ቤተክርስቲያን
+        © {new Date().getFullYear()} የኢትዮጵያ ሙሉ ወንጌል ቤተክርስቲያን (Ethiopian Muluwengel)
       </div>
 
       <div className="flex flex-wrap items-center gap-5 font-medium">

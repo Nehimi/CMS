@@ -99,7 +99,7 @@ const OfferingsPage = () => {
               </div>
 
               <p className="text-xs text-[var(--text-secondary)]">
-                Account Name: <span className="text-[var(--text-primary)] font-medium">በመስቀሉ ስራ የተዋጀን ቤ/ክ</span>
+                Account Name: <span className="text-[var(--text-primary)] font-medium">የኢትዮጵያ ሙሉ ወንጌል ቤ/ክ</span>
               </p>
             </div>
 

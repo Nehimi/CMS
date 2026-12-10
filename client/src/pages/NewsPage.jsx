@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import SectionDots from '../components/SectionDots'
 
 const NewsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -113,10 +114,11 @@ const NewsPage = () => {
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+      <SectionDots />
 
       <main className="flex-1">
         {/* Editorial Header */}
-        <section className="max-w-4xl mx-auto px-6 pt-14 pb-10 border-b border-[var(--border-subtle)]">
+        <section id="top" className="max-w-4xl mx-auto px-6 pt-14 pb-10 border-b border-[var(--border-subtle)]">
           <p className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-3">
             የቤተክርስቲያን ዜና እና ማስታወቂያዎች
           </p>
@@ -129,7 +131,7 @@ const NewsPage = () => {
         </section>
 
         {/* Two-Column Editorial Section */}
-        <section className="max-w-4xl mx-auto px-6 py-12">
+        <section id="news" className="max-w-4xl mx-auto px-6 py-12">
           <div className="grid lg:grid-cols-[1.6fr_1fr] gap-12 items-start">
             {/* Left Column: News List */}
             <div>
@@ -211,7 +213,7 @@ const NewsPage = () => {
                 </div>
               </div>
 
-              <div>
+              <div id="highlights">
                 <h2 className="font-mono-code text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-4">
                   ተወዳጅ መልዕክቶች
                 </h2>
@@ -237,7 +239,7 @@ const NewsPage = () => {
                 </ul>
               </div>
 
-              <div className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3">
+              <div id="subscribe" className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3">
                 <h3 className="text-xs font-mono-code uppercase tracking-widest text-[var(--text-primary)]">
                   በኢሜይል ይከታተሉ
                 </h3>
