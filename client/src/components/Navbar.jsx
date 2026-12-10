@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react'
-import { ShieldCheck, Menu, X, UserPlus, Heart as HeaderHeart, Sun, Moon, LayoutDashboard, ChevronRight, Sparkles, Zap, Bell, Globe, ArrowUpRight, Eye, Calendar, Mail, ArrowRight, PanelRightClose } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { Menu, X, UserPlus, Heart, Sun, Moon, LayoutDashboard } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { SignedIn, SignedOut, UserButton, useUser, useAuth } from '@clerk/clerk-react'
-import CrossLogo from './CrossLogo'
 
 const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
   const { theme, toggleTheme } = useTheme();
   const { user, isSignedIn } = useUser();
   const { getToken } = useAuth();
   const [isAdmin, setIsAdmin] = useState(false);
+  const location = useLocation();
 
   useEffect(() => {
     if (isMenuOpen) document.body.style.overflow = 'hidden';
@@ -52,274 +51,174 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
   return (
     <>
-      <nav className="fixed top-0 w-full z-[1000] border-b border-gray-100 dark:border-white/5 bg-white/90 dark:bg-black/80 backdrop-blur-md transition-colors duration-300">
-        <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-indigo-600 via-purple-500 to-indigo-400" />
-        <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-24 flex items-center justify-between">
-          <Link to="/news" className="flex items-center gap-2 md:gap-4 group cursor-pointer">
-            <div className="w-10 h-10 md:w-16 md:h-16 bg-white dark:bg-white/5 rounded-full flex items-center justify-center shadow-2xl overflow-hidden group-hover:scale-110 transition-transform duration-500 p-2 md:p-3 border border-white/20">
-              <CrossLogo className="w-full h-full text-indigo-600 drop-shadow-lg" />
-            </div>
-            <div className="flex flex-col">
-              <span className="text-sm md:text-2xl font-black tracking-tighter text-gray-900 dark:text-white leading-tight md:leading-none uppercase italic transition-all">
-                በመስቀሉ ስራ <span className="bg-gradient-to-r from-indigo-600 to-purple-500 bg-clip-text text-transparent drop-shadow-sm">የተዋጀች</span>
-              </span>
-              <span className="text-[6px] md:text-[10px] font-black text-indigo-600/80 dark:text-indigo-400/80 uppercase tracking-widest md:tracking-[0.3em] transition-all">ዓለም አቀፍ ቤተክርስቲያን</span>
-            </div>
+      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[var(--bg-primary)]/85 border-b border-[var(--border-subtle)]">
+        <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+          <Link
+            to="/news"
+            className="text-base font-bold tracking-tight text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors shrink-0"
+          >
+            በመስቀሉ<span className="text-[var(--accent-primary)]">.</span>ቤተክርስቲያን
           </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
-            {navLinks.map((item, i) => (
-              <Link key={i} to={item.path} className="text-xs font-black text-gray-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-all uppercase tracking-[0.2em] relative group">
-                {item.name}
-                <span className="absolute -bottom-2 left-0 w-0 h-1 bg-indigo-600 transition-all duration-300 rounded-full group-hover:w-full" />
-              </Link>
-            ))}
-            <div className="h-4 w-px bg-gray-200 dark:bg-white/10 mx-2" />
-            <Link 
-              to="/offerings" 
-              className="relative group flex items-center gap-2.5 px-6 py-3 rounded-[18px] bg-indigo-500/5 dark:bg-indigo-500/[0.03] text-indigo-600 dark:text-indigo-400 text-[9px] font-black uppercase tracking-[0.25em] transition-all duration-700 hover:text-white border border-indigo-500/20 hover:border-indigo-500/0 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-indigo-500/20"
+          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[var(--text-secondary)]">
+            {navLinks.map((item) => {
+              const isActive = location.pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  className={`transition-colors ${
+                    isActive
+                      ? 'text-[var(--text-primary)] font-semibold'
+                      : 'hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="hidden md:flex items-center gap-2">
+            <Link
+              to="/offerings"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90 transition-opacity"
             >
-              {/* Celestial Indigo Slider */}
-              <div className="absolute inset-0 bg-gradient-to-r from-indigo-600 via-cyan-500 to-indigo-600 translate-x-[-101%] group-hover:translate-x-0 transition-transform duration-700 ease-[0.22,1,0.36,1]" />
-              
-              <HeaderHeart className="relative z-10 w-3.5 h-3.5 fill-current group-hover:scale-110 transition-transform duration-500" />
-              <span className="relative z-10 italic">ለመስጠት</span>
-              
-              {/* Electric Glow */}
-              <div className="absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <Heart className="w-3.5 h-3.5" />
+              <span>ለመስጠት</span>
             </Link>
-            {isAdmin && <Link to="/admin" className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400 text-[10px] font-black uppercase tracking-widest hover:bg-indigo-600 hover:text-white transition-all duration-300"><LayoutDashboard className="w-4 h-4" /> ዳሽቦርድ</Link>}
-            <button onClick={toggleTheme} className="p-3 bg-gray-100 dark:bg-white/5 rounded-xl text-gray-900 dark:text-white hover:bg-indigo-50 transition-all">{theme === 'light' ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}</button>
-            <SignedOut><Link to="/auth"><button className="px-6 py-3 bg-indigo-600 text-white text-[9px] font-black rounded-2xl hover:bg-indigo-700 transition-all uppercase tracking-[0.2em] flex items-center gap-2 shadow-lg"><UserPlus className="w-3.5 h-3.5" /> ይመዝገቡ</button></Link></SignedOut>
-            <SignedIn><UserButton afterSignOutUrl="/news" appearance={{ elements: { avatarBox: "w-10 h-10 rounded-xl" } }} /></SignedIn>
+
+            {isAdmin && (
+              <Link
+                to="/admin"
+                title="ዳሽቦርድ"
+                className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+              >
+                <LayoutDashboard className="w-4 h-4" />
+              </Link>
+            )}
+
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] transition-colors cursor-pointer"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
+            <SignedOut>
+              <Link
+                to="/auth"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+              >
+                <UserPlus className="w-3.5 h-3.5" />
+                <span>ይመዝገቡ</span>
+              </Link>
+            </SignedOut>
+
+            <SignedIn>
+              <UserButton afterSignOutUrl="/news" appearance={{ elements: { avatarBox: "w-7 h-7 rounded-full" } }} />
+            </SignedIn>
           </div>
 
-          {/* Mobile Buttons */}
-          <div className="flex items-center gap-1 md:gap-2 lg:hidden">
-            <button onClick={toggleTheme} className="p-2.5 md:p-4 bg-gray-50 dark:bg-white/5 rounded-xl md:rounded-2xl text-gray-900 dark:text-white transition-all active:scale-90">
-              {theme === 'light' ? <Moon className="w-4 h-4 md:w-5 md:h-5" /> : <Sun className="w-4 h-4 md:w-5 md:h-5" />}
+          {/* Mobile Controls */}
+          <div className="flex items-center gap-2 md:hidden">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle color theme"
+              className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
+            >
+              {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
-            <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="p-2.5 md:p-4 bg-gray-50 dark:bg-white/5 rounded-xl md:rounded-2xl text-gray-900 dark:text-white z-[2000] relative group transition-all active:scale-90">
-              <div className="relative w-5 h-5 md:w-6 md:h-6 flex flex-col justify-between items-center transition-all">
-                <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-500 ${isMenuOpen ? 'rotate-45 translate-y-[9px] md:translate-y-[11px]' : ''}`} />
-                <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-500 ${isMenuOpen ? 'opacity-0 scale-x-0' : ''}`} />
-                <span className={`w-full h-0.5 bg-current rounded-full transition-all duration-500 ${isMenuOpen ? '-rotate-45 -translate-y-[9px] md:translate-y-[11px]' : ''}`} />
-              </div>
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label="Toggle menu"
+              className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)]"
+            >
+              {isMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <AnimatePresence>
-        {isMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
-            className="fixed inset-0 z-[1500] lg:hidden"
+      {/* Mobile Drawer */}
+      {isMenuOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-black/50" onClick={() => setIsMenuOpen(false)} />
+          <div
+            className="absolute right-0 top-0 h-full w-72 max-w-[85vw] bg-[var(--bg-primary)] border-l border-[var(--border-subtle)] flex flex-col p-5 space-y-4"
+            onClick={(e) => e.stopPropagation()}
           >
-            {/* Optimized Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setIsMenuOpen(false)}
-            />
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-subtle)]">
+              <span className="text-sm font-bold text-[var(--text-primary)]">ማውጫ</span>
+              <button onClick={() => setIsMenuOpen(false)} className="p-1.5 text-[var(--text-secondary)]">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
 
-            {/* Majesty v20 Side Panel */}
-            <motion.div
-              initial={{ x: '-100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '-100%' }}
-              transition={{ type: "tween", ease: [0.32, 0.72, 0, 1], duration: 0.5 }}
-              className="absolute left-0 top-0 h-[100dvh] w-[85%] max-w-[380px] bg-white dark:bg-[#050508] border-r border-gray-100 dark:border-white/10 flex flex-col overflow-hidden shadow-2xl transition-colors duration-300"
-              onClick={e => e.stopPropagation()}
-            >
-              {/* Removed Heavy Background Elements to boost performance */}
-              <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20 dark:opacity-40">
-                <div className="absolute -top-[10%] -left-[10%] w-[80%] h-[40%] bg-indigo-600/20 rounded-full blur-[40px]" />
-              </div>
+            <div className="flex-1 space-y-1">
+              {navLinks.map((item) => {
+                const isActive = location.pathname === item.path;
+                return (
+                  <Link
+                    key={item.path}
+                    to={item.path}
+                    onClick={() => setIsMenuOpen(false)}
+                    className={`block px-3 py-2 rounded-lg text-sm font-medium ${
+                      isActive
+                        ? 'bg-[var(--bg-secondary)] text-[var(--accent-primary)]'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {item.name}
+                  </Link>
+                );
+              })}
+            </div>
 
-              {/* Majesty Pro Header: User-Centric Portal */}
-              <div className="relative px-6 pt-10 pb-6 flex items-center justify-between border-b border-gray-100 dark:border-white/5 bg-gradient-to-b from-gray-50/50 dark:from-white/[0.02] to-transparent transition-colors">
-                <div className="flex items-center gap-4">
-                  <SignedIn>
-                    <div className="relative group/avatar">
-                      <div className="absolute -inset-1 bg-gradient-to-tr from-indigo-600 to-purple-600 rounded-2xl opacity-20" />
-                      <div className="relative">
-                        <UserButton appearance={{ elements: { avatarBox: "w-14 h-14 rounded-2xl border border-white/20 shadow-lg" } }} />
-                      </div>
-                    </div>
-                    <div>
-                      <h2 className="text-gray-900 dark:text-white font-black text-base tracking-tighter uppercase leading-none mb-1.5">{user?.firstName || 'User'}</h2>
-                      <div className="flex items-center gap-1.5">
-                        <div className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-                        <p className="text-indigo-400 text-[9px] font-black tracking-[0.2em] uppercase">{isAdmin ? 'System Admin' : 'Pro Account'}</p>
-                      </div>
-                    </div>
-                  </SignedIn>
-                  <SignedOut>
-                    <div className="w-14 h-14 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center justify-center relative overflow-hidden group">
-                      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                      <CrossLogo className="w-8 h-8 opacity-60 group-hover:opacity-100 transition-opacity drop-shadow-md" />
-                    </div>
-                    <div>
-                      <h2 className="text-gray-400 dark:text-white/40 font-black text-sm tracking-widest uppercase leading-none mb-1.5">Guest User</h2>
-                      <p className="text-indigo-600 dark:text-indigo-400/50 text-[8px] font-black tracking-widest uppercase italic border border-indigo-500/20 px-2 py-0.5 rounded-full inline-block">Security Required</p>
-                    </div>
-                  </SignedOut>
-                </div>
-                <button
+            <div className="pt-4 border-t border-[var(--border-subtle)] space-y-2">
+              <Link
+                to="/offerings"
+                onClick={() => setIsMenuOpen(false)}
+                className="flex items-center justify-center gap-2 w-full py-2 px-4 rounded-lg bg-[var(--text-primary)] text-[var(--bg-primary)] text-sm font-semibold"
+              >
+                <Heart className="w-4 h-4" />
+                <span>ለመስጠት</span>
+              </Link>
+              {isAdmin && (
+                <Link
+                  to="/admin"
                   onClick={() => setIsMenuOpen(false)}
-                  className="p-3.5 rounded-2xl bg-gray-100 dark:bg-white/5 hover:bg-indigo-600/10 dark:hover:bg-indigo-600/20 border border-gray-200 dark:border-white/10 hover:border-indigo-500/40 transition-all active:scale-90 group/close relative overflow-hidden"
+                  className="flex items-center justify-center gap-2 w-full py-2 px-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-sm font-medium"
                 >
-                  <motion.div
-                    animate={{ rotate: isMenuOpen ? 0 : 90 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                  >
-                    <PanelRightClose className="w-5 h-5 text-gray-400 dark:text-white/50 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors" />
-                  </motion.div>
-                  {/* Kinetic Glow Effect */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                </button>
-              </div>
-
-              {/* Scrollable Content */}
-              <div className="relative flex-1 overflow-y-auto no-scrollbar py-6 px-4 space-y-8">
-
-                {/* Dynamic Management Portal (Admins Only) */}
-                {isAdmin && (
-                  <section>
-                    <p className="text-[10px] font-black uppercase tracking-[0.3em] text-white/30 ml-4 mb-4">Management</p>
-                    <SignedIn>
-                      <Link to="/admin" onClick={() => setIsMenuOpen(false)} className="flex items-center justify-center gap-4 py-4 rounded-3xl bg-indigo-600 hover:bg-indigo-500 text-white transition-all active:scale-95 shadow-xl shadow-indigo-600/20 group">
-                        <LayoutDashboard className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-                        <span className="text-[11px] font-black uppercase tracking-widest">Admin Dashboard</span>
-                      </Link>
-                    </SignedIn>
-                  </section>
-                )}
-
-                <SignedOut>
-                  <div className="relative group p-6 rounded-3xl bg-gray-50 dark:bg-[#0a0a0f] border border-gray-200 dark:border-indigo-500/20 overflow-hidden">
-                    <div className="relative z-10 text-center">
-                      <div className="w-12 h-12 bg-indigo-600/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-indigo-500/20">
-                        <UserPlus className="w-6 h-6 text-indigo-400" />
-                      </div>
-                      <h3 className="text-gray-900 dark:text-white font-black text-sm uppercase tracking-wider mb-1">Get Started</h3>
-                      <p className="text-gray-500 dark:text-white/40 text-[10px] mb-5">Join our community & grow together</p>
-                      <Link
-                        to="/auth" onClick={() => setIsMenuOpen(false)}
-                        className="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-[10px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-3 shadow-xl shadow-indigo-600/20 relative overflow-hidden active:scale-95 transition-all"
-                      >
-                        Join The Mission
-                        <ArrowUpRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
-                </SignedOut>
-
-                {/* Main Navigation */}
-                <section>
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 dark:text-white/30 ml-4 mb-4">Navigation</p>
-                  <div className="space-y-2">
-                    {navLinks.map((item, i) => {
-                      const icons = {
-                        'ዜና': <Bell className="w-5 h-5 text-blue-400" />,
-                        'ምስክርነቶች': <Sparkles className="w-5 h-5 text-amber-400" />,
-                        'ራዕያችን': <Eye className="w-5 h-5 text-purple-400" />,
-                        'ስብከቶች': <Zap className="w-5 h-5 text-indigo-400" />,
-                        'ኩነቶች': <Calendar className="w-5 h-5 text-rose-400" />,
-                        'ያግኙን': <Mail className="w-5 h-5 text-emerald-400" />
-                      };
-                      return (
-                        <motion.div
-                          key={i}
-                          initial={{ opacity: 0, x: -20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: 0.2 + (i * 0.05) }}
-                        >
-                          <Link
-                            to={item.path}
-                            onClick={() => setIsMenuOpen(false)}
-                            className="group flex items-center gap-4 p-4 rounded-2xl hover:bg-gray-100 dark:hover:bg-white/[0.03] border border-transparent hover:border-gray-200 dark:hover:border-white/5 transition-all"
-                          >
-                            <div className="w-12 h-12 rounded-2xl bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 flex items-center justify-center group-hover:scale-110 group-hover:bg-gray-100 dark:group-hover:bg-white/[0.07] transition-all">
-                              {icons[item.name] || <ChevronRight className="w-5 h-5 text-gray-400 dark:text-white/40" />}
-                            </div>
-                            <div className="flex-1">
-                              <span className="block text-[15px] font-black text-gray-800 dark:text-white/80 group-hover:text-indigo-600 dark:group-hover:text-white transition-colors tracking-wide">{item.name}</span>
-                              <span className="block text-[9px] font-semibold text-gray-400 dark:text-white/20 uppercase tracking-[0.2em]">Explore More</span>
-                            </div>
-                            <ChevronRight className="w-5 h-5 text-gray-200 dark:text-white/10 group-hover:text-indigo-500 group-hover:translate-x-1 transition-all" />
-                          </Link>
-                        </motion.div>
-                      );
-                    })}
-                  </div>
-                </section>
-
-                {/* Strategic Actions */}
-                <section>
-                  <p className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400 dark:text-white/30 ml-4 mb-4">Strategic</p>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}
-                    className="p-1 rounded-[2.2rem] bg-gradient-to-r from-indigo-600/30 via-cyan-600/30 to-indigo-600/30"
-                  >
-                    <Link
-                      to="/offerings"
-                      onClick={() => setIsMenuOpen(false)}
-                      className="flex items-center gap-4 p-5 rounded-[2rem] bg-gray-900 dark:bg-[#050508] hover:bg-indigo-600/5 transition-all group shadow-xl shadow-indigo-600/5 dark:shadow-none"
-                    >
-                      <div className="w-14 h-14 rounded-3xl bg-indigo-600/10 border border-indigo-600/20 flex items-center justify-center group-hover:scale-110 transition-all">
-                        <HeaderHeart className="w-6 h-6 text-indigo-400 fill-indigo-400/20" />
-                      </div>
-                      <div>
-                        <span className="block text-lg font-black text-white group-hover:text-indigo-400 transition-colors">ለመስጠት</span>
-                        <span className="block text-[9px] font-bold text-indigo-400/50 uppercase tracking-[0.2em]">Support The Mission</span>
-                      </div>
-                    </Link>
-                  </motion.div>
-                </section>
-              </div>
-
-              {/* Ultra Premium Footer */}
-              <div className="relative p-6 bg-gray-50 dark:bg-white/[0.02] border-t border-gray-100 dark:border-white/5 flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className={`p-3 rounded-2xl bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 transition-all`}>
-                    {theme === 'dark' ? <Moon className="w-5 h-5 text-indigo-400" /> : <Sun className="w-5 h-5 text-yellow-500" />}
-                  </div>
-                  <div>
-                    <p className="text-gray-900 dark:text-white font-black text-[10px] uppercase tracking-wider leading-none mb-1">Display</p>
-                    <p className="text-gray-500 dark:text-white/40 text-[9px] tracking-widest uppercase">{theme} MODE</p>
-                  </div>
+                  <LayoutDashboard className="w-4 h-4" />
+                  <span>ዳሽቦርድ</span>
+                </Link>
+              )}
+              <SignedOut>
+                <Link
+                  to="/auth"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-2 px-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-sm font-medium"
+                >
+                  <UserPlus className="w-4 h-4" />
+                  <span>ይመዝገቡ</span>
+                </Link>
+              </SignedOut>
+              <SignedIn>
+                <div className="flex items-center gap-3 px-2 py-1">
+                  <UserButton afterSignOutUrl="/news" />
+                  <span className="text-xs text-[var(--text-secondary)] truncate">
+                    {user?.firstName || user?.primaryEmailAddress?.emailAddress}
+                  </span>
                 </div>
-
-                <button
-                  onClick={toggleTheme}
-                  className="relative w-14 h-8 rounded-full bg-gray-200 dark:bg-white/10 border border-gray-300 dark:border-white/20 flex items-center p-1 transition-all"
-                >
-                  <motion.div
-                    animate={{ x: theme === 'dark' ? 24 : 0 }}
-                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                    className="w-6 h-6 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 shadow-xl flex items-center justify-center"
-                  >
-                    <Zap className="w-3.5 h-3.5 text-white fill-current" />
-                  </motion.div>
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              </SignedIn>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
-}
+};
 
-export default Navbar
-
-
+export default Navbar;

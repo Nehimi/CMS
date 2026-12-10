@@ -3,103 +3,46 @@
 @tailwind utilities;
 
 :root {
-  --indigo-pro: #4f46e5;
-  --indigo-dark: #3730a3;
+  --bg-primary: #fafaf9;
+  --bg-secondary: #f4f4f5;
+  --bg-card: #ffffff;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --accent-primary: #0284c7;
+  --accent-secondary: #e11d48;
+  --border-subtle: #e4e4e7;
+}
+
+.dark {
+  --bg-primary: #0d1117;
+  --bg-secondary: #161b22;
+  --bg-card: #131920;
+  --text-primary: #eef2f6;
+  --text-secondary: #8b949e;
+  --accent-primary: #38bdf8;
+  --accent-secondary: #fb7185;
+  --border-subtle: rgba(240, 246, 252, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Noto Sans Ethiopic', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 body {
-  font-family: 'Noto Sans Ethiopic', 'Outfit', sans-serif;
-  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  line-height: 1.6;
+  overflow-x: hidden;
   margin: 0;
 }
 
-/* Modern Noise Texture */
-.bg-noise {
-  position: relative;
+.font-mono-code {
+  font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-.bg-noise::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.05;
-  z-index: 1;
-  pointer-events: none;
-  background-image: url("https://www.transparenttextures.com/patterns/p6.png");
-}
-
-.glass {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.glass-dark {
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-20px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-:root {
-  --indigo-600: 79, 70, 229;
-}
-
-.glass-card {
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.8);
-}
-
-.premium-gradient {
-  background: linear-gradient(135deg, #4f46e5 0%, #818cf8 100%);
-}
-
-@keyframes float {
-  0% {
-    transform: translateY(0px);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-
-  100% {
-    transform: translateY(0px);
-  }
-}
-
-.animate-float {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Scrollbar Hiding Utilities */
 @layer utilities {
   .no-scrollbar::-webkit-scrollbar {
     display: none;
@@ -107,34 +50,14 @@ body {
 
   .no-scrollbar {
     -ms-overflow-style: none;
-    /* IE and Edge */
     scrollbar-width: none;
-    /* Firefox */
   }
 }
 
-.glass-pro {
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.glass-pro-dark {
-  background: rgba(8, 8, 8, 0.6);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-/* ============================================
-   Premium Modern Scrollbar — Full Site
-   ============================================ */
-
-/* Webkit (Chrome, Edge, Safari) */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
@@ -142,32 +65,17 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(79, 70, 229, 0.35);
-  border-radius: 100px;
-  transition: background 0.3s ease;
+  background: var(--border-subtle);
+  border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(79, 70, 229, 0.75);
+  background: var(--text-secondary);
 }
 
-::-webkit-scrollbar-corner {
-  background: transparent;
-}
-
-/* Firefox */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(79, 70, 229, 0.35) transparent;
-}
-
-/* Dark mode variant — slightly brighter track */
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(79, 70, 229, 0.5);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(79, 70, 229, 0.9);
+  scrollbar-color: var(--border-subtle) transparent;
 }
 
 /* Remove Clerk Watermark/Branding */
@@ -184,42 +92,10 @@ div[class*="cl-internal-"]>a[href*="clerk.com"],
   display: none !important;
 }
 
-/* Text Readability Improvements */
-.text-readable {
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
-}
-
-.high-contrast {
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-}
-
-/* Improve small text readability */
-.text-xs {
-  font-weight: 600;
-  letter-spacing: 0.025em;
-}
-
-/* Better contrast for gray text on dark backgrounds */
-.text-gray-400 {
-  color: rgb(156, 163, 175);
-}
-
-.text-gray-500 {
-  color: rgb(107, 114, 128);
-}
-
-/* Enhanced readability for table headers */
-th {
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Better focus states for accessibility */
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid rgb(79, 70, 229);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }

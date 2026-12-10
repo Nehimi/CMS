@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
-import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, Send, Globe } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 
@@ -37,155 +36,117 @@ const ContactPage = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fafafa] dark:bg-[#080808] text-gray-900 dark:text-white transition-colors duration-500 overflow-x-hidden pt-16 md:pt-20">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
-      {/* ── Header ── */}
-      <section className="relative py-8 md:py-16 bg-white dark:bg-black border-b border-gray-100 dark:border-white/5 overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-indigo-600/5 blur-[150px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+      <main className="flex-1">
+        <section className="max-w-4xl mx-auto px-6 pt-14 pb-10 border-b border-[var(--border-subtle)]">
+          <p className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-3">
+            ያግኙን
+          </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+            Get In Touch
+          </h1>
+          <p className="text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
+            ለጥያቄዎችዎ፣ ለጸሎት ጥያቄዎች እና ስለ አገልግሎታችን ተጨማሪ መረጃ ከፈለጉ እኛን ለማግኘት አያመንቱ።
+          </p>
+        </section>
 
-        <div className="max-w-4xl md:max-w-7xl mx-auto px-4 md:px-6 relative z-10 text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-3xl md:text-5xl lg:text-7xl font-black italic tracking-tighter uppercase leading-none mb-4 md:mb-6"
-          >
-            ያግኙን <br /><span className="text-gray-400 dark:text-gray-600">Get In Touch</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-base md:text-xl text-gray-500 dark:text-gray-400 font-medium max-w-lg md:max-w-2xl mx-auto leading-relaxed"
-          >
-            ለጥያቄዎችዎ፣ ለጸሎት ጥያቄዎች እና ስለ አገልግሎታችን ተጨማሪ መረጃ ከፈለጉ እኛን ለማግኘት አያመንቱ። በደስታ እንቀበልዎታለን!
-          </motion.p>
-        </div>
-      </section>
-
-      {/* ── Contact Section ── */}
-      <section className="py-12 md:py-24 px-4 md:px-6 max-w-4xl md:max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-16">
-
-          {/* Left: Contact Info */}
-          <div className="space-y-6 md:space-y-12">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl font-black italic uppercase tracking-tighter">
-              በአካል ወይም በመስመር ላይ ያግኙን
-            </h2>
-            <p className="text-sm md:text-lg text-gray-600 dark:text-gray-400 font-medium">
-              በመስቀሉ ስራ የተዋጀን ቤተክርስቲያን ዋና ጽ/ቤት ሰኞ እስከ አርብ በስራ ሰዓት ክፍት ነው። ለእሁድ ዝግጅቶች ቀድመው ቢገኙ እንመርጣለን።
-            </p>
-
-            <div className="space-y-4 md:space-y-8">
-              <div className="flex items-start gap-3 md:gap-6">
-                <div className="w-10 h-10 md:w-14 md:h-14 bg-indigo-50 dark:bg-zinc-900 rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-white/5 shadow-sm">
-                  <MapPin className="w-4 h-4 md:w-6 md:h-6" />
-                </div>
+        <section className="max-w-4xl mx-auto px-6 py-12">
+          <div className="grid md:grid-cols-[1fr_1.4fr] gap-10 items-start">
+            <div className="space-y-5 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin className="w-4 h-4 text-[var(--accent-primary)] mt-1 shrink-0" />
                 <div>
-                  <h4 className="text-base md:text-xl font-black uppercase tracking-widest mb-1 md:mb-2">Location</h4>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">አማሮ ኬሌ <br /> ከ አስደዳደር ህንጻ ወረዲ ቢሎ </p>
+                  <div className="font-semibold">አድራሻ</div>
+                  <div className="text-[var(--text-secondary)]">አማሮ ኬሌ (ከ አስተዳደር ህንጻ ወረድ ብሎ)</div>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3 md:gap-6">
-                <div className="w-10 h-10 md:w-14 md:h-14 bg-indigo-50 dark:bg-zinc-900 rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-white/5 shadow-sm">
-                  <Phone className="w-4 h-4 md:w-6 md:h-6" />
-                </div>
+              <div className="flex items-start gap-3">
+                <Phone className="w-4 h-4 text-[var(--accent-primary)] mt-1 shrink-0" />
                 <div>
-                  <h4 className="text-base md:text-xl font-black uppercase tracking-widest mb-1 md:mb-2">Call Us</h4>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">+251 964174098 <br />+251 985109283</p>
+                  <div className="font-semibold">ስልክ</div>
+                  <div className="text-[var(--text-secondary)]">+251 964 174 098 / +251 985 109 283</div>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3 md:gap-6">
-                <div className="w-10 h-10 md:w-14 md:h-14 bg-indigo-50 dark:bg-zinc-900 rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-white/5 shadow-sm">
-                  <Mail className="w-4 h-4 md:w-6 md:h-6" />
-                </div>
+              <div className="flex items-start gap-3">
+                <Mail className="w-4 h-4 text-[var(--accent-primary)] mt-1 shrink-0" />
                 <div>
-                  <h4 className="text-base md:text-xl font-black uppercase tracking-widest mb-1 md:mb-2">Email</h4>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">contact@crosschurch.org <br />prayer@crosschurch.org</p>
+                  <div className="font-semibold">ኢሜይል</div>
+                  <div className="text-[var(--text-secondary)]">contact@crosschurch.org</div>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3 md:gap-6">
-                <div className="w-10 h-10 md:w-14 md:h-14 bg-indigo-50 dark:bg-zinc-900 rounded-xl md:rounded-2xl flex items-center justify-center flex-shrink-0 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-white/5 shadow-sm">
-                  <Clock className="w-4 h-4 md:w-6 md:h-6" />
-                </div>
+              <div className="flex items-start gap-3">
+                <Clock className="w-4 h-4 text-[var(--accent-primary)] mt-1 shrink-0" />
                 <div>
-                  <h4 className="text-base md:text-xl font-black uppercase tracking-widest mb-1 md:mb-2">Office Hours</h4>
-                  <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 font-medium leading-relaxed">ሰኞ - አርብ: 2:00 ጠዋት - 11:00 ሰዓት <br />እሁድ: ጠዋት 3:00 ሰዓት ጀምሮ</p>
+                  <div className="font-semibold">የስራ ሰዓት</div>
+                  <div className="text-[var(--text-secondary)]">
+                    ሰኞ - አርብ: 2:00 ጠዋት - 11:00 ሰዓት<br />
+                    እሁድ: ጠዋት 3:00 ሰዓት ጀምሮ
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          {/* Right: Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="bg-white dark:bg-zinc-900/40 p-6 md:p-10 lg:p-12 rounded-[20px] md:rounded-[30px] lg:rounded-[40px] shadow-2xl border border-gray-100 dark:border-white/5 relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-32 md:w-64 h-32 md:h-64 bg-indigo-500/10 dark:bg-indigo-500/5 blur-[50px] md:blur-[100px] rounded-full pointer-events-none" />
-            <h3 className="text-xl md:text-2xl font-black uppercase tracking-widest mb-4 md:mb-8">መልዕክት ይላኩልን</h3>
+            <form onSubmit={handleSubmit} className="p-6 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-4">
+              <h2 className="text-base font-bold">መልዕክት ይላኩልን</h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4 md:space-y-6 relative z-10">
               <div>
-                <label className="block text-xs md:text-sm font-bold tracking-widest uppercase mb-1 md:mb-2 text-gray-500">ስም / Name</label>
+                <label className="block text-xs text-[var(--text-secondary)] mb-1">ስም / Name</label>
                 <input
                   type="text"
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--accent-primary)]"
                   placeholder="ሙሉ ስምዎን ያስገቡ"
                 />
               </div>
 
-              <div>
-                <label className="block text-xs md:text-sm font-bold tracking-widest uppercase mb-1 md:mb-2 text-gray-500">ስልክ / Phone (Optional)</label>
-                <input
-                  type="tel"
-                  value={formData.phone}
-                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all"
-                  placeholder="+251 9XX XXX XXX"
-                />
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1">ስልክ (Optional)</label>
+                  <input
+                    type="tel"
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--accent-primary)]"
+                    placeholder="+251 9XX XXX XXX"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1">ኢሜይል / Email</label>
+                  <input
+                    type="email"
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--accent-primary)]"
+                    placeholder="example@mail.com"
+                  />
+                </div>
               </div>
 
               <div>
-                <label className="block text-xs md:text-sm font-bold tracking-widest uppercase mb-1 md:mb-2 text-gray-500">ኢሜል / Email</label>
-                <input
-                  type="email"
-                  required
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all"
-                  placeholder="example@mail.com"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs md:text-sm font-bold tracking-widest uppercase mb-1 md:mb-2 text-gray-500">ጉዳዩ / Subject</label>
+                <label className="block text-xs text-[var(--text-secondary)] mb-1">ጉዳዩ / Subject</label>
                 <input
                   type="text"
                   required
                   value={formData.subject}
                   onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all"
-                  placeholder="የመልዕክቱ ርዕስ (ለምሳሌ: የጸሎት ጥያቄ)"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--accent-primary)]"
+                  placeholder="የመልዕክቱ ርዕስ"
                 />
               </div>
 
               <div>
-                <label className="block text-xs md:text-sm font-bold tracking-widest uppercase mb-1 md:mb-2 text-gray-500">መልዕክት / Message</label>
+                <label className="block text-xs text-[var(--text-secondary)] mb-1">መልዕክት / Message</label>
                 <textarea
                   required
                   rows={4}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-gray-50 dark:bg-black border border-gray-200 dark:border-white/10 rounded-xl md:rounded-2xl p-3 md:p-4 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-600 outline-none transition-all resize-none"
+                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--accent-primary)] resize-none"
                   placeholder="ዝርዝር ሀሳብዎን እዚህ ይጻፉ..."
                 />
               </div>
@@ -193,24 +154,15 @@ const ContactPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full py-3 md:py-5 bg-indigo-600 hover:bg-indigo-700 text-white font-black italic uppercase text-xs md:text-sm tracking-[0.2em] rounded-xl md:rounded-2xl transition-all shadow-[0_10px_20px_-5px_md:shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] flex items-center justify-center gap-2 md:gap-3 active:scale-[0.98] disabled:opacity-50"
+                className="w-full py-2.5 rounded-lg text-xs font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90 transition-opacity flex items-center justify-center gap-2 disabled:opacity-50"
               >
-                <Send className="w-4 h-4 md:w-5 md:h-5" /> {isSubmitting ? 'በመላክ ላይ...' : 'መልዕክት ላክ'}
+                <Send className="w-3.5 h-3.5" />
+                {isSubmitting ? 'በመላክ ላይ...' : 'መልዕክት ላክ'}
               </button>
             </form>
-          </motion.div>
-
-        </div>
-      </section>
-
-      {/* ── Map / Empty Space equivalent ── */}
-      <section className="h-[200px] md:h-[400px] bg-gray-200 dark:bg-zinc-900 w-full relative group overflow-hidden">
-        {/* Placeholder for real Google Map iframe */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center">
-          <MapPin className="w-8 h-8 md:w-16 md:h-16 text-gray-400 dark:text-gray-600 mb-2 md:mb-4" />
-          <h4 className="text-sm md:text-xl font-black uppercase tracking-widest text-gray-500 dark:text-gray-500">ካርታው እዚህ ጋር ይገባል (Map integration)</h4>
-        </div>
-      </section>
+          </div>
+        </section>
+      </main>
 
       <Footer />
     </div>

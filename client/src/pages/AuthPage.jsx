@@ -1,243 +1,102 @@
 import React, { useState } from 'react'
 import { SignIn, SignUp } from '@clerk/clerk-react'
-import { motion, AnimatePresence } from 'framer-motion'
-import {
-   ShieldCheck,
-   Sparkles,
-   ChevronLeft,
-   Zap,
-   Star,
-   UserPlus,
-   LogIn,
-   ArrowRight,
-   Lock,
-   Layers,
-   Cpu
-} from 'lucide-react'
+import { ChevronLeft, UserPlus, LogIn, Lock, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const AuthPage = () => {
-   const [isLogin, setIsLogin] = useState(true)
+  const [isLogin, setIsLogin] = useState(true)
 
-   return (
-      <div className="min-h-screen bg-white dark:bg-[#050505] flex overflow-hidden selection:bg-indigo-600 dark:selection:bg-indigo-900 selection:text-white transition-colors duration-500 font-['Outfit']">
-         
-         {/* Ultra Cinematic Background Layer */}
-         <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-            <div className="absolute top-[-20%] right-[-10%] w-[1500px] h-[1500px] bg-indigo-600/10 dark:bg-indigo-900/10 blur-[250px] rounded-full animate-float transition-colors" />
-            <div className="absolute bottom-[-10%] left-[-20%] w-[1200px] h-[1200px] bg-purple-600/5 dark:bg-purple-900/5 blur-[200px] rounded-full transition-colors" />
-            <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20 pointer-events-none" />
-         </div>
+  const clerkAppearance = {
+    elements: {
+      rootBox: "w-full",
+      card: "bg-transparent shadow-none w-full p-0",
+      main: "w-full p-0 flex flex-col gap-4",
+      header: "hidden",
+      socialButtonsBlockButton: "w-full bg-white dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 py-2.5 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-800 dark:text-gray-200 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-colors",
+      formButtonPrimary: "w-full py-2.5 mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors text-sm",
+      formFieldInput: "w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 px-3.5 py-2.5 rounded-lg text-sm text-gray-900 dark:text-white focus:border-indigo-500 outline-none",
+      formFieldLabel: "text-gray-700 dark:text-gray-300 font-medium text-xs mb-1",
+      footerActionText: "text-gray-500 text-sm",
+      footerActionLink: "text-indigo-600 dark:text-indigo-400 font-medium hover:underline text-sm",
+      dividerLine: "bg-gray-200 dark:bg-zinc-800",
+      dividerText: "text-gray-400 text-xs"
+    }
+  }
 
-         {/* Left Side: Majesty Branding & Inspiration (Hidden on Mobile) */}
-         <div className="hidden lg:flex lg:w-[55%] relative items-center justify-center p-24 overflow-hidden z-10 border-r border-gray-100 dark:border-white/5">
-            <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent dark:from-black/50 dark:to-transparent pointer-events-none" />
-            
-            <div className="relative z-20 max-w-4xl space-y-24">
-               {/* Back Button */}
-               <motion.div
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2 }}
-               >
-                  <Link to="/news" className="inline-flex items-center gap-5 px-10 py-5 bg-white dark:bg-white/5 backdrop-blur-3xl rounded-[30px] border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.6em] hover:bg-gray-900 hover:text-white dark:hover:bg-indigo-600 transition-all group shadow-2xl shadow-indigo-500/10">
-                     <ChevronLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> ወደ ዜና ገጽ
-                  </Link>
-               </motion.div>
+  return (
+    <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 flex flex-col justify-center py-10 px-4 sm:px-6 transition-colors">
+      <div className="max-w-md w-full mx-auto space-y-6">
+        <div className="flex items-center justify-between">
+          <Link
+            to="/news"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+          >
+            <ChevronLeft className="w-4 h-4" /> ወደ ዜና ገጽ
+          </Link>
+          <div className="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
+            <Lock className="w-3.5 h-3.5 text-indigo-600" /> ደህንነቱ የተጠበቀ
+          </div>
+        </div>
 
-               <div className="space-y-16">
-                  <AnimatePresence mode="wait">
-                     {isLogin ? (
-                        <motion.div
-                           key="login"
-                           initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
-                           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                           exit={{ opacity: 0, y: -50, filter: 'blur(10px)' }}
-                           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                           <div className="flex items-center gap-6 mb-12">
-                              <div className="w-16 h-[2px] bg-indigo-600 dark:bg-indigo-400" />
-                              <span className="text-xs font-black uppercase tracking-[0.8em] text-indigo-600 dark:text-indigo-400">Authenticated Portal</span>
-                           </div>
-                           <h1 className="text-9xl md:text-[160px] font-black text-gray-950 dark:text-white tracking-tighter leading-[0.8] uppercase italic">
-                              እንኳን <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-400 to-indigo-600 drop-shadow-[0_25px_25px_rgba(79,70,229,0.3)]">ተመለሱ።</span>
-                           </h1>
-                           <p className="text-4xl text-gray-400 dark:text-gray-500 font-medium italic leading-loose max-w-3xl mt-16 transition-colors">
-                              የቤተክርስቲያናችንን የአስተዳደር ስርዓት ለመጠቀም እና አገልግሎቱን ለማፋጠን ማንነትዎን ያረጋግጡ።
-                           </p>
-                        </motion.div>
-                     ) : (
-                        <motion.div
-                           key="signup"
-                           initial={{ opacity: 0, y: 50, filter: 'blur(10px)' }}
-                           animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                           exit={{ opacity: 0, y: -50, filter: 'blur(10px)' }}
-                           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                        >
-                           <div className="flex items-center gap-6 mb-12">
-                              <div className="w-16 h-[2px] bg-indigo-600 dark:bg-indigo-400" />
-                              <span className="text-xs font-black uppercase tracking-[0.8em] text-indigo-600 dark:text-indigo-400">System Enrollment</span>
-                           </div>
-                           <h1 className="text-9xl md:text-[160px] font-black text-gray-950 dark:text-white tracking-tighter leading-[0.8] uppercase italic">
-                              አዲስ <br /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-indigo-400 to-indigo-600 drop-shadow-[0_25px_25px_rgba(79,70,229,0.3)]">አካውንት።</span>
-                           </h1>
-                           <p className="text-4xl text-gray-400 dark:text-gray-500 font-medium italic leading-loose max-w-3xl mt-16 transition-colors">
-                              የቤተክርስቲያናችንን የአስተዳደር ስርዓት ለመጠቀም እና አገልግሎቱን በዲጂታል መንገድ ለመከታተል አካውንት ይፍጠሩ።
-                           </p>
-                        </motion.div>
-                     )}
-                  </AnimatePresence>
-               </div>
-
-               {/* Feature Grid */}
-               <div className="grid grid-cols-2 gap-16 md:gap-24 pt-12">
-                  {[
-                     { icon: Cpu, title: 'ፈጣን አሰራር', desc: 'በዘመናዊ ቴክኖሎጂ የታገዘ የሲስተም ፍጥነት።' },
-                     { icon: Lock, title: 'ከፍተኛ ጥበቃ', desc: 'የመረጃዎ ደህንነት በከፍተኛ ሁኔታ የተጠበቀ ነው።' }
-                  ].map((feat, i) => (
-                     <motion.div 
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.5 + (i * 0.1) }}
-                        key={i} 
-                        className="space-y-6 group"
-                     >
-                        <div className="w-20 h-20 bg-gray-50 dark:bg-white/5 rounded-[30px] flex items-center justify-center border border-gray-100 dark:border-white/10 shadow-2xl group-hover:scale-110 group-hover:bg-indigo-600 group-hover:border-indigo-500 transition-all duration-500">
-                           <feat.icon className="w-10 h-10 text-indigo-600 dark:text-indigo-400 group-hover:text-white transition-colors" />
-                        </div>
-                        <h4 className="text-2xl font-black text-gray-900 dark:text-white uppercase italic tracking-widest">{feat.title}</h4>
-                        <p className="text-gray-400 dark:text-gray-500 text-lg font-medium italic transition-colors leading-relaxed">{feat.desc}</p>
-                     </motion.div>
-                  ))}
-               </div>
+        <div className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="text-center space-y-1.5">
+            <div className="w-10 h-10 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-lg flex items-center justify-center mx-auto mb-2">
+              <ShieldCheck className="w-5 h-5" />
             </div>
-         </div>
+            <h1 className="text-xl font-bold text-gray-900 dark:text-white">
+              {isLogin ? 'እንኳን ተመለሱ' : 'አዲስ አካውንት ይፍጠሩ'}
+            </h1>
+            <p className="text-xs text-gray-500 dark:text-gray-400">
+              {isLogin
+                ? 'የቤተክርስቲያናችንን አገልግሎት ለመጠቀም ይግቡ'
+                : 'የቤተክርስቲያናችንን አገልግሎት ለመከታተል ይመዝገቡ'}
+            </p>
+          </div>
 
-         {/* Right Side: High-End Auth Container */}
-         <div className="w-full lg:w-[45%] flex flex-col justify-center p-4 md:p-24 relative z-20">
-            <div className="max-w-[540px] mx-auto w-full space-y-10 md:space-y-16">
+          <div className="grid grid-cols-2 p-1 bg-gray-100 dark:bg-zinc-950 rounded-lg border border-gray-200 dark:border-zinc-800">
+            <button
+              onClick={() => setIsLogin(true)}
+              className={`flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-colors ${
+                isLogin
+                  ? 'bg-white dark:bg-zinc-800 text-gray-900 dark:text-white shadow-sm'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+              }`}
+            >
+              <LogIn className="w-3.5 h-3.5" /> መግቢያ
+            </button>
+            <button
+              onClick={() => setIsLogin(false)}
+              className={`flex items-center justify-center gap-2 py-2 rounded-md text-xs font-medium transition-colors ${
+                !isLogin
+                  ? 'bg-white dark:bg-zinc-800 text-gray-900 dark:text-white shadow-sm'
+                  : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
+              }`}
+            >
+              <UserPlus className="w-3.5 h-3.5" /> ይመዝገቡ
+            </button>
+          </div>
 
-               {/* Mobile Back Button */}
-               <div className="lg:hidden flex mb-2 mt-4">
-                  <Link to="/news" className="inline-flex items-center gap-3 px-6 py-3 bg-white dark:bg-white/5 backdrop-blur-md rounded-[20px] border border-gray-100 dark:border-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] transition-all shadow-sm hover:bg-gray-50 dark:hover:bg-white/10">
-                     <ChevronLeft className="w-4 h-4" /> ተመለስ
-                  </Link>
-               </div>
-
-               {/* Mobile Logo & Brand - Removed per user request */}
-
-               {/* Premium Toggle with Magnetic Feel */}
-               <div className="flex items-center justify-center p-2 bg-gray-100 dark:bg-white/5 backdrop-blur-3xl rounded-[35px] border border-gray-200 dark:border-white/10 shadow-inner">
-                  <button
-                     onClick={() => setIsLogin(true)}
-                     className={`flex-1 flex items-center justify-center gap-3 px-8 py-5 rounded-[28px] font-black text-[10px] uppercase tracking-[0.3em] transition-all duration-500 ${
-                        isLogin
-                           ? 'bg-indigo-600 text-white shadow-[0_10px_30px_-10px_rgba(79,70,229,0.6)] scale-[1.02]'
-                           : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
-                     }`}
-                  >
-                     <LogIn className="w-4 h-4" /> መግቢያ
-                  </button>
-                  <button
-                     onClick={() => setIsLogin(false)}
-                     className={`flex-1 flex items-center justify-center gap-3 px-8 py-5 rounded-[28px] font-black text-[10px] uppercase tracking-[0.3em] transition-all duration-500 ${
-                        !isLogin
-                           ? 'bg-indigo-600 text-white shadow-[0_10px_30px_-10px_rgba(79,70,229,0.6)] scale-[1.02]'
-                           : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
-                     }`}
-                  >
-                     <UserPlus className="w-4 h-4" /> ይመዝገቡ
-                  </button>
-               </div>
-
-               {/* Form Header - Removed */}
-
-               {/* Clerk Component Integration with 'Majesty' Styles */}
-               <div className="relative group">
-                  <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-[50px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
-                  
-                  <div className="relative bg-white dark:bg-[#0a0a0a] backdrop-blur-3xl rounded-[30px] md:rounded-[50px] p-4 sm:p-6 md:p-14 border border-gray-200/60 dark:border-white/10 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.05)] dark:shadow-none w-full max-w-[100vw] box-border">
-                     <AnimatePresence mode="wait">
-                        {isLogin ? (
-                           <motion.div
-                              key="signin"
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -20 }}
-                              transition={{ duration: 0.5 }}
-                              className="w-full"
-                           >
-                              <SignIn
-                                 appearance={{
-                                    elements: {
-                                       rootBox: "w-full",
-                                       card: "bg-transparent shadow-none w-full p-0 flex flex-col mx-auto",
-                                       main: "w-full p-0 flex flex-col gap-8",
-                                       header: "hidden",
-                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200/70 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95 shadow-sm",
-                                       socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200/70 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95 shadow-sm",
-                                       formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-[25px] hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_15px_30px_-10px_rgba(79,70,229,0.5)] uppercase tracking-[0.4em] text-[10px]",
-                                       formFieldInput: "w-full bg-gray-50/50 dark:bg-black/40 border border-gray-200/70 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 focus:shadow-[0_0_0_4px_rgba(79,70,229,0.1)] outline-none transition-all shadow-inner",
-                                       formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.5em] ml-2",
-                                       footerActionText: "text-gray-400 font-medium italic",
-                                       footerActionLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] hover:underline ml-2 text-[10px]",
-                                       dividerLine: "bg-gray-200 dark:bg-white/5",
-                                       dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.8em]",
-                                       identityPreviewText: "text-white opacity-80",
-                                       identityPreviewEditButtonIcon: "text-white",
-                                       formFieldInputShowPasswordButton: "text-gray-400 hover:text-indigo-600",
-                                       formResendCodeLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] text-[10px]"
-                                    }
-                                 }}
-                                 routing="path"
-                                 path="/auth"
-                                 signUpUrl="/auth"
-                              />
-                           </motion.div>
-                        ) : (
-                           <motion.div
-                              key="signup"
-                              initial={{ opacity: 0, y: 20 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -20 }}
-                              transition={{ duration: 0.5 }}
-                              className="w-full"
-                           >
-                              <SignUp
-                                 appearance={{
-                                    elements: {
-                                       rootBox: "w-full",
-                                       card: "bg-transparent shadow-none w-full p-0 flex flex-col mx-auto",
-                                       main: "w-full p-0 flex flex-col gap-8",
-                                       header: "hidden",
-                                       socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
-                                       socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95",
-                                       formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.4em] text-[10px]",
-                                       formFieldInput: "w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-300 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 outline-none transition-all shadow-inner",
-                                       formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.5em] ml-2",
-                                       footerActionText: "text-gray-400 font-medium italic",
-                                       footerActionLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] hover:underline ml-2 text-[10px]",
-                                       dividerLine: "bg-gray-200 dark:bg-white/5",
-                                       dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.8em]",
-                                       formFieldInputShowPasswordButton: "text-gray-400 hover:text-indigo-600",
-                                       formResendCodeLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] text-[10px]"
-                                    }
-                                 }}
-                                 routing="path"
-                                 path="/auth"
-                                 signInUrl="/auth"
-                              />
-                           </motion.div>
-                        )}
-                     </AnimatePresence>
-                  </div>
-               </div>
-
-               {/* Redesigned Footer - Removed per user request */}
-            </div>
-         </div>
+          <div>
+            {isLogin ? (
+              <SignIn
+                appearance={clerkAppearance}
+                routing="path"
+                path="/auth"
+                signUpUrl="/auth"
+              />
+            ) : (
+              <SignUp
+                appearance={clerkAppearance}
+                routing="path"
+                path="/auth"
+                signInUrl="/auth"
+              />
+            )}
+          </div>
+        </div>
       </div>
-   )
+    </div>
+  )
 }
 
 export default AuthPage
