@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import Comment from '../models/Comment.js';
 import Post from '../models/Post.js';
 import Testimony from '../models/Testimony.js';
+import Sermon from '../models/Sermon.js';
 
 const displayName = (user) => {
     if (!user) return '';
@@ -302,6 +303,96 @@ export const createTestimonyComment = async (req, res) => {
 
         const comment = await Comment.create({
             testimony: testimony._id,
+            user: user?._id,
+            name,
+            text
+        });
+
+        res.status(201).json({
+            success: true,
+            data: serialize(comment, user?._id)
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+// @desc    Get comments for a sermon (video)
+// @route   GET /api/sermons/:id/comments
+// @access  Public
+export const getSermonComments = async (req, res) => {
+    try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(404).json({
+                success: false,
+                message: 'Sermon not found'
+            });
+        }
+
+        const sermon = await Sermon.findById(req.params.id).select('_id');
+
+        if (!sermon) {
+            return res.status(404).json({
+                success: false,
+                message: 'Sermon not found'
+            });
+        }
+
+        const comments = await Comment.find({ sermon: sermon._id })
+            .sort({ createdAt: -1 })
+            .lean();
+
+        res.status(200).json({
+            success: true,
+            count: comments.length,
+            data: comments.map((comment) => serialize(comment, req.dbUser?._id))
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+// @desc    Add a comment to a sermon (signed in or guest)
+// @route   POST /api/sermons/:id/comments
+// @access  Public (optionalAuth attaches the user when a token is present)
+export const createSermonComment = async (req, res) => {
+    try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(404).json({
+                success: false,
+                message: 'Sermon not found'
+            });
+        }
+
+        const sermon = await Sermon.findById(req.params.id).select('_id');
+
+        if (!sermon) {
+            return res.status(404).json({
+                success: false,
+                message: 'Sermon not found'
+            });
+        }
+
+        const text = (req.body.text || '').trim();
+
+        if (!text) {
+            return res.status(400).json({
+                success: false,
+                message: 'Comment text is required'
+            });
+        }
+
+        const user = req.dbUser;
+        const name = displayName(user) || (req.body.name || '').trim() || 'እንግዳ';
+
+        const comment = await Comment.create({
+            sermon: sermon._id,
             user: user?._id,
             name,
             text

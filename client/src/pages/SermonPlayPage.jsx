@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { Play, Share2, Download, Heart, ChevronLeft, Calendar, Clock, FileText, ArrowRight, Eye, Check } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { useAuth } from '../context/AuthContext'
 import { API_BASE_URL } from '../config'
 
 function formatDate(value) {
@@ -16,6 +17,19 @@ function formatViews(value) {
   const n = Number(value) || 0
   if (n < 1000) return String(n)
   return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`
+}
+
+function timeAgo(dateStr) {
+  const diff = Date.now() - new Date(dateStr).getTime()
+  const mins = Math.floor(diff / 60000)
+  if (mins < 1) return 'አሁን'
+  if (mins < 60) return `ከ ${mins} ደቂቃ በፊት`
+  const hours = Math.floor(mins / 60)
+  if (hours < 24) return `ከ ${hours} ሰዓት በፊት`
+  const days = Math.floor(hours / 24)
+  if (days === 1) return 'ትናንት'
+  if (days < 7) return `ከ ${days} ቀን በፊት`
+  return new Date(dateStr).toLocaleDateString('am-ET')
 }
 
 // Extract the YouTube video id from any common link shape.
@@ -80,10 +94,15 @@ function mapSermon(sermon) {
 const SermonPlayPage = () => {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { user, getToken } = useAuth()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [liked, setLiked] = useState(false)
   const [sermon, setSermon] = useState(null)
   const [relatedSermons, setRelatedSermons] = useState([])
+  const [comments, setComments] = useState([])
+  const [commentText, setCommentText] = useState('')
+  const [commentSubmitting, setCommentSubmitting] = useState(false)
+  const [commentError, setCommentError] = useState('')
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
@@ -101,6 +120,44 @@ const SermonPlayPage = () => {
     }
   }
 
+  // Comments work for guests too — a token is only sent when signed in.
+  const handleCommentSubmit = async (e) => {
+    e.preventDefault()
+    const text = commentText.trim()
+    if (!text || commentSubmitting) return
+
+    setCommentSubmitting(true)
+    setCommentError('')
+    try {
+      let token = null
+      try {
+        token = await getToken()
+      } catch {
+        // Proceed as guest if no token
+      }
+
+      const res = await fetch(`${API_BASE_URL}/api/sermons/${id}/comments`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token && { Authorization: `Bearer ${token}` }),
+        },
+        body: JSON.stringify({ text, name: user?.firstName }),
+      })
+      const data = await res.json()
+      if (data.success) {
+        setComments((prev) => [data.data, ...prev])
+        setCommentText('')
+      } else {
+        setCommentError(data.message || 'አስተያየቱን መላክ አልተቻለም።')
+      }
+    } catch {
+      setCommentError('ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ።')
+    } finally {
+      setCommentSubmitting(false)
+    }
+  }
+
   useEffect(() => {
     let isMounted = true
 
@@ -111,6 +168,9 @@ const SermonPlayPage = () => {
       setFollowing(false)
       setCopied(false)
       setChannelUrl('')
+      setComments([])
+      setCommentText('')
+      setCommentError('')
       try {
         const res = await fetch(`${API_BASE_URL}/api/sermons/${id}`)
         const data = await res.json()
@@ -132,6 +192,10 @@ const SermonPlayPage = () => {
         } catch {
           // ignore — subscribe button falls back to a local toggle
         }
+
+        const commentsRes = await fetch(`${API_BASE_URL}/api/sermons/${id}/comments`)
+        const commentsData = await commentsRes.json()
+        if (isMounted && commentsData.success) setComments(commentsData.data)
 
         const listRes = await fetch(`${API_BASE_URL}/api/sermons`)
         const listData = await listRes.json()
@@ -250,21 +314,28 @@ const SermonPlayPage = () => {
               {/* Channel + actions */}
               <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
                 <div className="flex items-center gap-3 min-w-0">
-                  {sermon.image ? (
-                    <img
-                      src={sermon.image}
-                      alt={sermon.preacher}
-                      className="w-10 h-10 rounded-full object-cover shrink-0 border border-[var(--border-subtle)]"
-                    />
-                  ) : (
-                    <div className="w-10 h-10 rounded-full shrink-0 bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center text-white text-sm font-semibold">
-                      {initial}
+                  <Link
+                    to={`/channel/${encodeURIComponent(sermon.preacher)}`}
+                    className="group flex items-center gap-3 min-w-0"
+                  >
+                    {sermon.image ? (
+                      <img
+                        src={sermon.image}
+                        alt={sermon.preacher}
+                        className="w-10 h-10 rounded-full object-cover shrink-0 border border-[var(--border-subtle)]"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full shrink-0 bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center text-white text-sm font-semibold">
+                        {initial}
+                      </div>
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold truncate group-hover:text-[var(--accent-primary)] transition-colors">
+                        {sermon.preacher}
+                      </p>
+                      <p className="text-xs text-[var(--text-secondary)] truncate">{sermon.category || 'ቻናል'}</p>
                     </div>
-                  )}
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold truncate">{sermon.preacher}</p>
-                    <p className="text-xs text-[var(--text-secondary)] truncate">{sermon.category || 'ቻናል'}</p>
-                  </div>
+                  </Link>
 
                   {subscribeUrl ? (
                     <a
@@ -366,29 +437,57 @@ const SermonPlayPage = () => {
 
               {/* Comments */}
               <div className="mt-8">
-                <h3 className="text-base font-semibold">አስተያየቶች</h3>
+                <h3 className="text-base font-semibold">አስተያየቶች ({comments.length})</h3>
 
-                <div className="mt-4 flex gap-3">
+                <form onSubmit={handleCommentSubmit} className="mt-4 flex gap-3">
                   <div className="w-10 h-10 rounded-full shrink-0 bg-[var(--bg-secondary)] flex items-center justify-center text-sm font-semibold">
-                    {initial}
+                    {(user?.firstName || '?').trim().charAt(0)}
                   </div>
                   <div className="flex-1 min-w-0">
                     <textarea
+                      value={commentText}
+                      onChange={(e) => setCommentText(e.target.value)}
                       rows={1}
                       placeholder="አስተያየት ይጻፉ..."
                       className="w-full bg-transparent border-0 border-b border-[var(--border-subtle)] focus:border-[var(--text-primary)] pb-1.5 text-sm outline-none resize-none placeholder:text-[var(--text-secondary)]"
                     />
+                    {commentError && <p className="mt-2 text-xs text-red-500">{commentError}</p>}
                     <div className="mt-3 flex justify-end">
-                      <button className="px-4 py-2 rounded-full bg-[var(--accent-primary)] text-white text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer">
-                        አስተያየት ይላኩ
+                      <button
+                        type="submit"
+                        disabled={commentSubmitting || !commentText.trim()}
+                        className="px-4 py-2 rounded-full bg-[var(--accent-primary)] text-white text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                      >
+                        {commentSubmitting ? 'በመላክ ላይ...' : 'አስተያየት ይላኩ'}
                       </button>
                     </div>
                   </div>
-                </div>
+                </form>
 
-                <p className="mt-8 text-sm text-[var(--text-secondary)]">
-                  እስካሁን አስተያየት የለም። የመጀመሪያው ይሁኑ።
-                </p>
+                {comments.length === 0 ? (
+                  <p className="mt-8 text-sm text-[var(--text-secondary)]">
+                    እስካሁን አስተያየት የለም። የመጀመሪያው ይሁኑ።
+                  </p>
+                ) : (
+                  <div className="mt-6 space-y-5">
+                    {comments.map((comment) => (
+                      <div key={comment._id} className="flex gap-3">
+                        <div className="w-10 h-10 rounded-full shrink-0 bg-[var(--bg-secondary)] flex items-center justify-center text-sm font-semibold">
+                          {(comment.name || '?').trim().charAt(0)}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2 mb-0.5">
+                            <span className="text-sm font-semibold">{comment.name}</span>
+                            <span className="text-xs text-[var(--text-secondary)]">{timeAgo(comment.createdAt)}</span>
+                          </div>
+                          <p className="text-sm text-[var(--text-secondary)] whitespace-pre-line break-words">
+                            {comment.text}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

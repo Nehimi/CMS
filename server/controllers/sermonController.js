@@ -20,6 +20,8 @@ const pickFields = (body) =>
         return acc;
     }, {});
 
+const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 // @desc    Get published sermons
 // @route   GET /api/sermons
 // @access  Public
@@ -27,6 +29,10 @@ export const getSermons = async (req, res) => {
     try {
         const query = { isPublished: true };
         if (req.query.category) query.category = req.query.category;
+        // Channel pages list every video of one preacher (case-insensitive match).
+        if (req.query.preacher) {
+            query.preacher = new RegExp(`^${escapeRegExp(String(req.query.preacher).trim())}$`, 'i');
+        }
 
         const sermons = await Sermon.find(query).sort({ date: -1, createdAt: -1 });
 
@@ -34,6 +40,45 @@ export const getSermons = async (req, res) => {
             success: true,
             count: sermons.length,
             data: sermons
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+// @desc    List every channel (distinct preacher) with their video counts
+// @route   GET /api/sermons/channels
+// @access  Public
+export const getChannels = async (req, res) => {
+    try {
+        const channels = await Sermon.aggregate([
+            { $match: { isPublished: true, preacher: { $nin: [null, ''] } } },
+            { $sort: { date: -1, createdAt: -1 } },
+            {
+                $group: {
+                    _id: '$preacher',
+                    videos: { $sum: 1 },
+                    views: { $sum: { $ifNull: ['$views', 0] } },
+                    latestImage: { $first: '$image' },
+                    latestVideoUrl: { $first: '$videoUrl' }
+                }
+            },
+            { $sort: { videos: -1, _id: 1 } }
+        ]);
+
+        res.status(200).json({
+            success: true,
+            count: channels.length,
+            data: channels.map((channel) => ({
+                name: channel._id,
+                videos: channel.videos,
+                views: channel.views,
+                image: channel.latestImage || '',
+                videoUrl: channel.latestVideoUrl || ''
+            }))
         });
     } catch (error) {
         res.status(500).json({

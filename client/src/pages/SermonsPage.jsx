@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Play, Clock } from 'lucide-react'
+import { ArrowRight, Play, Clock, Users } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { API_BASE_URL } from '../config'
@@ -43,6 +43,7 @@ const SermonsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY)
   const [videos, setVideos] = useState([])
+  const [channels, setChannels] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
@@ -63,6 +64,19 @@ const SermonsPage = () => {
               duration: item.duration,
               image: item.image || youtubeThumb(item.videoUrl),
               desc: item.description,
+            }))
+          )
+        }
+
+        // Channel shelf — one entry per preacher, like YouTube's channel row.
+        const channelsRes = await fetch(`${API_BASE_URL}/api/sermons/channels`)
+        const channelsData = await channelsRes.json()
+        if (isMounted && channelsData.success) {
+          setChannels(
+            channelsData.data.map((item) => ({
+              name: item.name,
+              videos: item.videos,
+              image: item.image || youtubeThumb(item.videoUrl),
             }))
           )
         }
@@ -123,6 +137,36 @@ const SermonsPage = () => {
             })}
           </div>
 
+          {/* Channels — clickable avatars, like YouTube's channel shelf */}
+          {channels.length > 0 && (
+            <div className="mb-8">
+              <h2 className="text-sm font-bold mb-3 inline-flex items-center gap-2">
+                <Users className="w-4 h-4" /> ቻናሎች
+              </h2>
+              <div className="no-scrollbar flex gap-4 overflow-x-auto -mx-6 px-6 pb-1">
+                {channels.map((channel) => (
+                  <button
+                    key={channel.name}
+                    onClick={() => navigate(`/channel/${encodeURIComponent(channel.name)}`)}
+                    className="shrink-0 w-28 text-center group cursor-pointer"
+                  >
+                    <div className="w-20 h-20 mx-auto rounded-full overflow-hidden bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center">
+                      {channel.image ? (
+                        <img src={channel.image} alt={channel.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="text-xl font-bold">{channel.name.charAt(0)}</span>
+                      )}
+                    </div>
+                    <p className="mt-2 text-xs font-semibold truncate group-hover:text-[var(--accent-primary)] transition-colors">
+                      {channel.name}
+                    </p>
+                    <p className="text-[11px] text-[var(--text-secondary)]">{channel.videos} ቪዲዮዎች</p>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {loading ? (
             <p className="py-6 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
           ) : filteredVideos.length === 0 ? (
@@ -171,9 +215,17 @@ const SermonsPage = () => {
                           <Play className="w-3.5 h-3.5" /> ተመልከት
                           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                         </span>
-                        <span className="px-2 py-0.5 rounded text-[11px] font-mono-code bg-[var(--bg-secondary)] text-[var(--text-secondary)]">
-                          {video.preacher}
-                        </span>
+                        {video.preacher && (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation()
+                              navigate(`/channel/${encodeURIComponent(video.preacher)}`)
+                            }}
+                            className="px-2 py-0.5 rounded text-[11px] font-mono-code bg-[var(--bg-secondary)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                          >
+                            {video.preacher}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

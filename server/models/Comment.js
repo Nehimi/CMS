@@ -2,7 +2,7 @@ import mongoose from 'mongoose';
 
 const commentSchema = new mongoose.Schema(
     {
-        // A comment belongs to either a post or a testimony.
+        // A comment belongs to a post, a testimony or a sermon (video).
         post: {
             type: mongoose.Schema.ObjectId,
             ref: 'Post',
@@ -11,6 +11,11 @@ const commentSchema = new mongoose.Schema(
         testimony: {
             type: mongoose.Schema.ObjectId,
             ref: 'Testimony',
+            index: true,
+        },
+        sermon: {
+            type: mongoose.Schema.ObjectId,
+            ref: 'Sermon',
             index: true,
         },
         // Set when the commenter is signed in. Guests leave this empty.
@@ -43,9 +48,10 @@ const commentSchema = new mongoose.Schema(
     }
 );
 
-// Newest first, scoped per post / per testimony
+// Newest first, scoped per post / per testimony / per sermon
 commentSchema.index({ post: 1, createdAt: -1 });
 commentSchema.index({ testimony: 1, createdAt: -1 });
+commentSchema.index({ sermon: 1, createdAt: -1 });
 
 const Comment = mongoose.model('Comment', commentSchema);
 
