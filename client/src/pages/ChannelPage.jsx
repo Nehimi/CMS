@@ -142,8 +142,8 @@ const ChannelPage = () => {
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
       <main className="flex-1">
-        {/* Banner */}
-        <div className="h-32 sm:h-44 w-full bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600" />
+        {/* Banner — plain theme background, no color */}
+        <div className="h-32 sm:h-44 w-full bg-[var(--bg-secondary)]" />
 
         <div className="max-w-5xl mx-auto px-6">
           {/* Channel header */}

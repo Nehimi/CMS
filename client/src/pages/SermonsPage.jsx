@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Play, Clock, Users } from 'lucide-react'
+import { ArrowRight, Play, Clock, Users, Search } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { API_BASE_URL } from '../config'
@@ -42,6 +42,7 @@ const SermonsPage = () => {
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY)
+  const [searchQuery, setSearchQuery] = useState('')
   const [videos, setVideos] = useState([])
   const [channels, setChannels] = useState([])
   const [loading, setLoading] = useState(true)
@@ -95,50 +96,58 @@ const SermonsPage = () => {
   // dashboard immediately shows up here as a new chip — exactly like YouTube.
   const categories = [ALL_CATEGORY, ...Array.from(new Set(videos.map((item) => item.category).filter(Boolean)))]
 
-  const filteredVideos = activeCategory === ALL_CATEGORY
-    ? videos
-    : videos.filter(item => item.category === activeCategory)
+  // Search matches the title, channel, description and category.
+  const search = searchQuery.trim().toLowerCase()
+  const filteredVideos = videos.filter((item) => {
+    const matchesCategory = activeCategory === ALL_CATEGORY || item.category === activeCategory
+    if (!matchesCategory) return false
+    if (!search) return true
+    return [item.title, item.preacher, item.desc, item.category]
+      .some((field) => String(field || '').toLowerCase().includes(search))
+  })
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
 
       <main className="flex-1">
-        <section className="max-w-4xl mx-auto px-6 pt-14 pb-10 border-b border-[var(--border-subtle)]">
-          <p className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-3">
-            ሚዲያ እና ቪዲዮዎች
-          </p>
-          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
-            ቪዲዮዎች
-          </h1>
-          <p className="text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
-            ስብከቶች፣ መዝሙሮች፣ ማስታወቂያዎች እና ሌሎችም — በምድብ ይመልከቱ።
-          </p>
-        </section>
+        <section className="max-w-4xl mx-auto px-6 pt-10 pb-8">
+          {/* Category chips + search — like YouTube's filter bar */}
+          <div className="flex items-center gap-3 pb-3 mb-6 border-b border-[var(--border-subtle)]">
+            <div className="no-scrollbar flex gap-2 overflow-x-auto flex-1 min-w-0">
+              {categories.map((cat) => {
+                const isActive = activeCategory === cat
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => setActiveCategory(cat)}
+                    className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
+                      isActive
+                        ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
+                        : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                )
+              })}
+            </div>
 
-        <section className="max-w-4xl mx-auto px-6 py-8">
-          {/* Category chips — horizontally scrollable, YouTube-style */}
-          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-3 mb-6 -mx-6 px-6 border-b border-[var(--border-subtle)]">
-            {categories.map((cat) => {
-              const isActive = activeCategory === cat
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
-                    isActive
-                      ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
-                      : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
-                  }`}
-                >
-                  {cat}
-                </button>
-              )
-            })}
+            <div className="relative shrink-0">
+              <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] pointer-events-none" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="ቪዲዮ ፈልግ..."
+                aria-label="ቪዲዮ ፈልግ"
+                className="w-36 sm:w-56 pl-8 pr-3 py-1.5 rounded-full text-xs bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-primary)] transition-colors"
+              />
+            </div>
           </div>
 
           {/* Channels — clickable avatars, like YouTube's channel shelf */}
-          {channels.length > 0 && (
+          {!search && channels.length > 0 && (
             <div className="mb-8">
               <h2 className="text-sm font-bold mb-3 inline-flex items-center gap-2">
                 <Users className="w-4 h-4" /> ቻናሎች
@@ -171,7 +180,9 @@ const SermonsPage = () => {
             <p className="py-6 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
           ) : filteredVideos.length === 0 ? (
             <p className="py-6 text-sm text-[var(--text-secondary)]">
-              በዚህ ምድብ እስካሁን የተለቀቀ ቪዲዮ የለም።
+              {search
+                ? 'ለፍለጋው የሚዛመድ ቪዲዮ አልተገኘም።'
+                : 'በዚህ ምድብ እስካሁን የተለቀቀ ቪዲዮ የለም።'}
             </p>
           ) : (
             <div className="divide-y divide-[var(--border-subtle)]">

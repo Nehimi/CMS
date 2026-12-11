@@ -28,7 +28,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full backdrop-blur-md bg-[var(--bg-primary)]/85 border-b border-[var(--border-subtle)]">
+      <header className="sticky top-0 z-40 w-full bg-[var(--bg-primary)] border-b border-[var(--border-subtle)]">
         <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
           <Link
             to="/news"
