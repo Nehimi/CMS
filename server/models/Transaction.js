@@ -26,7 +26,7 @@ const transactionSchema = new mongoose.Schema(
         currency: {
             type: String,
             default: 'USD',
-            enum: ['USD', 'EUR', 'GBP', 'NGN', 'KES', 'ZAR'], // Add currencies as needed
+            enum: ['ETB', 'USD', 'EUR', 'GBP', 'NGN', 'KES', 'ZAR'], // Add currencies as needed
         },
         purpose: {
             type: String,
@@ -43,6 +43,10 @@ const transactionSchema = new mongoose.Schema(
             type: String,
             enum: ['card', 'bank_transfer', 'crypto', 'other'],
             default: 'card',
+        },
+        // Optional proof-of-payment screenshot, stored as a compact data URL.
+        receiptImage: {
+            type: String,
         },
         transactionId: {
             type: String,

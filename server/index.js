@@ -9,6 +9,9 @@ import transactionRoutes from './routes/transactionRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import eventRoutes from './routes/eventRoutes.js';
+import sermonRoutes from './routes/sermonRoutes.js';
+import charityRoutes from './routes/charityRoutes.js';
 
 // Connect to MongoDB
 let isConnected = false;
@@ -70,6 +73,9 @@ app.use('/api/transactions', transactionRoutes);
 app.use('/api/contacts', contactRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/events', eventRoutes);
+app.use('/api/sermons', sermonRoutes);
+app.use('/api/charity', charityRoutes);
 
 const PORT = process.env.PORT || 5000;
 

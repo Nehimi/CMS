@@ -21,13 +21,52 @@ import {
     Check,
     X as XIcon,
     User,
-    Image as ImageIcon
+    Image as ImageIcon,
+    Calendar,
+    PlayCircle,
+    Pencil,
+    Plus,
+    HandCoins
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 import { API_BASE_URL } from '../config';
 
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB original file limit
+
+const EMPTY_EVENT_FORM = {
+    title: '',
+    category: '',
+    description: '',
+    date: '',
+    dateLabel: '',
+    time: '',
+    location: '',
+    price: '',
+    isPublished: true
+};
+
+const EMPTY_SERMON_FORM = {
+    title: '',
+    preacher: '',
+    category: '',
+    description: '',
+    date: '',
+    duration: '',
+    videoUrl: '',
+    isPublished: true
+};
+
+const PURPOSE_LABELS = {
+    tithe: 'Tithe',
+    offering: 'Offering',
+    pledge: 'Pledge',
+    special_project: 'Special Project',
+    other: 'Other'
+};
+
+const formatMoney = (amount, currency) =>
+    `${Number(amount || 0).toLocaleString('en-US')} ${currency || 'ETB'}`;
 
 // Read a picked image file, downscale it and return a compact data URL.
 // Keeps the stored post small so pages stay fast.
@@ -106,6 +145,24 @@ const Dashboard = () => {
         total: 0,
         pages: 0
     });
+    const [events, setEvents] = useState([]);
+    const [eventsLoading, setEventsLoading] = useState(false);
+    const [eventSubmitting, setEventSubmitting] = useState(false);
+    const [eventMessage, setEventMessage] = useState('');
+    const [editingEventId, setEditingEventId] = useState(null);
+    const [eventForm, setEventForm] = useState({ ...EMPTY_EVENT_FORM });
+
+    const [sermons, setSermons] = useState([]);
+    const [sermonsLoading, setSermonsLoading] = useState(false);
+    const [sermonSubmitting, setSermonSubmitting] = useState(false);
+    const [sermonMessage, setSermonMessage] = useState('');
+    const [editingSermonId, setEditingSermonId] = useState(null);
+    const [sermonForm, setSermonForm] = useState({ ...EMPTY_SERMON_FORM });
+
+    const [donations, setDonations] = useState([]);
+    const [donationsLoading, setDonationsLoading] = useState(false);
+    const [receiptPreview, setReceiptPreview] = useState(null);
+
     const { getToken } = useAuth();
 
     useEffect(() => {
@@ -186,6 +243,15 @@ const Dashboard = () => {
         }
         if (activeTab === 'posts') {
             fetchPosts();
+        }
+        if (activeTab === 'events') {
+            fetchEvents();
+        }
+        if (activeTab === 'sermons') {
+            fetchSermons();
+        }
+        if (activeTab === 'donations') {
+            fetchDonations();
         }
     }, [activeTab, pagination.page, filters, memberPagination.page, memberFilters]);
 
@@ -459,6 +525,182 @@ const Dashboard = () => {
         }
     };
 
+    const authHeaders = () => {
+        const token = getToken();
+        return {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Bearer ${token}` })
+        };
+    };
+
+    // Drop blank optional fields so the API never receives an invalid empty date, etc.
+    const cleanPayload = (form) =>
+        Object.fromEntries(Object.entries(form).filter(([, value]) => value !== ''));
+
+    const fetchEvents = async () => {
+        setEventsLoading(true);
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/events/admin/all`, { headers: authHeaders() });
+            const data = await res.json();
+            if (data.success) setEvents(data.data);
+        } catch (err) {
+            console.error('Failed to fetch events:', err);
+        } finally {
+            setEventsLoading(false);
+        }
+    };
+
+    const handleEventSubmit = async (e) => {
+        e.preventDefault();
+        if (!eventForm.title.trim() || !eventForm.date) return;
+
+        setEventSubmitting(true);
+        setEventMessage('');
+        try {
+            const isEdit = Boolean(editingEventId);
+            const url = isEdit
+                ? `${API_BASE_URL}/api/events/${editingEventId}`
+                : `${API_BASE_URL}/api/events`;
+            const res = await fetch(url, {
+                method: isEdit ? 'PATCH' : 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify(cleanPayload(eventForm))
+            });
+            const data = await res.json();
+            if (data.success) {
+                setEventMessage(isEdit ? 'ተስተካክሏል ✓' : 'ተፈጥሯል ✓');
+                setEventForm({ ...EMPTY_EVENT_FORM });
+                setEditingEventId(null);
+                fetchEvents();
+            } else {
+                setEventMessage(data.message || 'ስህተት ተፈጥሯል');
+            }
+        } catch (err) {
+            console.error('Failed to save event:', err);
+            setEventMessage('ስህተት ተፈጥሯል');
+        } finally {
+            setEventSubmitting(false);
+        }
+    };
+
+    const startEditEvent = (event) => {
+        setEditingEventId(event._id);
+        setEventForm({
+            title: event.title || '',
+            category: event.category || '',
+            description: event.description || '',
+            date: event.date ? new Date(event.date).toISOString().slice(0, 10) : '',
+            dateLabel: event.dateLabel || '',
+            time: event.time || '',
+            location: event.location || '',
+            price: event.price || '',
+            isPublished: event.isPublished !== false
+        });
+        setEventMessage('');
+    };
+
+    const deleteEvent = async (id) => {
+        if (!window.confirm('Delete this event?')) return;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/events/${id}`, {
+                method: 'DELETE',
+                headers: authHeaders()
+            });
+            const data = await res.json();
+            if (data.success) fetchEvents();
+        } catch (err) {
+            console.error('Failed to delete event:', err);
+        }
+    };
+
+    const fetchSermons = async () => {
+        setSermonsLoading(true);
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/sermons/admin/all`, { headers: authHeaders() });
+            const data = await res.json();
+            if (data.success) setSermons(data.data);
+        } catch (err) {
+            console.error('Failed to fetch sermons:', err);
+        } finally {
+            setSermonsLoading(false);
+        }
+    };
+
+    const handleSermonSubmit = async (e) => {
+        e.preventDefault();
+        if (!sermonForm.title.trim()) return;
+
+        setSermonSubmitting(true);
+        setSermonMessage('');
+        try {
+            const isEdit = Boolean(editingSermonId);
+            const url = isEdit
+                ? `${API_BASE_URL}/api/sermons/${editingSermonId}`
+                : `${API_BASE_URL}/api/sermons`;
+            const res = await fetch(url, {
+                method: isEdit ? 'PATCH' : 'POST',
+                headers: authHeaders(),
+                body: JSON.stringify(cleanPayload(sermonForm))
+            });
+            const data = await res.json();
+            if (data.success) {
+                setSermonMessage(isEdit ? 'ተስተካክሏል ✓' : 'ተፈጥሯል ✓');
+                setSermonForm({ ...EMPTY_SERMON_FORM });
+                setEditingSermonId(null);
+                fetchSermons();
+            } else {
+                setSermonMessage(data.message || 'ስህተት ተፈጥሯል');
+            }
+        } catch (err) {
+            console.error('Failed to save sermon:', err);
+            setSermonMessage('ስህተት ተፈጥሯል');
+        } finally {
+            setSermonSubmitting(false);
+        }
+    };
+
+    const startEditSermon = (sermon) => {
+        setEditingSermonId(sermon._id);
+        setSermonForm({
+            title: sermon.title || '',
+            preacher: sermon.preacher || '',
+            category: sermon.category || '',
+            description: sermon.description || '',
+            date: sermon.date ? new Date(sermon.date).toISOString().slice(0, 10) : '',
+            duration: sermon.duration || '',
+            videoUrl: sermon.videoUrl || '',
+            isPublished: sermon.isPublished !== false
+        });
+        setSermonMessage('');
+    };
+
+    const deleteSermon = async (id) => {
+        if (!window.confirm('Delete this sermon?')) return;
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/sermons/${id}`, {
+                method: 'DELETE',
+                headers: authHeaders()
+            });
+            const data = await res.json();
+            if (data.success) fetchSermons();
+        } catch (err) {
+            console.error('Failed to delete sermon:', err);
+        }
+    };
+
+    const fetchDonations = async () => {
+        setDonationsLoading(true);
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/transactions/all`, { headers: authHeaders() });
+            const data = await res.json();
+            if (data.success) setDonations(data.data);
+        } catch (err) {
+            console.error('Failed to fetch donations:', err);
+        } finally {
+            setDonationsLoading(false);
+        }
+    };
+
     const updateMemberRole = async (memberId, updates) => {
         try {
             const API_BASE = API_BASE_URL;
@@ -547,7 +789,10 @@ const Dashboard = () => {
     const sidebarItems = [
         { id: 'overview', label: 'Overview', icon: LayoutDashboard },
         { id: 'posts', label: 'Posts', icon: Layers },
+        { id: 'events', label: 'Events', icon: Calendar },
+        { id: 'sermons', label: 'Sermons', icon: PlayCircle },
         { id: 'testimonies', label: 'Testimonies', icon: Heart, count: stats?.stats?.pendingTestimonies },
+        { id: 'donations', label: 'Donations', icon: HandCoins },
         { id: 'contacts', label: 'Interactions', icon: MessageSquare, count: stats?.stats?.newContacts },
         { id: 'members', label: 'Members', icon: Users },
         { id: 'settings', label: 'Settings', icon: Settings },
@@ -1119,7 +1364,486 @@ const Dashboard = () => {
                             </div>
                         )}
 
-                        {activeTab !== 'overview' && activeTab !== 'posts' && activeTab !== 'testimonies' && activeTab !== 'contacts' && activeTab !== 'members' && (
+                        {/* Events Tab */}
+                        {activeTab === 'events' && (
+                            <div className="space-y-6">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Manage Events</h3>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">Create and edit events shown on the public events page.</p>
+                                    </div>
+                                    {editingEventId && (
+                                        <button
+                                            type="button"
+                                            onClick={() => { setEditingEventId(null); setEventForm({ ...EMPTY_EVENT_FORM }); setEventMessage(''); }}
+                                            className="text-xs text-gray-500 hover:underline"
+                                        >
+                                            Cancel edit
+                                        </button>
+                                    )}
+                                </div>
+
+                                <form onSubmit={handleEventSubmit} className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-5 space-y-4">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Title</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={eventForm.title}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, title: e.target.value }))}
+                                                placeholder="Event title"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Category</label>
+                                            <input
+                                                type="text"
+                                                value={eventForm.category}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, category: e.target.value }))}
+                                                placeholder="e.g. Conference"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Date</label>
+                                            <input
+                                                type="date"
+                                                required
+                                                value={eventForm.date}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, date: e.target.value }))}
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Time</label>
+                                            <input
+                                                type="text"
+                                                value={eventForm.time}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, time: e.target.value }))}
+                                                placeholder="10:00 AM"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Location</label>
+                                            <input
+                                                type="text"
+                                                value={eventForm.location}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, location: e.target.value }))}
+                                                placeholder="Main Hall"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Price</label>
+                                            <input
+                                                type="text"
+                                                value={eventForm.price}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, price: e.target.value }))}
+                                                placeholder="Free"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Date label (optional)</label>
+                                            <input
+                                                type="text"
+                                                value={eventForm.dateLabel}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, dateLabel: e.target.value }))}
+                                                placeholder="15 መጋቢት"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Description</label>
+                                        <textarea
+                                            rows={3}
+                                            value={eventForm.description}
+                                            onChange={(e) => setEventForm(prev => ({ ...prev, description: e.target.value }))}
+                                            placeholder="Event details..."
+                                            className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg p-3 text-sm outline-none focus:border-indigo-500 resize-none"
+                                        />
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-4 pt-1">
+                                        <label className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                                            <input
+                                                type="checkbox"
+                                                checked={eventForm.isPublished}
+                                                onChange={(e) => setEventForm(prev => ({ ...prev, isPublished: e.target.checked }))}
+                                                className="w-4 h-4 accent-indigo-600"
+                                            />
+                                            Published
+                                        </label>
+                                        <div className="flex items-center gap-3">
+                                            {eventMessage && <span className="text-xs text-gray-500 dark:text-gray-400">{eventMessage}</span>}
+                                            <button
+                                                type="submit"
+                                                disabled={eventSubmitting}
+                                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                                            >
+                                                {editingEventId ? <Pencil className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                                                {eventSubmitting ? 'Saving...' : editingEventId ? 'Save Event' : 'Create Event'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div className="rounded-xl border border-gray-200 dark:border-zinc-800 overflow-x-auto bg-white dark:bg-zinc-900">
+                                    <table className="w-full text-left text-sm">
+                                        <thead className="bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 text-xs text-gray-500 dark:text-gray-400">
+                                            <tr>
+                                                <th className="px-5 py-3">Title</th>
+                                                <th className="px-5 py-3">Category</th>
+                                                <th className="px-5 py-3">Date</th>
+                                                <th className="px-5 py-3">Location</th>
+                                                <th className="px-5 py-3">Status</th>
+                                                <th className="px-5 py-3 text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
+                                            {eventsLoading ? (
+                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">Loading events...</td></tr>
+                                            ) : events.length === 0 ? (
+                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">No events yet.</td></tr>
+                                            ) : events.map((event) => (
+                                                <tr key={event._id} className="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                                    <td className="px-5 py-3.5 font-medium text-gray-900 dark:text-white">{event.title}</td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">{event.category || '—'}</td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                                                        {event.date ? new Date(event.date).toLocaleDateString() : '—'}
+                                                    </td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">{event.location || '—'}</td>
+                                                    <td className="px-5 py-3.5">
+                                                        <span className={`text-xs font-medium px-2 py-0.5 rounded-md ${
+                                                            event.isPublished
+                                                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                                                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                                                        }`}>
+                                                            {event.isPublished ? 'Published' : 'Draft'}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-5 py-3.5">
+                                                        <div className="flex items-center justify-end gap-1.5">
+                                                            <button
+                                                                title="Edit"
+                                                                onClick={() => startEditEvent(event)}
+                                                                className="p-1.5 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg"
+                                                            >
+                                                                <Pencil className="w-4 h-4" />
+                                                            </button>
+                                                            <button
+                                                                title="Delete"
+                                                                onClick={() => deleteEvent(event._id)}
+                                                                className="p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg"
+                                                            >
+                                                                <Trash2 className="w-4 h-4" />
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Sermons Tab */}
+                        {activeTab === 'sermons' && (
+                            <div className="space-y-6">
+                                <div className="flex items-center justify-between">
+                                    <div>
+                                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Manage Sermons</h3>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">Create and edit sermons shown on the public sermons page.</p>
+                                    </div>
+                                    {editingSermonId && (
+                                        <button
+                                            type="button"
+                                            onClick={() => { setEditingSermonId(null); setSermonForm({ ...EMPTY_SERMON_FORM }); setSermonMessage(''); }}
+                                            className="text-xs text-gray-500 hover:underline"
+                                        >
+                                            Cancel edit
+                                        </button>
+                                    )}
+                                </div>
+
+                                <form onSubmit={handleSermonSubmit} className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-5 space-y-4">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Title</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={sermonForm.title}
+                                                onChange={(e) => setSermonForm(prev => ({ ...prev, title: e.target.value }))}
+                                                placeholder="Sermon title"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Preacher</label>
+                                            <input
+                                                type="text"
+                                                value={sermonForm.preacher}
+                                                onChange={(e) => setSermonForm(prev => ({ ...prev, preacher: e.target.value }))}
+                                                placeholder="Pastor name"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Category</label>
+                                            <input
+                                                type="text"
+                                                value={sermonForm.category}
+                                                onChange={(e) => setSermonForm(prev => ({ ...prev, category: e.target.value }))}
+                                                placeholder="e.g. Faith"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Date</label>
+                                            <input
+                                                type="date"
+                                                value={sermonForm.date}
+                                                onChange={(e) => setSermonForm(prev => ({ ...prev, date: e.target.value }))}
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Duration</label>
+                                            <input
+                                                type="text"
+                                                value={sermonForm.duration}
+                                                onChange={(e) => setSermonForm(prev => ({ ...prev, duration: e.target.value }))}
+                                                placeholder="45 ደቂቃ"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Video URL</label>
+                                        <input
+                                            type="text"
+                                            value={sermonForm.videoUrl}
+                                            onChange={(e) => setSermonForm(prev => ({ ...prev, videoUrl: e.target.value }))}
+                                            placeholder="https://..."
+                                            className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Description</label>
+                                        <textarea
+                                            rows={3}
+                                            value={sermonForm.description}
+                                            onChange={(e) => setSermonForm(prev => ({ ...prev, description: e.target.value }))}
+                                            placeholder="Sermon summary..."
+                                            className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg p-3 text-sm outline-none focus:border-indigo-500 resize-none"
+                                        />
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-4 pt-1">
+                                        <label className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                                            <input
+                                                type="checkbox"
+                                                checked={sermonForm.isPublished}
+                                                onChange={(e) => setSermonForm(prev => ({ ...prev, isPublished: e.target.checked }))}
+                                                className="w-4 h-4 accent-indigo-600"
+                                            />
+                                            Published
+                                        </label>
+                                        <div className="flex items-center gap-3">
+                                            {sermonMessage && <span className="text-xs text-gray-500 dark:text-gray-400">{sermonMessage}</span>}
+                                            <button
+                                                type="submit"
+                                                disabled={sermonSubmitting}
+                                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
+                                            >
+                                                {editingSermonId ? <Pencil className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                                                {sermonSubmitting ? 'Saving...' : editingSermonId ? 'Save Sermon' : 'Create Sermon'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div className="rounded-xl border border-gray-200 dark:border-zinc-800 overflow-x-auto bg-white dark:bg-zinc-900">
+                                    <table className="w-full text-left text-sm">
+                                        <thead className="bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 text-xs text-gray-500 dark:text-gray-400">
+                                            <tr>
+                                                <th className="px-5 py-3">Title</th>
+                                                <th className="px-5 py-3">Preacher</th>
+                                                <th className="px-5 py-3">Category</th>
+                                                <th className="px-5 py-3">Date</th>
+                                                <th className="px-5 py-3">Status</th>
+                                                <th className="px-5 py-3 text-right">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
+                                            {sermonsLoading ? (
+                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">Loading sermons...</td></tr>
+                                            ) : sermons.length === 0 ? (
+                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">No sermons yet.</td></tr>
+                                            ) : sermons.map((sermon) => (
+                                                <tr key={sermon._id} className="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                                    <td className="px-5 py-3.5 font-medium text-gray-900 dark:text-white">{sermon.title}</td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">{sermon.preacher || '—'}</td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">{sermon.category || '—'}</td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                                                        {sermon.date ? new Date(sermon.date).toLocaleDateString() : '—'}
+                                                    </td>
+                                                    <td className="px-5 py-3.5">
+                                                        <span className={`text-xs font-medium px-2 py-0.5 rounded-md ${
+                                                            sermon.isPublished
+                                                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                                                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                                                        }`}>
+                                                            {sermon.isPublished ? 'Published' : 'Draft'}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-5 py-3.5">
+                                                        <div className="flex items-center justify-end gap-1.5">
+                                                            <button
+                                                                title="Edit"
+                                                                onClick={() => startEditSermon(sermon)}
+                                                                className="p-1.5 text-indigo-600 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 rounded-lg"
+                                                            >
+                                                                <Pencil className="w-4 h-4" />
+                                                            </button>
+                                                            <button
+                                                                title="Delete"
+                                                                onClick={() => deleteSermon(sermon._id)}
+                                                                className="p-1.5 text-red-600 hover:bg-red-50 dark:hover:bg-red-950/50 rounded-lg"
+                                                            >
+                                                                <Trash2 className="w-4 h-4" />
+                                                            </button>
+                                                        </div>
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Donations Tab */}
+                        {activeTab === 'donations' && (() => {
+                            const totalAmount = donations.reduce((sum, d) => sum + Number(d.amount || 0), 0);
+                            const currency = donations[0]?.currency || 'ETB';
+                            return (
+                                <div className="space-y-6">
+                                    <div>
+                                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Donations & Offerings</h3>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">Tithes, offerings and gifts submitted through the public giving page.</p>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                        <div className="p-6 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+                                            <div>
+                                                <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Total Received</p>
+                                                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{formatMoney(totalAmount, currency)}</h3>
+                                            </div>
+                                            <div className="w-10 h-10 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                                <HandCoins className="w-5 h-5" />
+                                            </div>
+                                        </div>
+                                        <div className="p-6 rounded-xl bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 shadow-sm flex items-center justify-between">
+                                            <div>
+                                                <p className="text-xs font-medium text-gray-500 dark:text-gray-400">Number of Gifts</p>
+                                                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mt-1">{donations.length}</h3>
+                                            </div>
+                                            <div className="w-10 h-10 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                                <TrendingUp className="w-5 h-5" />
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="rounded-xl border border-gray-200 dark:border-zinc-800 overflow-x-auto bg-white dark:bg-zinc-900">
+                                        <table className="w-full text-left text-sm">
+                                            <thead className="bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 text-xs text-gray-500 dark:text-gray-400">
+                                                <tr>
+                                                    <th className="px-5 py-3">Date</th>
+                                                    <th className="px-5 py-3">Donor</th>
+                                                    <th className="px-5 py-3">Purpose</th>
+                                                    <th className="px-5 py-3">Method</th>
+                                                    <th className="px-5 py-3">Amount</th>
+                                                    <th className="px-5 py-3">Status</th>
+                                                    <th className="px-5 py-3">Receipt</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
+                                                {donationsLoading ? (
+                                                    <tr><td colSpan="7" className="px-5 py-8 text-center text-gray-500 text-sm">Loading donations...</td></tr>
+                                                ) : donations.length === 0 ? (
+                                                    <tr><td colSpan="7" className="px-5 py-8 text-center text-gray-500 text-sm">No donations yet.</td></tr>
+                                                ) : donations.map((txn) => (
+                                                    <tr key={txn._id} className="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                                        <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                                                            {txn.createdAt ? new Date(txn.createdAt).toLocaleDateString() : '—'}
+                                                        </td>
+                                                        <td className="px-5 py-3.5 text-gray-900 dark:text-white">
+                                                            <div className="font-medium">
+                                                                {[txn.firstName, txn.lastName].filter(Boolean).join(' ') || txn.user?.firstName || 'Anonymous'}
+                                                            </div>
+                                                            <div className="text-xs text-gray-500 dark:text-gray-400">{txn.email || txn.user?.email || '—'}</div>
+                                                        </td>
+                                                        <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">{PURPOSE_LABELS[txn.purpose] || txn.purpose}</td>
+                                                        <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">{(txn.paymentMethod || '—').replace(/_/g, ' ')}</td>
+                                                        <td className="px-5 py-3.5 font-medium text-gray-900 dark:text-white">{formatMoney(txn.amount, txn.currency)}</td>
+                                                        <td className="px-5 py-3.5">
+                                                            <span className={`text-xs font-medium px-2 py-0.5 rounded-md ${
+                                                                txn.status === 'completed'
+                                                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                                                    : txn.status === 'failed'
+                                                                        ? 'bg-red-50 text-red-700 dark:bg-red-950/50 dark:text-red-300'
+                                                                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                                                            }`}>
+                                                                {txn.status || 'pending'}
+                                                            </span>
+                                                        </td>
+                                                        <td className="px-5 py-3.5">
+                                                            {txn.receiptImage ? (
+                                                                <button
+                                                                    type="button"
+                                                                    title="View receipt"
+                                                                    onClick={() => setReceiptPreview(txn.receiptImage)}
+                                                                    className="block"
+                                                                >
+                                                                    <img
+                                                                        src={txn.receiptImage}
+                                                                        alt="Receipt"
+                                                                        className="w-12 h-12 object-cover rounded-lg border border-gray-200 dark:border-zinc-700 hover:opacity-80 transition-opacity"
+                                                                    />
+                                                                </button>
+                                                            ) : (
+                                                                <span className="text-gray-400 dark:text-gray-500 text-xs">—</span>
+                                                            )}
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            );
+                        })()}
+
+                        {activeTab !== 'overview' && activeTab !== 'posts' && activeTab !== 'events' && activeTab !== 'sermons' && activeTab !== 'testimonies' && activeTab !== 'contacts' && activeTab !== 'members' && activeTab !== 'donations' && (
                             <div className="py-16 text-center bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 space-y-2">
                                 <Settings className="w-8 h-8 text-gray-400 mx-auto" />
                                 <h3 className="text-base font-semibold text-gray-900 dark:text-white">Settings</h3>
@@ -1197,6 +1921,30 @@ const Dashboard = () => {
                                 </button>
                             </div>
                         </div>
+                    </div>
+                </div>
+            )}
+
+            {/* Receipt Preview Modal */}
+            {receiptPreview && (
+                <div
+                    className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4"
+                    onClick={() => setReceiptPreview(null)}
+                >
+                    <div
+                        className="relative max-w-3xl w-full max-h-[90vh] bg-white dark:bg-zinc-900 border border-gray-200 dark:border-zinc-800 rounded-xl p-3 shadow-xl"
+                        onClick={(e) => e.stopPropagation()}
+                    >
+                        <div className="flex items-center justify-between pb-3 mb-2 border-b border-gray-200 dark:border-zinc-800">
+                            <h3 className="text-sm font-semibold text-gray-900 dark:text-white">Payment Receipt</h3>
+                            <button
+                                onClick={() => setReceiptPreview(null)}
+                                className="p-1.5 text-gray-500 hover:bg-gray-100 dark:hover:bg-zinc-800 rounded-lg"
+                            >
+                                <XIcon className="w-4 h-4" />
+                            </button>
+                        </div>
+                        <img src={receiptPreview} alt="Payment receipt" className="w-full max-h-[75vh] object-contain rounded-lg" />
                     </div>
                 </div>
             )}

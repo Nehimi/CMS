@@ -2,10 +2,15 @@ import mongoose from 'mongoose';
 
 const commentSchema = new mongoose.Schema(
     {
+        // A comment belongs to either a post or a testimony.
         post: {
             type: mongoose.Schema.ObjectId,
             ref: 'Post',
-            required: true,
+            index: true,
+        },
+        testimony: {
+            type: mongoose.Schema.ObjectId,
+            ref: 'Testimony',
             index: true,
         },
         // Set when the commenter is signed in. Guests leave this empty.
@@ -25,18 +30,22 @@ const commentSchema = new mongoose.Schema(
             trim: true,
             maxlength: [1000, 'Comment cannot be more than 1000 characters'],
         },
-        likes: {
-            type: Number,
-            default: 0,
-        },
+        // One entry per user who liked the comment (per-user tracking).
+        likedBy: [
+            {
+                type: mongoose.Schema.ObjectId,
+                ref: 'User',
+            },
+        ],
     },
     {
         timestamps: true,
     }
 );
 
-// Newest first, scoped per post
+// Newest first, scoped per post / per testimony
 commentSchema.index({ post: 1, createdAt: -1 });
+commentSchema.index({ testimony: 1, createdAt: -1 });
 
 const Comment = mongoose.model('Comment', commentSchema);
 

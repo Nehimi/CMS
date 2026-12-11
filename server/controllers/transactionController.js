@@ -14,7 +14,8 @@ export const recordTransaction = async (req, res) => {
             firstName,
             lastName,
             paymentMethod,
-            transactionId
+            transactionId,
+            receiptImage
         } = req.body;
 
         let userId = null;
@@ -34,6 +35,7 @@ export const recordTransaction = async (req, res) => {
             purpose: purpose || 'offering',
             paymentMethod: paymentMethod || 'card',
             transactionId,
+            receiptImage,
             status: 'completed' // In real payment flow, this would come from a gateway webhook
         });
 

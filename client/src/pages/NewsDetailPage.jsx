@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Clock, Send, ThumbsUp, User } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Clock, Send, ThumbsUp, User, Pencil, Trash2 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { API_BASE_URL } from '../config'
@@ -67,16 +67,22 @@ const NewsDetailPage = () => {
   const [commentName, setCommentName] = useState('')
   const [submitting, setSubmitting] = useState(false)
   const [commentError, setCommentError] = useState('')
+  const [editingId, setEditingId] = useState(null)
+  const [editText, setEditText] = useState('')
+  const [busyId, setBusyId] = useState(null)
 
   const loadComments = useCallback(async () => {
     try {
-      const res = await fetch(`${API_BASE_URL}/api/posts/${id}/comments`)
+      const token = getToken()
+      const res = await fetch(`${API_BASE_URL}/api/posts/${id}/comments`, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      })
       const data = await res.json()
       if (data.success) setComments(data.data)
     } catch {
       // Keep whatever comments are already on screen
     }
-  }, [id])
+  }, [id, getToken])
 
   useEffect(() => {
     let isMounted = true
@@ -144,6 +150,84 @@ const NewsDetailPage = () => {
       setCommentError('ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ።')
     } finally {
       setSubmitting(false)
+    }
+  }
+
+  const handleToggleLike = async (comment) => {
+    const token = getToken()
+    if (!token) return
+
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${id}/comments/${comment._id}/like`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const data = await res.json()
+      if (res.ok && data.success) {
+        setComments((prev) => prev.map((c) => (c._id === comment._id ? { ...c, ...data.data } : c)))
+      }
+    } catch {
+      // Ignore transient errors, keep previous state
+    }
+  }
+
+  const handleStartEdit = (comment) => {
+    setEditingId(comment._id)
+    setEditText(comment.text)
+  }
+
+  const handleCancelEdit = () => {
+    setEditingId(null)
+    setEditText('')
+  }
+
+  const handleSaveEdit = async (commentId) => {
+    if (!editText.trim()) return
+    const token = getToken()
+    if (!token) return
+
+    setBusyId(commentId)
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${id}/comments/${commentId}`, {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ text: editText }),
+      })
+      const data = await res.json()
+      if (res.ok && data.success) {
+        setComments((prev) => prev.map((c) => (c._id === commentId ? { ...c, ...data.data } : c)))
+        setEditingId(null)
+        setEditText('')
+      }
+    } catch {
+      // Ignore transient errors
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  const handleDelete = async (commentId) => {
+    const token = getToken()
+    if (!token) return
+    if (!window.confirm('ይህን አስተያየት ማጥፋት ይፈልጋሉ?')) return
+
+    setBusyId(commentId)
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/posts/${id}/comments/${commentId}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      })
+      const data = await res.json()
+      if (res.ok && data.success) {
+        setComments((prev) => prev.filter((c) => c._id !== commentId))
+      }
+    } catch {
+      // Ignore transient errors
+    } finally {
+      setBusyId(null)
     }
   }
 
@@ -255,23 +339,84 @@ const NewsDetailPage = () => {
             </p>
           ) : (
             <div className="divide-y divide-[var(--border-subtle)]">
-              {comments.map((comment) => (
-                <div key={comment._id} className="py-4 flex gap-3">
-                  <div className="w-8 h-8 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
-                    <User className="w-4 h-4 text-[var(--text-secondary)]" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2 text-xs mb-1">
-                      <span className="font-semibold text-[var(--text-primary)]">{comment.name}</span>
-                      <span className="text-[var(--text-secondary)]">{timeAgo(comment.createdAt)}</span>
+              {comments.map((comment) => {
+                const isEditing = editingId === comment._id
+                const isBusy = busyId === comment._id
+                return (
+                  <div key={comment._id} className="py-4 flex gap-3">
+                    <div className="w-8 h-8 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] flex items-center justify-center shrink-0">
+                      <User className="w-4 h-4 text-[var(--text-secondary)]" />
                     </div>
-                    <p className="text-sm text-[var(--text-secondary)] mb-1.5 whitespace-pre-line">{comment.text}</p>
-                    <button className="text-xs text-[var(--text-secondary)] hover:text-[var(--accent-primary)] inline-flex items-center gap-1">
-                      <ThumbsUp className="w-3 h-3" /> ወደድኩ
-                    </button>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 text-xs mb-1">
+                        <span className="font-semibold text-[var(--text-primary)]">{comment.name}</span>
+                        <span className="text-[var(--text-secondary)]">{timeAgo(comment.createdAt)}</span>
+                        {comment.canEdit && !isEditing && (
+                          <span className="ml-auto flex items-center gap-3">
+                            <button
+                              type="button"
+                              onClick={() => handleStartEdit(comment)}
+                              className="text-[var(--text-secondary)] hover:text-[var(--accent-primary)] inline-flex items-center gap-1"
+                            >
+                              <Pencil className="w-3 h-3" /> አስተካክል
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDelete(comment._id)}
+                              disabled={isBusy}
+                              className="text-[var(--text-secondary)] hover:text-rose-500 inline-flex items-center gap-1 disabled:opacity-50"
+                            >
+                              <Trash2 className="w-3 h-3" /> ሰርዝ
+                            </button>
+                          </span>
+                        )}
+                      </div>
+
+                      {isEditing ? (
+                        <div className="space-y-2">
+                          <textarea
+                            value={editText}
+                            onChange={(e) => setEditText(e.target.value)}
+                            rows={3}
+                            className="w-full p-3 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)] resize-none"
+                          />
+                          <div className="flex justify-end gap-2">
+                            <button
+                              type="button"
+                              onClick={handleCancelEdit}
+                              className="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                            >
+                              ተወው
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleSaveEdit(comment._id)}
+                              disabled={isBusy || !editText.trim()}
+                              className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                              {isBusy ? 'በማስቀመጥ ላይ...' : 'አስቀምጥ'}
+                            </button>
+                          </div>
+                        </div>
+                      ) : (
+                        <>
+                          <p className="text-sm text-[var(--text-secondary)] mb-1.5 whitespace-pre-line">{comment.text}</p>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleLike(comment)}
+                            disabled={!user}
+                            title={!user ? 'ለመውደድ መግባት ያስፈልጋል' : ''}
+                            className={`text-xs inline-flex items-center gap-1 disabled:cursor-not-allowed ${comment.likedByMe ? 'text-[var(--accent-primary)]' : 'text-[var(--text-secondary)] hover:text-[var(--accent-primary)]'}`}
+                          >
+                            <ThumbsUp className={`w-3 h-3 ${comment.likedByMe ? 'fill-current' : ''}`} />
+                            ወደድኩ{comment.likeCount > 0 ? ` (${comment.likeCount})` : ''}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                )
+              })}
             </div>
           )}
         </section>

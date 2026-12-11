@@ -8,6 +8,7 @@ import {
     getAllAdminTestimonies,
     deleteTestimony
 } from '../controllers/testimonyController.js';
+import { getTestimonyComments, createTestimonyComment } from '../controllers/commentController.js';
 
 const router = express.Router();
 
@@ -19,6 +20,8 @@ router.get('/admin/all', protect, hasAdminAccess, getAllAdminTestimonies);
 
 // Public routes
 router.get('/', getTestimonies);
+router.get('/:id/comments', optionalAuth, getTestimonyComments);
+router.post('/:id/comments', optionalAuth, createTestimonyComment);
 router.get('/:id', getTestimony);
 
 // Protected routes (Temporarily public for testing)

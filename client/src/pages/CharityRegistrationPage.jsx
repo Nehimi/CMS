@@ -3,6 +3,7 @@ import { Heart, Target, Award, CheckCircle2, Send } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { API_BASE_URL } from '../config'
 
 const CharityRegistrationPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -14,14 +15,32 @@ const CharityRegistrationPage = () => {
     message: ''
   })
   const [isSubmitted, setIsSubmitted] = useState(false)
+  const [isSubmitting, setIsSubmitting] = useState(false)
   const navigate = useNavigate()
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setIsSubmitted(true)
-    setTimeout(() => {
-      navigate('/charity')
-    }, 3000)
+    setIsSubmitting(true)
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/charity`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      })
+      const result = await res.json()
+      if (result.success) {
+        setIsSubmitted(true)
+        setTimeout(() => {
+          navigate('/charity')
+        }, 3000)
+      } else {
+        alert(result.message || 'ምዝገባውን መላክ አልተቻለም')
+      }
+    } catch (err) {
+      alert('ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ።')
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   const benefits = [
@@ -135,9 +154,10 @@ const CharityRegistrationPage = () => {
 
                 <button
                   type="submit"
-                  className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2"
+                  disabled={isSubmitting}
+                  className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                 >
-                  <Send className="w-4 h-4" /> ይመዝገቡ
+                  <Send className="w-4 h-4" /> {isSubmitting ? 'በመላክ ላይ...' : 'ይመዝገቡ'}
                 </button>
               </form>
             )}

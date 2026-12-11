@@ -3,90 +3,108 @@ import { useParams, useNavigate, Link } from 'react-router-dom'
 import { Play, Share2, Download, Heart, ChevronLeft, Calendar, Clock, FileText, ArrowRight, Eye } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { API_BASE_URL } from '../config'
+
+function formatDate(value) {
+  if (!value) return ''
+  return new Date(value).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short', day: 'numeric',
+  })
+}
+
+function formatViews(value) {
+  const n = Number(value) || 0
+  if (n < 1000) return String(n)
+  return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`
+}
+
+function mapSermon(sermon) {
+  return {
+    id: sermon._id,
+    title: sermon.title,
+    preacher: sermon.preacher,
+    date: formatDate(sermon.date),
+    category: sermon.category,
+    image: sermon.image,
+    duration: sermon.duration,
+    videoUrl: sermon.videoUrl,
+    views: formatViews(sermon.views),
+    desc: sermon.description,
+    notes: sermon.notes || [],
+  }
+}
 
 const SermonPlayPage = () => {
   const { id } = useParams()
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [liked, setLiked] = useState(false)
-
-  const sermons = [
-    {
-      id: 1,
-      title: "የማይታለፍ አጥር",
-      preacher: "ነቢይ ዮናታን አክሊሉ",
-      date: "Mar 10, 2026",
-      category: "የእሁድ ፕሮግራም",
-      image: "https://i.imgur.com/1biXeTs.jpeg",
-      duration: "45:20",
-      videoUrl: "https://www.youtube.com/embed/S_7n_T0_KAg",
-      views: "3.2k",
-      desc: "በዚህ ድንቅ ትምህርት ነቢይ ዮናታን በህይወታችን ዙሪያ እግዚአብሔር ስለሚያቆመው የማይታለፍ አጥር እና ጥበቃ በዝርዝር ያስተምረናል። ይህ ትምህርት ማንነታችን በአለም ሳይሆን በእግዚአብሔር ቃል ላይ የተመሰረተ መሆኑን ያስገነዝበናል።",
-      notes: [
-        "የማይታለፍ አጥር ምንነት እና አስፈላጊነት",
-        "የእግዚአብሔር ጥበቃ በህይወታችን ውስጥ ያለው ሚና",
-        "በአጥሩ ውስጥ የመኖር በረከቶች እና ፀጋ"
-      ]
-    },
-    {
-      id: 2,
-      title: "ወርቃማው በር",
-      preacher: "መምህር በጋሻው ደሳለኝ",
-      date: "Mar 05, 2026",
-      category: "የእሁድ ፕሮግራም",
-      image: "https://i.imgur.com/1biXeTs.jpeg",
-      duration: "38:15",
-      videoUrl: "https://www.youtube.com/embed/o_76wH_eNnE",
-      views: "2.1k",
-      desc: "መምህር በጋሻው ስለ መንፈሳዊ ህይወት እድገት እና እግዚአብሔር ስለሚያዘጋጅልን ወርቃማ በሮች ጥልቅ የሆነ ትምህርት ይሰጡናል።",
-      notes: [
-        "ወርቃማው በር ምንድነው?",
-        "በሩን ለመክፈት የሚያስፈልጉ ቅድመ ሁኔታዎች",
-        "የእግዚአብሔር ፈቃድ እና በሮቻችን"
-      ]
-    },
-    {
-      id: 3,
-      title: "እግዚአብሔር ይረዳሃል",
-      preacher: "ነቢይ ዮናታን አክሊሉ",
-      date: "Feb 28, 2026",
-      category: "የእሁድ ፕሮግራም",
-      image: "https://i.imgur.com/1biXeTs.jpeg",
-      duration: "52:40",
-      videoUrl: "https://www.youtube.com/embed/Wc-T_lD_KAg",
-      views: "4.5k",
-      desc: "በማንኛውም ሁኔታ ውስጥ ስንሆን የእግዚአብሔር እርዳታ እንዴት እንደሚደርስልን የሚያሳስብ ተስፋ ሰጪ ትምህርት።",
-      notes: [
-        "የእግዚአብሔር እርዳታ ምንጭ",
-        "በትዕግስት መጠበቅ",
-        "የእርዳታው ውጤት"
-      ]
-    },
-    {
-      id: 4,
-      title: "እግዚአብሔር ታላቅ ነው",
-      preacher: "መምህር በጋሻው ደሳለኝ",
-      date: "Feb 20, 2026",
-      category: "የእሁድ ፕሮግራም",
-      image: "https://i.imgur.com/1biXeTs.jpeg",
-      duration: "29:10",
-      videoUrl: "https://www.youtube.com/embed/y8V_5nL_L0",
-      views: "1.8k",
-      desc: "የእግዚአብሔርን ታላቅነት እና በህይወታችን የሚያደርገውን ድንቅ ስራ የሚያሳይ ልብ የሚነካ ትምህርት።",
-      notes: [
-        "የእግዚአብሔር ታላቅነት መገለጫዎች",
-        "በታሪክ ውስጥ ያደረጋቸው ድንቆች",
-        "የኛ ድርሻ እና ምስጋና"
-      ]
-    }
-  ]
-
-  const sermon = sermons.find(s => s.id === parseInt(id)) || sermons[0]
-  const relatedSermons = sermons.filter(s => s.id !== sermon.id).slice(0, 3)
+  const [sermon, setSermon] = useState(null)
+  const [relatedSermons, setRelatedSermons] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [notFound, setNotFound] = useState(false)
 
   useEffect(() => {
+    let isMounted = true
+
+    const loadSermon = async () => {
+      setLoading(true)
+      setNotFound(false)
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/sermons/${id}`)
+        const data = await res.json()
+        if (!isMounted) return
+        if (!data.success) {
+          setNotFound(true)
+          return
+        }
+        setSermon(mapSermon(data.data))
+
+        const listRes = await fetch(`${API_BASE_URL}/api/sermons`)
+        const listData = await listRes.json()
+        if (isMounted && listData.success) {
+          setRelatedSermons(
+            listData.data.filter((item) => item._id !== id).slice(0, 3).map(mapSermon)
+          )
+        }
+      } catch {
+        if (isMounted) setNotFound(true)
+      } finally {
+        if (isMounted) setLoading(false)
+      }
+    }
+
+    loadSermon()
     window.scrollTo(0, 0)
+    return () => { isMounted = false }
   }, [id])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white">
+        <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+        <main className="pt-24 pb-16 text-center text-sm text-gray-500 dark:text-gray-400">
+          በመጫን ላይ...
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  if (notFound || !sermon) {
+    return (
+      <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white">
+        <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+        <main className="pt-24 pb-16 text-center space-y-4">
+          <p className="text-sm text-gray-500 dark:text-gray-400">ይህ ስብከት አልተገኘም።</p>
+          <Link to="/sermons" className="inline-flex items-center gap-2 text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">
+            <ChevronLeft className="w-4 h-4" /> ወደ ስብከቶች ተመለስ
+          </Link>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white transition-colors">
@@ -107,14 +125,20 @@ const SermonPlayPage = () => {
             {/* Main Video Area */}
             <div className="lg:col-span-8 space-y-6">
               <div className="aspect-video rounded-xl overflow-hidden bg-black border border-gray-200 dark:border-zinc-800 shadow-sm">
-                <iframe
-                  className="w-full h-full"
-                  src={sermon.videoUrl}
-                  title={sermon.title}
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
+                {sermon.videoUrl ? (
+                  <iframe
+                    className="w-full h-full"
+                    src={sermon.videoUrl}
+                    title={sermon.title}
+                    frameBorder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-sm text-gray-400">
+                    ቪዲዮ አልተገኘም።
+                  </div>
+                )}
               </div>
 
               <div className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-6">
@@ -159,21 +183,23 @@ const SermonPlayPage = () => {
                     <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{sermon.desc}</p>
                   </div>
 
-                  <div>
-                    <div className="flex items-center justify-between mb-3">
-                      <h2 className="text-base font-semibold text-gray-900 dark:text-white flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> የስብከት ነጥቦች
-                      </h2>
+                  {sermon.notes.length > 0 && (
+                    <div>
+                      <div className="flex items-center justify-between mb-3">
+                        <h2 className="text-base font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+                          <FileText className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> የስብከት ነጥቦች
+                        </h2>
+                      </div>
+                      <ul className="space-y-2">
+                        {sermon.notes.map((note, i) => (
+                          <li key={i} className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-800 text-sm text-gray-700 dark:text-gray-300">
+                            <span className="font-semibold text-indigo-600 dark:text-indigo-400">{i + 1}.</span>
+                            <span>{note}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
-                    <ul className="space-y-2">
-                      {sermon.notes.map((note, i) => (
-                        <li key={i} className="flex items-start gap-3 p-3 rounded-lg bg-gray-50 dark:bg-zinc-950 border border-gray-100 dark:border-zinc-800 text-sm text-gray-700 dark:text-gray-300">
-                          <span className="font-semibold text-indigo-600 dark:text-indigo-400">{i + 1}.</span>
-                          <span>{note}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  )}
                 </div>
               </div>
 

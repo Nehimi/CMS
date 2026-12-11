@@ -1,20 +1,64 @@
-import React, { useState, useRef } from 'react'
+import React, { useState, useRef, useEffect } from 'react'
 import { Copy, Check, Banknote, Upload, Send, X } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { useAuth } from '../context/AuthContext'
+import { API_BASE_URL } from '../config'
+
+const PURPOSE_MAP = {
+  'አስራት እና መባ': 'tithe',
+  'የህንፃ ግንባታ': 'special_project',
+  'የድሆች መርጃ': 'offering',
+  'የሚሲዮን ስራ': 'other'
+}
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024 // 5MB original file limit
+
+// Read a picked image file, downscale it and return a compact data URL
+// so the stored receipt stays small.
+function readImageAsDataUrl(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      const img = new Image()
+      img.onload = () => {
+        const maxWidth = 1200
+        const scale = Math.min(1, maxWidth / img.width)
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        const ctx = canvas.getContext('2d')
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', 0.8))
+      }
+      img.onerror = () => reject(new Error('invalid-image'))
+      img.src = reader.result
+    }
+    reader.onerror = () => reject(new Error('read-failed'))
+    reader.readAsDataURL(file)
+  })
+}
 
 const OfferingsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [selectedPurpose, setSelectedPurpose] = useState('አስራት እና መባ')
 
+  const { user, getToken } = useAuth()
+
   const [screenshot, setScreenshot] = useState(null)
   const [previewUrl, setPreviewUrl] = useState(null)
+  const [imageError, setImageError] = useState('')
   const [formAmount, setFormAmount] = useState('')
+  const [email, setEmail] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
 
   const fileInputRef = useRef(null)
+
+  useEffect(() => {
+    if (user?.email) setEmail((prev) => prev || user.email)
+  }, [user])
 
   const accounts = {
     'አስራት እና መባ': '10002zzzzzzzz',
@@ -38,25 +82,70 @@ const OfferingsPage = () => {
 
   const handleFileChange = (e) => {
     const file = e.target.files[0]
-    if (file) {
-      setScreenshot(file)
-      setPreviewUrl(URL.createObjectURL(file))
+    if (!file) return
+    if (file.size > MAX_IMAGE_BYTES) {
+      setImageError('ፎቶው በጣም ትልቅ ነው። እባክዎ ከ5MB ያነሰ ፎቶ ይምረጡ።')
+      return
     }
+    setImageError('')
+    setScreenshot(file)
+    setPreviewUrl(URL.createObjectURL(file))
   }
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault()
     setIsSubmitting(true)
-    setTimeout(() => {
+
+    // Turn the picked receipt into a compact data URL the admin can view later.
+    let receiptImage
+    if (screenshot) {
+      try {
+        receiptImage = await readImageAsDataUrl(screenshot)
+      } catch (err) {
+        setImageError('ፎቶውን ማንበብ አልተቻለም። እባክዎ እንደገና ይሞክሩ።')
+        setIsSubmitting(false)
+        return
+      }
+    }
+
+    try {
+      const token = getToken()
+      const res = await fetch(`${API_BASE_URL}/api/transactions`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(token && { Authorization: `Bearer ${token}` })
+        },
+        body: JSON.stringify({
+          amount: Number(formAmount),
+          currency: 'ETB',
+          purpose: PURPOSE_MAP[selectedPurpose] || 'offering',
+          email,
+          firstName: user?.firstName,
+          lastName: user?.lastName,
+          paymentMethod: 'bank_transfer',
+          receiptImage
+        })
+      })
+      const result = await res.json()
+      if (result.success) {
+        setIsSubmitted(true)
+        setTimeout(() => {
+          setIsSubmitted(false)
+          setScreenshot(null)
+          setPreviewUrl(null)
+          setImageError('')
+          setFormAmount('')
+          if (fileInputRef.current) fileInputRef.current.value = ''
+        }, 5000)
+      } else {
+        alert(result.message || 'ማረጋገጫውን መላክ አልተቻለም')
+      }
+    } catch (err) {
+      alert('ችግር አጋጥሟል። እባክዎ እንደገና ይሞክሩ።')
+    } finally {
       setIsSubmitting(false)
-      setIsSubmitted(true)
-      setTimeout(() => {
-        setIsSubmitted(false)
-        setScreenshot(null)
-        setPreviewUrl(null)
-        setFormAmount('')
-      }, 5000)
-    }, 1500)
+    }
   }
 
   return (
@@ -122,9 +211,23 @@ const OfferingsPage = () => {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-[var(--text-secondary)] mb-1.5">የገንዘብ መጠን (አማራጭ)</label>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1.5">ኢሜይል (ለደረሰኝ)</label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="example@mail.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-primary)] border border-[var(--border-subtle)] text-sm outline-none focus:border-[var(--accent-primary)]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1.5">የገንዘብ መጠን (ETB)</label>
                   <input
                     type="number"
+                    required
+                    min="1"
                     placeholder="0.00 ETB"
                     value={formAmount}
                     onChange={(e) => setFormAmount(e.target.value)}
@@ -161,6 +264,7 @@ const OfferingsPage = () => {
                       </>
                     )}
                   </div>
+                  {imageError && <p className="text-xs text-rose-500 mt-1.5">{imageError}</p>}
                 </div>
 
                 <button
