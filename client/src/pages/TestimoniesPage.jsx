@@ -129,7 +129,7 @@ const TestimoniesPage = () => {
 
         <section className="max-w-4xl mx-auto px-6 py-12">
           <div className="grid lg:grid-cols-[1.6fr_1fr] gap-12 items-start">
-            <div>
+            <div className="min-w-0">
               {loading ? (
                 <div className="py-12 text-sm text-[var(--text-secondary)]">ምስክርነቶችን በመጫን ላይ...</div>
               ) : error ? (
@@ -147,12 +147,12 @@ const TestimoniesPage = () => {
                       </div>
 
                       <Link to={`/testimonies/${story._id || story.id}`}>
-                        <h2 className="text-lg md:text-xl font-bold mb-1.5 hover:text-[var(--accent-primary)] transition-colors">
+                        <h2 className="text-lg md:text-xl font-bold mb-1.5 break-words hover:text-[var(--accent-primary)] transition-colors">
                           {story.title}
                         </h2>
                       </Link>
 
-                      <p className="text-[var(--text-secondary)] text-sm leading-relaxed line-clamp-3 mb-3">
+                      <p className="text-[var(--text-secondary)] text-sm leading-relaxed line-clamp-3 break-words mb-3">
                         "{story.content}"
                       </p>
 

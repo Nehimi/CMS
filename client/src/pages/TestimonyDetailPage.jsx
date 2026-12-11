@@ -6,8 +6,6 @@ import Footer from '../components/Footer'
 import { useAuth } from '../context/AuthContext'
 import { API_BASE_URL } from '../config'
 
-const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&q=80&w=1200'
-
 const readingTime = (text) => {
   const words = (text || '').trim().split(/\s+/).filter(Boolean).length
   return `${Math.max(1, Math.ceil(words / 200))} ደቂቃ`
@@ -24,12 +22,6 @@ const timeAgo = (dateStr) => {
   if (days === 1) return 'ትናንት'
   if (days < 7) return `ከ ${days} ቀን በፊት`
   return new Date(dateStr).toLocaleDateString('am-ET')
-}
-
-const authorName = (story) => {
-  if (!story) return 'ምስክር'
-  if (story.isAnonymous) return 'የተከበረ ምስክር'
-  return [story.author?.firstName, story.author?.lastName].filter(Boolean).join(' ') || 'ምስክር'
 }
 
 const TestimonyDetailPage = () => {
@@ -111,9 +103,6 @@ const TestimonyDetailPage = () => {
     }
   }
 
-  const firstLine = story ? (story.content || '').trim().split('\n')[0] : ''
-  const quote = firstLine.length > 160 ? `${firstLine.slice(0, 157)}…` : firstLine
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white transition-colors">
@@ -162,10 +151,6 @@ const TestimonyDetailPage = () => {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-8 space-y-6">
               <article className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 overflow-hidden shadow-sm">
-                <div className="aspect-video bg-gray-100 dark:bg-zinc-800 overflow-hidden">
-                  <img src={story.author?.profileImageUrl || FALLBACK_IMAGE} alt={story.title} className="w-full h-full object-cover" />
-                </div>
-
                 <div className="p-6 sm:p-8 space-y-6">
                   <div className="flex flex-wrap items-center gap-3 text-xs">
                     <span className="px-2.5 py-1 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 font-medium">
@@ -182,25 +167,6 @@ const TestimonyDetailPage = () => {
                   <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white leading-snug">
                     {story.title}
                   </h1>
-
-                  <div className="flex items-center gap-3 pb-6 border-b border-gray-100 dark:border-zinc-800">
-                    <img
-                      src={story.author?.profileImageUrl || FALLBACK_IMAGE}
-                      alt={authorName(story)}
-                      className="w-10 h-10 rounded-full object-cover"
-                    />
-                    <div>
-                      <p className="text-sm font-semibold text-gray-900 dark:text-white">{authorName(story)}</p>
-                      <p className="text-xs text-gray-500 dark:text-gray-400">ምስክር</p>
-                    </div>
-                  </div>
-
-                  {quote && (
-                    <blockquote className="p-5 rounded-lg bg-gray-50 dark:bg-zinc-950 border-l-4 border-indigo-600 text-gray-800 dark:text-gray-200 font-medium flex gap-3">
-                      <Quote className="w-5 h-5 text-indigo-600 shrink-0 mt-0.5" />
-                      <span>"{quote}"</span>
-                    </blockquote>
-                  )}
 
                   <div className="text-base leading-relaxed text-gray-700 dark:text-gray-300 whitespace-pre-line">
                     {story.content}
@@ -291,11 +257,13 @@ const TestimonyDetailPage = () => {
                   <div className="space-y-4">
                     {others.map((t) => (
                       <Link key={t._id} to={`/testimonies/${t._id}`} className="flex gap-3 items-start group">
-                        <img
-                          src={t.author?.profileImageUrl || FALLBACK_IMAGE}
-                          alt=""
-                          className="w-16 h-16 rounded-lg object-cover shrink-0"
-                        />
+                        <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center shrink-0 overflow-hidden">
+                          {t.author?.profileImageUrl ? (
+                            <img src={t.author.profileImageUrl} alt="" className="w-full h-full object-cover" />
+                          ) : (
+                            <Quote className="w-6 h-6 text-white/70" />
+                          )}
+                        </div>
                         <div>
                           <span className="text-xs text-indigo-600 dark:text-indigo-400 font-medium">
                             {t.tags?.[0] || 'ምስክርነት'}
