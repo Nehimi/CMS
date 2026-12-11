@@ -18,6 +18,49 @@ function formatViews(value) {
   return `${(n / 1000).toFixed(1).replace(/\.0$/, '')}k`
 }
 
+// Extract the YouTube video id from any common link shape.
+function youtubeId(url) {
+  if (!url) return ''
+  try {
+    const parsed = new URL(String(url).trim())
+    const host = parsed.hostname.replace(/^www\./, '')
+    if (host === 'youtu.be') return parsed.pathname.split('/').filter(Boolean)[0] || ''
+    if (host.endsWith('youtube.com')) {
+      if (parsed.pathname === '/watch') return parsed.searchParams.get('v') || ''
+      if (parsed.pathname.startsWith('/embed/')) return parsed.pathname.split('/')[2] || ''
+      if (parsed.pathname.startsWith('/shorts/')) return parsed.pathname.split('/')[2] || ''
+    }
+  } catch {
+    return ''
+  }
+  return ''
+}
+
+// Turn normal share links (watch/shorts/youtu.be) into an embeddable URL.
+function toEmbedUrl(url) {
+  if (!url) return ''
+  const value = String(url).trim()
+  const id = youtubeId(value)
+  if (id) return `https://www.youtube.com/embed/${id}`
+  try {
+    const parsed = new URL(value)
+    const host = parsed.hostname.replace(/^www\./, '')
+    if (host.endsWith('vimeo.com')) {
+      const vid = parsed.pathname.split('/').filter(Boolean)[0]
+      if (/^\d+$/.test(vid)) return `https://player.vimeo.com/video/${vid}`
+    }
+  } catch {
+    return value
+  }
+  return value
+}
+
+// YouTube thumbnail as a fallback when a sermon has no image of its own.
+function youtubeThumb(url) {
+  const id = youtubeId(url)
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : ''
+}
+
 function mapSermon(sermon) {
   return {
     id: sermon._id,
@@ -25,7 +68,7 @@ function mapSermon(sermon) {
     preacher: sermon.preacher,
     date: formatDate(sermon.date),
     category: sermon.category,
-    image: sermon.image,
+    image: sermon.image || youtubeThumb(sermon.videoUrl),
     duration: sermon.duration,
     videoUrl: sermon.videoUrl,
     views: formatViews(sermon.views),
@@ -128,7 +171,7 @@ const SermonPlayPage = () => {
                 {sermon.videoUrl ? (
                   <iframe
                     className="w-full h-full"
-                    src={sermon.videoUrl}
+                    src={toEmbedUrl(sermon.videoUrl)}
                     title={sermon.title}
                     frameBorder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -224,11 +267,17 @@ const SermonPlayPage = () => {
             {/* Sidebar */}
             <div className="lg:col-span-4 space-y-6">
               <div className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-6 text-center">
-                <img
-                  src={sermon.image}
-                  alt={sermon.preacher}
-                  className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border border-gray-200 dark:border-zinc-700"
-                />
+                {sermon.image ? (
+                  <img
+                    src={sermon.image}
+                    alt={sermon.preacher}
+                    className="w-20 h-20 rounded-full object-cover mx-auto mb-3 border border-gray-200 dark:border-zinc-700"
+                  />
+                ) : (
+                  <div className="w-20 h-20 rounded-full mx-auto mb-3 bg-gradient-to-br from-indigo-500 to-violet-700 flex items-center justify-center text-white text-2xl font-semibold">
+                    {(sermon.preacher || '?').trim().charAt(0).toUpperCase()}
+                  </div>
+                )}
                 <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mb-1">ሰባኪ</p>
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">{sermon.preacher}</h3>
                 <button className="w-full py-2 rounded-lg border border-gray-300 dark:border-zinc-700 text-sm font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-zinc-800 transition-colors">
