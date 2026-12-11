@@ -1,107 +1,83 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import SectionDots from '../components/SectionDots'
+import { API_BASE_URL } from '../config'
+
+const CATEGORY_LABELS = {
+  news: 'ዜና',
+  event: 'መርሃ-ግብር',
+  announcement: 'ማስታወቂያ',
+  editorial: 'አርታኢያ',
+}
+
+const categories = ['ሁሉም', ...Object.values(CATEGORY_LABELS)]
+
+function formatDate(value) {
+  if (!value) return ''
+  return new Date(value).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short', day: 'numeric',
+  })
+}
+
+function readTime(content = '') {
+  const words = content.trim().split(/\s+/).filter(Boolean).length
+  return `${Math.max(1, Math.round(words / 200))} min`
+}
+
+function mapPost(post) {
+  return {
+    slug: post.slug,
+    title: post.title,
+    excerpt: post.summary || (post.content || '').slice(0, 160),
+    category: CATEGORY_LABELS[post.category] || post.category,
+    date: formatDate(post.publishedAt || post.createdAt),
+    author: [post.author?.firstName, post.author?.lastName].filter(Boolean).join(' ') || 'ቤተክርስቲያን',
+    readTime: readTime(post.content),
+    views: post.views || 0,
+  }
+}
 
 const NewsPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [activeCategory, setActiveCategory] = useState('ሁሉም')
   const [email, setEmail] = useState('')
   const [subscribed, setSubscribed] = useState(false)
+  const [posts, setPosts] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
   const navigate = useNavigate()
 
-  const categories = ['ሁሉም', 'ምስክርነት', 'ቤተክርስቲያን', 'መርሃ-ግብር', 'ትምህርት', 'ስልጠና']
+  useEffect(() => {
+    let isMounted = true
 
-  const newsItems = [
-    {
-      id: 1,
-      category: "ምስክርነት",
-      title: "በእምነት የተገኘው ታላቅ የህይወት መታደስ",
-      excerpt: "ከዓመታት ስቃይ በኋላ በጌታ ጸጋ ያገኘሁት ነፃነት እና ሰላም ለሌሎችም ተስፋ እንዲሆን እመሰክራለሁ።",
-      date: "Mar 09, 2026",
-      author: "ይሳቅ ደሳለኝ",
-      readTime: "5 min",
-      popular: true
-    },
-    {
-      id: 2,
-      category: "ስልጠና",
-      title: "ለወጣቶች የሚሰጠው የክህሎት ማበልጸጊያ ስልጠና ተጀመረ",
-      excerpt: "ማዕከሉ በህንፃው ውስጥ ባዘጋጀው ዘመናዊ ክፍል ለወጣቶች የቴክኖሎጂ እና የመንፈሳዊ ህይወት ስልጠና መስጠት ጀምሯል።",
-      date: "Mar 08, 2026",
-      author: "የወጣቶች አገልግሎት",
-      readTime: "2 min",
-      popular: false
-    },
-    {
-      id: 3,
-      category: "መርሃ-ግብር",
-      title: "የወጣቶች የጸሎት ምሽት ልዩ መርሃ-ግብር",
-      excerpt: "በሚመጣው የወጣቶች አገልግሎት እና ጸሎት ልዩ የሆነ የምስጋና እና የጸሎት ምሽት ተዘጋጅቷል።",
-      date: "Mar 07, 2026",
-      author: "የወጣቶች ዘርፍ",
-      readTime: "4 min",
-      popular: true
-    },
-    {
-      id: 4,
-      category: "ቤተክርስቲያን",
-      title: "በታላቅ አምልኮ እና ምስጋና የተከናወነ ልዩ የአምልኮ እና የጸሎት ምሽት",
-      excerpt: "ከሁለት ቀናት በፊት በማዕከላችን የተከናወነው ልዩ የአምልኮ ጊዜ በብዙ በረከት እና የምስጋና ስግደት የተሞላ ድንቅ ቆይታ ነበር።",
-      date: "Mar 06, 2026",
-      author: "ቴክኖሎጂ ክፍል",
-      readTime: "6 min",
-      popular: true
-    },
-    {
-      id: 5,
-      category: "ትምህርት",
-      title: "የመጽሐፍ ቅዱስ ጥናት ስልጠና",
-      excerpt: "ለአዳዲስ አማኞች የተዘጋጀ መሰረታዊ የክርስቲያን ህይወት ስልጠና በቅርቡ ይጀምራል።",
-      date: "Mar 04, 2026",
-      author: "ትምህርት ዘርፍ",
-      readTime: "8 min",
-      popular: false
-    },
-    {
-      id: 6,
-      category: "መንፈሳዊ ህይወት",
-      title: "በልባዊ አምልኮ እና በምልጃ የተሞላ ድንቅ ቆይታ",
-      excerpt: "ዕድሜና ጾታ ሳይለይ መላው ማህበረሰብ በአንድነት ተሰብስቦ የእግዚአብሔርን ፊት የፈለገበትና በመለኮታዊ ኃይል የታደሰበት ልዩ የአምልኮ ጊዜ ነበር።",
-      date: "መጋቢት 04, 2018",
-      author: "የሚዲያ ክፍል",
-      readTime: "4 min",
-      popular: false
-    },
-    {
-      id: 7,
-      category: "ልዩ መርሃ-ግብር",
-      title: "የምስጋና እና የክብር ምሽት በደመቀ ሁኔታ ተከበረ",
-      excerpt: "በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላበት እና የወጣቶች ተሳትፎ በላቀ ሁኔታ የታየበት ነበር።",
-      date: "መጋቢት 05, 2026",
-      author: "የሚዲያ ክፍል",
-      readTime: "5 min",
-      popular: false
-    },
-    {
-      id: 8,
-      category: "ትምህርት",
-      title: "ራዕይን መከተልና በትውልድ ላይ ተፅዕኖ መፍጠር",
-      excerpt: "እውነተኛ መሪነት ራዕይን ከመቀበል ባለፈ ያንን ራዕይ በትዕግስት እና በእምነት ወደ መሬት ማውረድ ነው።",
-      date: "መጋቢት 04, 2026",
-      author: "የአመራር ዘርፍ",
-      readTime: "3 min",
-      popular: true
+    const loadPosts = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/posts`)
+        const data = await res.json()
+        if (isMounted && data.success) {
+          setPosts(data.data.map(mapPost))
+        } else if (isMounted) {
+          setError('ዜናዎችን መጫን አልተቻለም።')
+        }
+      } catch {
+        if (isMounted) setError('ዜናዎችን መጫን አልተቻለም።')
+      } finally {
+        if (isMounted) setLoading(false)
+      }
     }
-  ]
+
+    loadPosts()
+    return () => { isMounted = false }
+  }, [])
 
   const filteredNews = activeCategory === 'ሁሉም'
-    ? newsItems
-    : newsItems.filter(item => item.category === activeCategory)
+    ? posts
+    : posts.filter(item => item.category === activeCategory)
 
-  const highlights = newsItems.filter(item => item.popular)
+  const highlights = [...posts].sort((a, b) => b.views - a.views).slice(0, 3)
 
   const handleSubscribe = (e) => {
     e.preventDefault()
@@ -150,10 +126,16 @@ const NewsPage = () => {
               </div>
 
               <div className="divide-y divide-[var(--border-subtle)]">
-                {filteredNews.map((item) => (
+                {loading ? (
+                  <p className="py-10 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
+                ) : error ? (
+                  <p className="py-10 text-sm text-[var(--text-secondary)]">{error}</p>
+                ) : filteredNews.length === 0 ? (
+                  <p className="py-10 text-sm text-[var(--text-secondary)]">እስካሁን ዜና አልተለቀቀም።</p>
+                ) : filteredNews.map((item) => (
                   <article
-                    key={item.id}
-                    onClick={() => navigate(`/news/${item.id}`)}
+                    key={item.slug}
+                    onClick={() => navigate(`/news/${item.slug}`)}
                     className="group py-6 first:pt-0 last:pb-0 cursor-pointer"
                   >
                     <div className="flex items-center gap-2 text-xs font-mono-code text-[var(--text-secondary)] mb-1.5">
@@ -217,26 +199,30 @@ const NewsPage = () => {
                 <h2 className="font-mono-code text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-4">
                   ተወዳጅ መልዕክቶች
                 </h2>
-                <ul className="space-y-3.5">
-                  {highlights.map((item) => (
-                    <li key={item.id}>
-                      <button
-                        onClick={() => navigate(`/news/${item.id}`)}
-                        className="group w-full text-left flex items-start gap-2.5 cursor-pointer"
-                      >
-                        <ArrowRight className="w-3.5 h-3.5 mt-1 shrink-0 text-[var(--accent-primary)] transition-transform group-hover:translate-x-1" />
-                        <div>
-                          <div className="text-sm font-medium group-hover:text-[var(--accent-primary)] transition-colors">
-                            {item.title}
+                {highlights.length === 0 ? (
+                  <p className="text-xs text-[var(--text-secondary)]">ምንም የለም።</p>
+                ) : (
+                  <ul className="space-y-3.5">
+                    {highlights.map((item) => (
+                      <li key={item.slug}>
+                        <button
+                          onClick={() => navigate(`/news/${item.slug}`)}
+                          className="group w-full text-left flex items-start gap-2.5 cursor-pointer"
+                        >
+                          <ArrowRight className="w-3.5 h-3.5 mt-1 shrink-0 text-[var(--accent-primary)] transition-transform group-hover:translate-x-1" />
+                          <div>
+                            <div className="text-sm font-medium group-hover:text-[var(--accent-primary)] transition-colors">
+                              {item.title}
+                            </div>
+                            <div className="text-xs text-[var(--text-secondary)] mt-0.5">
+                              {item.category} · {item.date}
+                            </div>
                           </div>
-                          <div className="text-xs text-[var(--text-secondary)] mt-0.5">
-                            {item.category} · {item.date}
-                          </div>
-                        </div>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div id="subscribe" className="p-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] space-y-3">

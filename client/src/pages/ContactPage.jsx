@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { MapPin, Phone, Mail, Clock, Send } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { API_BASE_URL } from '../config'
 
 const ContactPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -13,7 +14,7 @@ const ContactPage = () => {
     setIsSubmitting(true)
 
     try {
-      const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'
+      const API_BASE = API_BASE_URL
       const response = await fetch(`${API_BASE}/api/contacts`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

@@ -1,115 +1,118 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Clock, Send, ThumbsUp, User } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { API_BASE_URL } from '../config'
+
+const CATEGORY_LABELS = {
+  news: 'ዜና',
+  event: 'መርሃ-ግብር',
+  announcement: 'ማስታወቂያ',
+  editorial: 'አርታኢያ',
+}
+
+const FALLBACK_IMAGE = 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1200'
+
+function formatDate(value) {
+  if (!value) return ''
+  return new Date(value).toLocaleDateString('en-US', {
+    year: 'numeric', month: 'short', day: 'numeric',
+  })
+}
+
+function readTime(content = '') {
+  const words = content.trim().split(/\s+/).filter(Boolean).length
+  return `${Math.max(1, Math.round(words / 200))} min`
+}
+
+function mapPost(post) {
+  const image = post.coverImage && post.coverImage !== 'no-image.jpg' ? post.coverImage : ''
+  return {
+    slug: post.slug,
+    title: post.title,
+    content: post.content,
+    category: CATEGORY_LABELS[post.category] || post.category,
+    date: formatDate(post.publishedAt || post.createdAt),
+    author: [post.author?.firstName, post.author?.lastName].filter(Boolean).join(' ') || 'ቤተክርስቲያን',
+    readTime: readTime(post.content),
+    image,
+  }
+}
 
 const NewsDetailPage = () => {
   const { id } = useParams()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [article, setArticle] = useState(null)
+  const [relatedNews, setRelatedNews] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [notFound, setNotFound] = useState(false)
 
-  const newsItems = [
-    {
-      id: 1,
-      category: "ምስክርነት",
-      title: "በእምነት የተገኘው ታላቅ የህይወት መታደስ",
-      content: `ለብዙ ዓመታት በጭንቀት እና በተስፋ መቁረጥ ውስጥ ስኖር ነበር። ህይወቴ ትርጉም አጥቶብኝ፣ በጨለማ ውስጥ እንደምጓዝ ሰው ነበርኩ። 
+  useEffect(() => {
+    let isMounted = true
 
-ነገር ግን ጌታ በምህረቱ ጉብኝት አደረገልኝ። በአንድ ምሽት ወደ ቤተክርስቲያን በሄድኩበት ወቅት፣ ቃሉ ልቤን ነካው።
+    const loadArticle = async () => {
+      setLoading(true)
+      setNotFound(false)
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/posts/${id}`)
+        const data = await res.json()
+        if (!isMounted) return
+        if (!data.success) {
+          setNotFound(true)
+          return
+        }
+        setArticle(mapPost(data.data))
 
-የጌታ ፍቅር እና ሰላም በህይወቴ ነገሰ። ከዚያን ቀን ጀምሮ ህይወቴ ሙሉ በሙሉ ተለወጠ። ይህ ታላቅ መነቃቃት በቤተክርስቲያናችን ውስጥ በማገልገል ላይ ላሉት ሁሉ ትልቅ ማበረታቻ ሆኗል።`,
-      date: "Mar 09, 2026",
-      image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1200",
-      author: "ይሳቅ ደሳለኝ",
-      readTime: "5 min"
-    },
-    {
-      id: 2,
-      category: "ስልጠና",
-      title: "ለወጣቶች የሚሰጠው የክህሎት ማበልጸጊያ ስልጠና ተጀመረ",
-      content: `ማዕከሉ በህንፃው ውስጥ ባዘጋጀው ዘመናዊ ክፍል ለወጣቶች የቴክኖሎጂ እና የመንፈሳዊ ህይወት ስልጠና መስጠት ጀምሯል።
-
-ይህ ስልጠና ወጣቶችን በዘመናዊ ቴክኖሎጂ እንዲያውቁ እና በመንፈሳዊ ህይወታቸው እንዲሳደጉ ይረዳቸዋል። በማዕከሉ የሚሰጡት ትምህርቶች ለወጣቶች በጣም ጠቃሚ ናቸው።`,
-      date: "Mar 08, 2026",
-      image: "https://i.imgur.com/LQhpGKS.jpeg",
-      author: "የወጣቶች አገልግሎት",
-      readTime: "2 min"
-    },
-    {
-      id: 3,
-      category: "መርሃ-ግብር",
-      title: "የወጣቶች የጸሎት ምሽት ልዩ መርሃ-ግብር",
-      content: `በሚመጣው የወጣቶች አገልግሎት እና ጸሎት ልዩ የሆነ የምስጋና እና የጸሎት ምሽት ተዘጋጅቷል። 
-
-ይህ ምሽት በእግዚአብሔር ፊት ጊዜን ለማሳለፍ፣ ለመጸለይ እና በቃሉ ለመታነፅ ልዩ እድል ነው። ሁሉም ወጣቶች በዚህ የጸጋ ጊዜ እንዲካፈሉ ተጋብዘዋል።`,
-      date: "Mar 07, 2026",
-      image: "https://i.imgur.com/2Dc5RVd.jpeg",
-      author: "የወጣቶች ዘርፍ",
-      readTime: "4 min"
-    },
-    {
-      id: 4,
-      category: "ቤተክርስቲያን",
-      title: "በታላቅ አምልኮ እና ምስጋና የተከናወነ ልዩ የአምልኮ እና የጸሎት ምሽት",
-      content: `ከሁለት ቀናት በፊት በማዕከላችን የተከናወነው ልዩ የአምልኮ ጊዜ በብዙ በረከት እና የምስጋና ስግደት የተሞላ ድንቅ ቆይታ ነበር። 
-
-በእግዚአብሔር ፊት ጊዜን ለማሳለፍ፣ ለመጸለይ እና በቃሉ ለመታነፅ ልዩ እድል ነበር። ሁሉም ወጣት እና አገልጋይ በዚህ የጸጋ ጊዜ በንቃት ተሳትፏል።`,
-      date: "Mar 06, 2026",
-      image: "https://i.imgur.com/4OR7Exg.jpeg",
-      author: "ቴክኖሎጂ ክፍል",
-      readTime: "6 min"
-    },
-    {
-      id: 5,
-      category: "ትምህርት",
-      title: "የመጽሐፍ ቅዱስ ጥናት ስልጠና",
-      content: `ለአዳዲስ አማኞች የተዘጋጀ መሰረታዊ የክርስቲያን ህይወት ስልጠና በቅርቡ ይጀምራል።
-
-ይህ ስልጠና የእግዚአብሔርን ቃል በጥልቀት ለመረዳት እና በመንፈሳዊ ህይወት ለማደግ ትልቅ መሰረት ይጥላል። ትምህርቱ በልምድ ካላቸው አገልጋዮች የሚሰጥ ሲሆን ለሁሉም ክፍት ነው።`,
-      date: "Mar 04, 2026",
-      image: "https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1000",
-      author: "ትምህርት ዘርፍ",
-      readTime: "8 min"
-    },
-    {
-      id: 6,
-      category: "መንፈሳዊ ህይወት",
-      title: "በልባዊ አምልኮ እና በምልጃ የተሞላ ድንቅ ቆይታ",
-      content: `ዕድሜና ጾታ ሳይለይ መላው ማህበረሰብ በአንድነት ተሰብስቦ የእግዚአብሔርን ፊት የፈለገበትና በመለኮታዊ ኃይል የታደሰበት ልዩ የአምልኮ ጊዜ ነበር።`,
-      date: "መጋቢት 04, 2018",
-      image: "https://i.imgur.com/RKJKZfF.jpeg",
-      author: "የሚዲያ ክፍል",
-      readTime: "4 min"
-    },
-    {
-      id: 7,
-      category: "ልዩ መርሃ-ግብር",
-      title: "የምስጋና እና የክብር ምሽት በደመቀ ሁኔታ ተከበረ",
-      content: `በዝማሬ እና በቃል የታጀበው ልዩ ፕሮግራማችን እጅግ በረከት የሞላበት እና የወጣቶች ተሳትፎ የታየበት ነበር።`,
-      date: "መጋቢት 05, 2026",
-      image: "https://imgur.com/83XEqX1.jpeg",
-      author: "የሚዲያ ክፍል",
-      readTime: "5 min"
-    },
-    {
-      id: 8,
-      category: "ትምህርት",
-      title: "ራዕይን መከተልና በትውልድ ላይ ተፅዕኖ መፍጠር",
-      content: `ራዕይ የነገው ማንነታችን መነጽር ነው። በዚህ ልዩ የትምህርት መርሃ-ግብር ላይ ባለራዕዩ መሪ መጋቢ (ፓስተር) ለአገልግሎታችን እና ለማህበረሰባችን ያለውን ትልቅ ራዕይ አጋርተዋል።`,
-      date: "መጋቢት 04, 2026",
-      image: "https://i.imgur.com/lnMY61P.jpeg",
-      author: "የአመራር ዘርፍ",
-      readTime: "7 min"
+        const listRes = await fetch(`${API_BASE_URL}/api/posts`)
+        const listData = await listRes.json()
+        if (isMounted && listData.success) {
+          setRelatedNews(
+            listData.data.filter(post => post.slug !== id).slice(0, 3).map(mapPost)
+          )
+        }
+      } catch {
+        if (isMounted) setNotFound(true)
+      } finally {
+        if (isMounted) setLoading(false)
+      }
     }
-  ]
 
-  const article = newsItems.find(n => n.id === parseInt(id)) || newsItems[0]
-  const relatedNews = newsItems.filter(n => n.id !== article.id).slice(0, 3)
+    loadArticle()
+    return () => { isMounted = false }
+  }, [id])
 
   const comments = [
     { name: "ዮናስ ካሳሁን", date: "ከ 2 ሰዓት በፊት", text: "በጣም ድንቅ ዜና ነው! እግዚአብሔር ይመስገን።" },
     { name: "ሳባ ግርማ", date: "ትናንት", text: "ለዚህ አዲስ ስራ እግዚአብሔር የተመሰገነ ይሁን አሜን።" }
   ]
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+        <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-24 text-center text-sm text-[var(--text-secondary)]">
+          በመጫን ላይ...
+        </main>
+        <Footer />
+      </div>
+    )
+  }
+
+  if (notFound || !article) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
+        <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
+        <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-24 text-center space-y-4">
+          <p className="text-sm text-[var(--text-secondary)]">ይህ ዜና አልተገኘም።</p>
+          <Link to="/news" className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-primary)] hover:underline">
+            <ArrowLeft className="w-3.5 h-3.5" /> ወደ ዜናዎች ተመለስ
+          </Link>
+        </main>
+        <Footer />
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -135,18 +138,16 @@ const NewsDetailPage = () => {
             {article.title}
           </h1>
 
-          {article.image && (
-            <div className="aspect-video rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-secondary)] mb-8">
-              <img
-                src={article.image}
-                alt={article.title}
-                className="w-full h-full object-cover"
-                onError={(e) => {
-                  e.target.src = 'https://images.unsplash.com/photo-1504052434569-70ad5836ab65?auto=format&fit=crop&q=80&w=1200'
-                }}
-              />
-            </div>
-          )}
+          <div className="aspect-video rounded-lg overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-secondary)] mb-8">
+            <img
+              src={article.image || FALLBACK_IMAGE}
+              alt={article.title}
+              className="w-full h-full object-cover"
+              onError={(e) => {
+                e.target.src = FALLBACK_IMAGE
+              }}
+            />
+          </div>
 
           <div className="text-base leading-relaxed text-[var(--text-secondary)] whitespace-pre-line">
             {article.content}
@@ -194,22 +195,24 @@ const NewsDetailPage = () => {
         </section>
 
         {/* Related */}
-        <section className="pt-8 border-t border-[var(--border-subtle)]">
-          <h2 className="font-mono-code text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-4">
-            ተዛማጅ ዜናዎች
-          </h2>
-          <div className="divide-y divide-[var(--border-subtle)]">
-            {relatedNews.map((news) => (
-              <Link key={news.id} to={`/news/${news.id}`} className="py-3 flex items-center justify-between gap-4 group">
-                <div>
-                  <div className="text-sm font-semibold group-hover:text-[var(--accent-primary)] transition-colors">{news.title}</div>
-                  <div className="text-xs text-[var(--text-secondary)]">{news.category} · {news.date}</div>
-                </div>
-                <ArrowRight className="w-4 h-4 text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)] shrink-0" />
-              </Link>
-            ))}
-          </div>
-        </section>
+        {relatedNews.length > 0 && (
+          <section className="pt-8 border-t border-[var(--border-subtle)]">
+            <h2 className="font-mono-code text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-4">
+              ተዛማጅ ዜናዎች
+            </h2>
+            <div className="divide-y divide-[var(--border-subtle)]">
+              {relatedNews.map((news) => (
+                <Link key={news.slug} to={`/news/${news.slug}`} className="py-3 flex items-center justify-between gap-4 group">
+                  <div>
+                    <div className="text-sm font-semibold group-hover:text-[var(--accent-primary)] transition-colors">{news.title}</div>
+                    <div className="text-xs text-[var(--text-secondary)]">{news.category} · {news.date}</div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[var(--text-secondary)] group-hover:text-[var(--accent-primary)] shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
       </main>
 
       <Footer />

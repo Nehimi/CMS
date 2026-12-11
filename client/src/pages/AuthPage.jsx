@@ -1,27 +1,10 @@
 import React, { useState } from 'react'
-import { SignIn, SignUp } from '@clerk/clerk-react'
 import { ChevronLeft, UserPlus, LogIn, Lock, ShieldCheck } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import AuthForm from '../components/AuthForm'
 
 const AuthPage = () => {
   const [isLogin, setIsLogin] = useState(true)
-
-  const clerkAppearance = {
-    elements: {
-      rootBox: "w-full",
-      card: "bg-transparent shadow-none w-full p-0",
-      main: "w-full p-0 flex flex-col gap-4",
-      header: "hidden",
-      socialButtonsBlockButton: "w-full bg-white dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 py-2.5 hover:bg-gray-50 dark:hover:bg-zinc-800 text-gray-800 dark:text-gray-200 text-sm font-medium rounded-lg flex items-center justify-center gap-2 transition-colors",
-      formButtonPrimary: "w-full py-2.5 mt-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition-colors text-sm",
-      formFieldInput: "w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 px-3.5 py-2.5 rounded-lg text-sm text-gray-900 dark:text-white focus:border-indigo-500 outline-none",
-      formFieldLabel: "text-gray-700 dark:text-gray-300 font-medium text-xs mb-1",
-      footerActionText: "text-gray-500 text-sm",
-      footerActionLink: "text-indigo-600 dark:text-indigo-400 font-medium hover:underline text-sm",
-      dividerLine: "bg-gray-200 dark:bg-zinc-800",
-      dividerText: "text-gray-400 text-xs"
-    }
-  }
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 flex flex-col justify-center py-10 px-4 sm:px-6 transition-colors">
@@ -77,21 +60,7 @@ const AuthPage = () => {
           </div>
 
           <div>
-            {isLogin ? (
-              <SignIn
-                appearance={clerkAppearance}
-                routing="path"
-                path="/auth"
-                signUpUrl="/auth"
-              />
-            ) : (
-              <SignUp
-                appearance={clerkAppearance}
-                routing="path"
-                path="/auth"
-                signInUrl="/auth"
-              />
-            )}
+            <AuthForm mode={isLogin ? 'signin' : 'signup'} />
           </div>
         </div>
       </div>

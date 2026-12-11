@@ -20,10 +20,39 @@ import {
     Trash2,
     Check,
     X as XIcon,
-    User
+    User,
+    Image as ImageIcon
 } from 'lucide-react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
+import { API_BASE_URL } from '../config';
+
+const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5MB original file limit
+
+// Read a picked image file, downscale it and return a compact data URL.
+// Keeps the stored post small so pages stay fast.
+function readImageAsDataUrl(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+            const img = new Image();
+            img.onload = () => {
+                const maxWidth = 1200;
+                const scale = Math.min(1, maxWidth / img.width);
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', 0.8));
+            };
+            img.onerror = () => reject(new Error('invalid-image'));
+            img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('read-failed'));
+        reader.readAsDataURL(file);
+    });
+}
 
 const Dashboard = () => {
     const [activeTab, setActiveTab] = useState('overview');
@@ -34,6 +63,19 @@ const Dashboard = () => {
     const [contactsLoading, setContactsLoading] = useState(false);
     const [members, setMembers] = useState([]);
     const [membersLoading, setMembersLoading] = useState(false);
+    const [posts, setPosts] = useState([]);
+    const [postsLoading, setPostsLoading] = useState(false);
+    const [postSubmitting, setPostSubmitting] = useState(false);
+    const [postMessage, setPostMessage] = useState('');
+    const [postForm, setPostForm] = useState({
+        title: '',
+        summary: '',
+        content: '',
+        category: 'news',
+        coverImage: '',
+        isPublished: true
+    });
+    const [imageError, setImageError] = useState('');
     const [memberFilters, setMemberFilters] = useState({
         search: '',
         role: '',
@@ -69,7 +111,7 @@ const Dashboard = () => {
     useEffect(() => {
         const fetchStats = async () => {
             try {
-                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+                const API_BASE = API_BASE_URL;
                 const res = await fetch(`${API_BASE}/api/admin/stats`);
                 const data = await res.json();
                 if (data.success) {
@@ -84,7 +126,7 @@ const Dashboard = () => {
 
         const fetchTestimonies = async () => {
             try {
-                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+                const API_BASE = API_BASE_URL;
                 const res = await fetch(`${API_BASE}/api/testimonies/admin/all`);
                 const data = await res.json();
                 if (data.success) {
@@ -98,7 +140,7 @@ const Dashboard = () => {
         const fetchContacts = async () => {
             setContactsLoading(true);
             try {
-                const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+                const API_BASE = API_BASE_URL;
                 const queryParams = new URLSearchParams({
                     page: pagination.page,
                     limit: pagination.limit,
@@ -142,11 +184,14 @@ const Dashboard = () => {
         if (activeTab === 'members') {
             fetchMembers();
         }
+        if (activeTab === 'posts') {
+            fetchPosts();
+        }
     }, [activeTab, pagination.page, filters, memberPagination.page, memberFilters]);
 
     const updateTestimonyStatus = async (id, newStatus) => {
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const res = await fetch(`${API_BASE}/api/testimonies/${id}/status`, {
                 method: 'PATCH',
                 headers: {
@@ -175,7 +220,7 @@ const Dashboard = () => {
     const deleteTestimony = async (id) => {
         if (!window.confirm("Are you sure you want to permanently delete this testimony?")) return;
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const res = await fetch(`${API_BASE}/api/testimonies/${id}`, {
                 method: 'DELETE'
             });
@@ -190,7 +235,7 @@ const Dashboard = () => {
 
     const updateContactStatus = async (id, updates) => {
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const token = await getToken();
             const res = await fetch(`${API_BASE}/api/contacts/${id}/status`, {
                 method: 'PATCH',
@@ -213,7 +258,7 @@ const Dashboard = () => {
         if (!selectedContact || !responseText.trim()) return;
         
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const token = await getToken();
             const res = await fetch(`${API_BASE}/api/contacts/${selectedContact._id}/response`, {
                 method: 'POST',
@@ -242,7 +287,7 @@ const Dashboard = () => {
     const deleteContact = async (id) => {
         if (!window.confirm("Are you sure you want to permanently delete this contact?")) return;
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const res = await fetch(`${API_BASE}/api/contacts/${id}`, {
                 method: 'DELETE',
                 headers: {
@@ -267,7 +312,7 @@ const Dashboard = () => {
         }
         
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const response = await fetch(`${API_BASE}/api/contacts/mark-seen`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -287,7 +332,7 @@ const Dashboard = () => {
     const fetchMembers = async () => {
         setMembersLoading(true);
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             
             // Only include filters that have values
             const filters = {};
@@ -326,9 +371,97 @@ const Dashboard = () => {
         }
     };
 
+    // Posts (news / events) management
+    const fetchPosts = async () => {
+        setPostsLoading(true);
+        try {
+            const API_BASE = API_BASE_URL;
+            const token = await getToken();
+            const res = await fetch(`${API_BASE}/api/posts/admin/all`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                }
+            });
+            const data = await res.json();
+            if (data.success) {
+                setPosts(data.data);
+            }
+        } catch (err) {
+            console.error('Failed to fetch posts:', err);
+        } finally {
+            setPostsLoading(false);
+        }
+    };
+
+    const handleImagePick = async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = ''; // allow picking the same file again
+        if (!file) return;
+
+        setImageError('');
+        if (!file.type.startsWith('image/')) {
+            setImageError('Please choose an image file.');
+            return;
+        }
+        if (file.size > MAX_IMAGE_BYTES) {
+            setImageError('Image is too large. Please choose a file under 5MB.');
+            return;
+        }
+
+        try {
+            const dataUrl = await readImageAsDataUrl(file);
+            setPostForm(prev => ({ ...prev, coverImage: dataUrl }));
+        } catch {
+            setImageError('Could not read that image. Please try another file.');
+        }
+    };
+
+    const createPost = async (e) => {
+        e.preventDefault();
+        if (!postForm.title.trim() || !postForm.content.trim()) return;
+
+        setPostSubmitting(true);
+        setPostMessage('');
+        try {
+            const API_BASE = API_BASE_URL;
+            const token = await getToken();
+            const res = await fetch(`${API_BASE}/api/posts`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token && { 'Authorization': `Bearer ${token}` })
+                },
+                body: JSON.stringify({
+                    title: postForm.title,
+                    summary: postForm.summary,
+                    content: postForm.content,
+                    category: postForm.category,
+                    coverImage: postForm.coverImage || undefined,
+                    isPublished: postForm.isPublished
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                setPostMessage(postForm.isPublished ? 'ተቀርጿል እና ታትሟል ✓' : 'ተቀርጿል (ረቂቅ) ✓');
+                setPostForm({ title: '', summary: '', content: '', category: 'news', coverImage: '', isPublished: true });
+                setImageError('');
+                fetchPosts();
+            } else {
+                setPostMessage(data.message || 'ስህተት ተፈጥሯል');
+            }
+        } catch (err) {
+            console.error('Failed to create post:', err);
+            setPostMessage('ስህተት ተፈጥሯል');
+        } finally {
+            setPostSubmitting(false);
+        }
+    };
+
     const updateMemberRole = async (memberId, updates) => {
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const token = await getToken();
             const res = await fetch(`${API_BASE}/api/users/${memberId}`, {
                 method: 'PATCH',
@@ -356,7 +489,7 @@ const Dashboard = () => {
         if (!window.confirm("Are you sure you want to delete this member?")) return;
         
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const token = await getToken();
             const res = await fetch(`${API_BASE}/api/users/${memberId}`, {
                 method: 'DELETE',
@@ -385,7 +518,7 @@ const Dashboard = () => {
 
     const markSingleContactAsSeen = async (contactId) => {
         try {
-            const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+            const API_BASE = API_BASE_URL;
             const response = await fetch(`${API_BASE}/api/contacts/mark-seen`, {
                 method: 'PATCH',
                 headers: { 'Content-Type': 'application/json' },
@@ -413,6 +546,7 @@ const Dashboard = () => {
 
     const sidebarItems = [
         { id: 'overview', label: 'Overview', icon: LayoutDashboard },
+        { id: 'posts', label: 'Posts', icon: Layers },
         { id: 'testimonies', label: 'Testimonies', icon: Heart, count: stats?.stats?.pendingTestimonies },
         { id: 'contacts', label: 'Interactions', icon: MessageSquare, count: stats?.stats?.newContacts },
         { id: 'members', label: 'Members', icon: Users },
@@ -542,6 +676,166 @@ const Dashboard = () => {
                                             </tbody>
                                         </table>
                                     </div>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* Posts Tab */}
+                        {activeTab === 'posts' && (
+                            <div className="space-y-6">
+                                <div>
+                                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Publish Posts</h3>
+                                    <p className="text-xs text-gray-500 dark:text-gray-400">Create news and announcements that appear on the public news page.</p>
+                                </div>
+
+                                <form onSubmit={createPost} className="bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 p-5 space-y-4">
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Title</label>
+                                            <input
+                                                type="text"
+                                                required
+                                                value={postForm.title}
+                                                onChange={(e) => setPostForm(prev => ({ ...prev, title: e.target.value }))}
+                                                placeholder="Post title"
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            />
+                                        </div>
+                                        <div>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Category</label>
+                                            <select
+                                                value={postForm.category}
+                                                onChange={(e) => setPostForm(prev => ({ ...prev, category: e.target.value }))}
+                                                className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                            >
+                                                <option value="news">News</option>
+                                                <option value="event">Event</option>
+                                                <option value="announcement">Announcement</option>
+                                                <option value="editorial">Editorial</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Summary</label>
+                                        <input
+                                            type="text"
+                                            value={postForm.summary}
+                                            onChange={(e) => setPostForm(prev => ({ ...prev, summary: e.target.value }))}
+                                            placeholder="Short summary shown in the news list (optional)"
+                                            className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Content</label>
+                                        <textarea
+                                            rows={6}
+                                            required
+                                            value={postForm.content}
+                                            onChange={(e) => setPostForm(prev => ({ ...prev, content: e.target.value }))}
+                                            placeholder="Write the full post content..."
+                                            className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg p-3 text-sm outline-none focus:border-indigo-500 resize-none"
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Cover image</label>
+                                        <div className="flex items-center gap-3">
+                                            {postForm.coverImage ? (
+                                                <img
+                                                    src={postForm.coverImage}
+                                                    alt="Cover preview"
+                                                    className="w-20 h-20 object-cover rounded-lg border border-gray-200 dark:border-zinc-700"
+                                                />
+                                            ) : (
+                                                <div className="w-20 h-20 rounded-lg border border-dashed border-gray-300 dark:border-zinc-700 flex items-center justify-center text-[10px] text-gray-400">
+                                                    No image
+                                                </div>
+                                            )}
+                                            <div className="flex flex-col items-start gap-2">
+                                                <label className="inline-flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-gray-100 dark:bg-zinc-800 text-gray-700 dark:text-gray-200 cursor-pointer hover:bg-gray-200 dark:hover:bg-zinc-700 transition-colors">
+                                                    <ImageIcon className="w-3.5 h-3.5" />
+                                                    Choose image
+                                                    <input
+                                                        type="file"
+                                                        accept="image/*"
+                                                        className="hidden"
+                                                        onChange={handleImagePick}
+                                                    />
+                                                </label>
+                                                {postForm.coverImage && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => { setPostForm(prev => ({ ...prev, coverImage: '' })); setImageError(''); }}
+                                                        className="text-xs text-red-500 hover:underline"
+                                                    >
+                                                        Remove image
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                        {imageError && <p className="text-xs text-red-500 mt-2">{imageError}</p>}
+                                    </div>
+
+                                    <div className="flex items-center justify-between gap-4 pt-1">
+                                        <label className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
+                                            <input
+                                                type="checkbox"
+                                                checked={postForm.isPublished}
+                                                onChange={(e) => setPostForm(prev => ({ ...prev, isPublished: e.target.checked }))}
+                                                className="w-4 h-4 accent-indigo-600"
+                                            />
+                                            Publish immediately
+                                        </label>
+                                        <div className="flex items-center gap-3">
+                                            {postMessage && <span className="text-xs text-gray-500 dark:text-gray-400">{postMessage}</span>}
+                                            <button
+                                                type="submit"
+                                                disabled={postSubmitting}
+                                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-50"
+                                            >
+                                                {postSubmitting ? 'Publishing...' : 'Publish Post'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                </form>
+
+                                <div className="rounded-xl border border-gray-200 dark:border-zinc-800 overflow-x-auto bg-white dark:bg-zinc-900">
+                                    <table className="w-full text-left text-sm">
+                                        <thead className="bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 text-xs text-gray-500 dark:text-gray-400">
+                                            <tr>
+                                                <th className="px-5 py-3">Title</th>
+                                                <th className="px-5 py-3">Category</th>
+                                                <th className="px-5 py-3">Status</th>
+                                                <th className="px-5 py-3">Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
+                                            {postsLoading ? (
+                                                <tr><td colSpan="4" className="px-5 py-8 text-center text-gray-500 text-sm">Loading posts...</td></tr>
+                                            ) : posts.length === 0 ? (
+                                                <tr><td colSpan="4" className="px-5 py-8 text-center text-gray-500 text-sm">No posts yet.</td></tr>
+                                            ) : posts.map((post) => (
+                                                <tr key={post._id} className="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
+                                                    <td className="px-5 py-3.5 font-medium text-gray-900 dark:text-white">{post.title}</td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400 capitalize">{post.category}</td>
+                                                    <td className="px-5 py-3.5">
+                                                        <span className={`text-xs font-medium px-2 py-0.5 rounded-md ${
+                                                            post.isPublished
+                                                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                                                                : 'bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300'
+                                                        }`}>
+                                                            {post.isPublished ? 'Published' : 'Draft'}
+                                                        </span>
+                                                    </td>
+                                                    <td className="px-5 py-3.5 text-gray-500 dark:text-gray-400">
+                                                        {new Date(post.publishedAt || post.createdAt).toLocaleDateString()}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
                                 </div>
                             </div>
                         )}
@@ -825,7 +1119,7 @@ const Dashboard = () => {
                             </div>
                         )}
 
-                        {activeTab !== 'overview' && activeTab !== 'testimonies' && activeTab !== 'contacts' && activeTab !== 'members' && (
+                        {activeTab !== 'overview' && activeTab !== 'posts' && activeTab !== 'testimonies' && activeTab !== 'contacts' && activeTab !== 'members' && (
                             <div className="py-16 text-center bg-white dark:bg-zinc-900 rounded-xl border border-gray-200 dark:border-zinc-800 space-y-2">
                                 <Settings className="w-8 h-8 text-gray-400 mx-auto" />
                                 <h3 className="text-base font-semibold text-gray-900 dark:text-white">Settings</h3>

@@ -1,48 +1,91 @@
 import User from '../models/User.js';
+import { verifyToken } from '../utils/jwt.js';
+
+// Optional allowlist: emails listed in ADMIN_EMAILS are always granted the admin role.
+// Unset by default, so admin access comes from the role stored on each user document.
+export const getAdminEmails = () =>
+    (process.env.ADMIN_EMAILS || '')
+        .split(',')
+        .map((email) => email.trim().toLowerCase())
+        .filter(Boolean);
+
+const readToken = (req) => {
+    const header = req.headers.authorization || '';
+    if (!header.startsWith('Bearer ')) return null;
+    return header.slice(7).trim() || null;
+};
+
+const loadUserFromToken = async (token) => {
+    const decoded = verifyToken(token);
+    const user = await User.findById(decoded.sub);
+    if (!user || !user.isActive) return null;
+    return user;
+};
 
 /**
- * Middleware to check if the user has an 'admin' or 'editor' role.
- * This should be used AFTER the requireAuth() Clerk middleware.
+ * Requires a valid token. Attaches the MongoDB user to req.dbUser.
+ */
+export const protect = async (req, res, next) => {
+    try {
+        const token = readToken(req);
+
+        if (!token) {
+            return res.status(401).json({
+                success: false,
+                message: 'Not authorized. Please sign in.'
+            });
+        }
+
+        const user = await loadUserFromToken(token);
+
+        if (!user) {
+            return res.status(401).json({
+                success: false,
+                message: 'Session is no longer valid. Please sign in again.'
+            });
+        }
+
+        req.dbUser = user;
+        next();
+    } catch (error) {
+        res.status(401).json({
+            success: false,
+            message: 'Invalid or expired session. Please sign in again.'
+        });
+    }
+};
+
+/**
+ * Attaches req.dbUser when a valid token is present, but never blocks the request.
+ */
+export const optionalAuth = async (req, res, next) => {
+    try {
+        const token = readToken(req);
+        if (token) {
+            const user = await loadUserFromToken(token);
+            if (user) req.dbUser = user;
+        }
+    } catch (error) {
+        // Ignore invalid tokens on public routes
+    }
+    next();
+};
+
+/**
+ * Allows 'admin' and 'editor' roles. Must run after protect()/optionalAuth().
  */
 export const hasAdminAccess = async (req, res, next) => {
     try {
-        // Debug logging
-        console.log('[hasAdminAccess] Middleware called');
-        console.log('[hasAdminAccess] Auth object:', req.auth);
-        console.log('[hasAdminAccess] Headers:', {
-            authorization: req.headers.authorization,
-            contentType: req.headers['content-type']
-        });
-        
-        const clerkId = req.auth.userId;
-
-        if (!clerkId) {
-            console.log('[hasAdminAccess] No clerkId found in req.auth.userId');
-            return res.status(401).json({
-                success: false,
-                message: 'No auth ID found. Access denied.'
-            });
-        }
-
-        console.log('[hasAdminAccess] ClerkId found:', clerkId);
-
-        let user = await User.findOne({ clerkUserId: clerkId });
+        let user = req.dbUser;
 
         if (!user) {
-            console.error(`[AdminAccess] User not found for clerkId: ${clerkId}. Dynamic creation injected for main owner fallback.`);
-            // Dynamic fallback creation specifically for the owner email to prevent race conditions!
-            user = await User.create({
-                clerkUserId: clerkId,
-                email: 'nehimiagulufa748@gmail.com',
-                firstName: 'Admin',
-                lastName: 'Owner',
-                role: 'admin'
+            return res.status(401).json({
+                success: false,
+                message: 'Not authorized. Please sign in.'
             });
-            console.log(`[AdminAccess] Dynamically created and authorized fallback admin user.`);
         }
 
-        // Emergency Backend Fallback for the main owner
-        if (user.email === 'nehimiagulufa748@gmail.com') {
+        if (getAdminEmails().includes(user.email)) {
             if (user.role !== 'admin') {
                 user.role = 'admin';
                 await user.save();
@@ -55,7 +98,6 @@ export const hasAdminAccess = async (req, res, next) => {
             });
         }
 
-        // Attach full user to the request for controller access
         req.dbUser = user;
         next();
     } catch (error) {
@@ -67,12 +109,11 @@ export const hasAdminAccess = async (req, res, next) => {
 };
 
 /**
- * Strictly check for 'admin' role only.
+ * Strictly check for the 'admin' role only.
  */
 export const isStrictlyAdmin = async (req, res, next) => {
     try {
-        const clerkId = req.auth.userId;
-        const user = await User.findOne({ clerkUserId: clerkId });
+        const user = req.dbUser;
 
         if (!user || user.role !== 'admin') {
             return res.status(403).json({
@@ -81,7 +122,6 @@ export const isStrictlyAdmin = async (req, res, next) => {
             });
         }
 
-        req.dbUser = user;
         next();
     } catch (error) {
         res.status(500).json({

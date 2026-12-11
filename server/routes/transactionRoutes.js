@@ -1,6 +1,5 @@
 import express from 'express';
-import { requireAuth, clerkMiddleware } from '@clerk/express';
-import { isStrictlyAdmin } from '../middleware/roleMiddleware.js';
+import { protect, optionalAuth, isStrictlyAdmin } from '../middleware/roleMiddleware.js';
 import {
     recordTransaction,
     getMyTransactions,
@@ -10,12 +9,12 @@ import {
 const router = express.Router();
 
 // Record a new donation (Public or Private depending on the user being logged in or not)
-router.post('/', clerkMiddleware(), recordTransaction);
+router.post('/', optionalAuth, recordTransaction);
 
 // Get my personal history (Requires auth)
-router.get('/my-history', requireAuth(), getMyTransactions);
+router.get('/my-history', protect, getMyTransactions);
 
 // Get all history (Admin analytical dashboard)
-router.get('/all', requireAuth(), isStrictlyAdmin, getAllTransactions);
+router.get('/all', protect, isStrictlyAdmin, getAllTransactions);
 
 export default router;

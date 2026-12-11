@@ -35,14 +35,6 @@ export const createContact = async (req, res) => {
 
 export const getContacts = async (req, res) => {
     try {
-        // Debug logging
-        console.log('[getContacts] Request received');
-        console.log('[getContacts] Auth object:', req.auth);
-        console.log('[getContacts] Headers:', {
-            authorization: req.headers.authorization,
-            contentType: req.headers['content-type']
-        });
-        
         const { 
             page = 1, 
             limit = 10, 
@@ -158,7 +150,7 @@ export const addContactResponse = async (req, res) => {
     try {
         const { id } = req.params;
         const { message, sendEmail = false } = req.body;
-        const userId = req.auth.userId;
+        const userId = req.dbUser?._id;
 
         const contact = await Contact.findById(id);
         if (!contact) {
@@ -202,7 +194,7 @@ export const addContactNote = async (req, res) => {
     try {
         const { id } = req.params;
         const { content } = req.body;
-        const userId = req.auth.userId;
+        const userId = req.dbUser?._id;
 
         const contact = await Contact.findByIdAndUpdate(
             id,

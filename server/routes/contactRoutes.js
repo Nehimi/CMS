@@ -5,8 +5,6 @@ import {
     deleteContact,
     markContactsAsSeen
 } from '../controllers/contactController.js';
-import { requireAuth } from '@clerk/express';
-import { hasAdminAccess } from '../middleware/roleMiddleware.js';
 
 const router = express.Router();
 

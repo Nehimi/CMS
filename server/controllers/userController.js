@@ -2,30 +2,21 @@ import User from '../models/User.js';
 
 export const getMe = async (req, res) => {
     try {
-        const clerkId = req.auth.userId;
-        const { email, firstName, lastName } = req.body;
-
-        let user = await User.findOne({ clerkUserId: clerkId });
+        const user = await User.findById(req.dbUser._id);
 
         if (!user) {
-            user = await User.create({
-                clerkUserId: clerkId,
-                email: email?.toLowerCase() || `${clerkId}@placeholder.com`,
-                role: 'member',
-                firstName: firstName || '',
-                lastName: lastName || ''
+            return res.status(404).json({
+                success: false,
+                message: 'User not found in system'
             });
-            console.log(`Created new local DB user for: ${email}`);
-        } else {
-           
-            if (email && user.email !== email.toLowerCase()) {
-                user.email = email.toLowerCase();
-                await user.save();
-            }
         }
 
-        if (user.email === 'nehimiagulufa748@gmail.com' && user.role !== 'admin') {
-            user.role = 'admin';
+        const { firstName, lastName } = req.body;
+
+        if (firstName !== undefined) user.firstName = firstName;
+        if (lastName !== undefined) user.lastName = lastName;
+
+        if (user.isModified('firstName') || user.isModified('lastName')) {
             await user.save();
         }
 

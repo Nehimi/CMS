@@ -59,15 +59,32 @@ const postSchema = new mongoose.Schema(
     }
 );
 
-// Create slug from title before saving if not already present
-postSchema.pre('save', function (next) {
+// Create a unique slug from the title before saving (works for non-Latin/Amharic titles too)
+postSchema.pre('save', async function () {
     if (this.isModified('title') && !this.slug) {
-        this.slug = this.title
+        let base = this.title
             .toLowerCase()
             .replace(/[^a-z0-9]+/g, '-')
             .replace(/(^-|-$)+/g, '');
+
+        // Amharic (or other non-Latin) titles produce an empty base - use a generated one
+        if (!base) {
+            base = `post-${Date.now().toString(36)}`;
+        }
+
+        // Guarantee uniqueness against the unique index
+        let slug = base;
+        let counter = 1;
+        while (await Post.exists({ slug, _id: { $ne: this._id } })) {
+            slug = `${base}-${counter++}`;
+        }
+        this.slug = slug;
     }
-    next();
+
+    // Safety net: never save an empty slug
+    if (!this.slug) {
+        this.slug = `post-${Date.now().toString(36)}`;
+    }
 });
 
 // Index for searching

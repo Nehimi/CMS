@@ -1,5 +1,4 @@
 import React from 'react'
-import { SignIn } from '@clerk/clerk-react'
 import { motion } from 'framer-motion'
 import {
    ShieldCheck,
@@ -11,6 +10,7 @@ import {
    Cpu
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import AuthForm from '../components/AuthForm'
 
 const LoginPage = () => {
 
@@ -97,37 +97,12 @@ const LoginPage = () => {
                {/* Mobile Logo & Brand - Removed */}
                {/* Form Header - Removed */}
 
-               {/* Clerk Integration */}
+               {/* Auth Form */}
                <div className="relative group">
                   <div className="absolute -inset-4 bg-gradient-to-r from-indigo-500/20 to-purple-500/20 rounded-[50px] blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-1000" />
                   
                   <div className="relative bg-white/70 dark:bg-white/5 backdrop-blur-3xl rounded-[30px] md:rounded-[50px] p-4 sm:p-10 md:p-14 border border-gray-100 dark:border-white/10 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.1)] dark:shadow-none overflow-visible">
-                     <SignIn
-                         appearance={{
-                            elements: {
-                               rootBox: "w-full",
-                               card: "bg-transparent shadow-none w-full p-0 flex flex-col mx-auto",
-                               main: "w-full p-0 flex flex-col gap-8",
-                               header: "hidden",
-                               socialButtonsBlockButton: "w-full bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 py-5 hover:bg-gray-50 dark:hover:bg-white/10 text-gray-900 dark:text-white text-[10px] font-black uppercase tracking-[0.3em] rounded-[25px] flex items-center justify-center gap-4 transition-all active:scale-95",
-                               socialButtonsIconButton: "bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 p-5 hover:bg-gray-50 dark:hover:bg-white/10 rounded-[25px] transition-all active:scale-95",
-                               formButtonPrimary: "w-full py-6 mt-4 bg-indigo-600 dark:bg-white text-white dark:text-black font-black rounded-full hover:bg-indigo-700 dark:hover:bg-indigo-400 dark:hover:text-white transition-all transform hover:-translate-y-1 shadow-[0_20px_40px_-10px_rgba(79,70,229,0.4)] uppercase tracking-[0.4em] text-[10px]",
-                               formFieldInput: "w-full bg-gray-50 dark:bg-black/40 border border-gray-200 dark:border-white/5 px-8 py-5 rounded-[25px] text-lg font-bold text-gray-900 dark:text-white placeholder-gray-300 dark:placeholder-gray-700 focus:bg-white dark:focus:bg-black focus:border-indigo-600 dark:focus:border-indigo-400 outline-none transition-all shadow-inner",
-                               formFieldLabel: "text-gray-900 dark:text-gray-400 font-black mb-4 uppercase text-[9px] tracking-[0.5em] ml-2",
-                               footerActionText: "text-gray-400 font-medium italic",
-                               footerActionLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] hover:underline ml-2 text-[10px]",
-                               dividerLine: "bg-gray-200 dark:bg-white/5",
-                               dividerText: "text-gray-300 dark:text-gray-600 text-[10px] font-black uppercase tracking-[0.8em]",
-                               identityPreviewText: "text-white opacity-80",
-                               identityPreviewEditButtonIcon: "text-white",
-                               formFieldInputShowPasswordButton: "text-gray-400 hover:text-indigo-600",
-                               formResendCodeLink: "text-indigo-600 dark:text-indigo-400 font-black uppercase tracking-[0.2em] text-[10px]"
-                            }
-                         }}
-                        routing="path"
-                        path="/login"
-                        signUpUrl="/signup"
-                     />
+                     <AuthForm mode="signin" />
                   </div>
                </div>
 

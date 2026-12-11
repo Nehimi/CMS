@@ -1,14 +1,14 @@
-import React, { useState, useEffect } from 'react'
-import { Menu, X, UserPlus, Heart, Sun, Moon, LayoutDashboard } from 'lucide-react'
+import React, { useEffect } from 'react'
+import { Menu, X, UserPlus, Heart, Sun, Moon, LayoutDashboard, LogOut } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
-import { SignedIn, SignedOut, UserButton, useUser, useAuth } from '@clerk/clerk-react'
+import { useAuth } from '../context/AuthContext'
+import { useIsAdmin } from '../hooks/useIsAdmin'
 
 const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
   const { theme, toggleTheme } = useTheme();
-  const { user, isSignedIn } = useUser();
-  const { getToken } = useAuth();
-  const [isAdmin, setIsAdmin] = useState(false);
+  const { user, isSignedIn, logout } = useAuth();
+  const isAdmin = useIsAdmin();
   const location = useLocation();
 
   useEffect(() => {
@@ -16,29 +16,6 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
     else document.body.style.overflow = 'unset';
     return () => { document.body.style.overflow = 'unset'; };
   }, [isMenuOpen]);
-
-  useEffect(() => {
-    const checkRole = async () => {
-      if (isSignedIn) {
-        try {
-          const token = await getToken();
-          const API_BASE = 'http://localhost:5000';
-          const userEmail = user?.primaryEmailAddress?.emailAddress;
-          const res = await fetch(`${API_BASE}/api/users/me`, {
-            method: 'POST',
-            headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email: userEmail, firstName: user?.firstName, lastName: user?.lastName })
-          });
-          const data = await res.json();
-          if (data.success && (data.user.role === 'admin' || data.user.role === 'editor')) setIsAdmin(true);
-          else if (userEmail === 'nehimiagulufa748@gmail.com') setIsAdmin(true);
-        } catch (err) {
-          if (user?.primaryEmailAddress?.emailAddress === 'nehimiagulufa748@gmail.com') setIsAdmin(true);
-        }
-      }
-    };
-    checkRole();
-  }, [isSignedIn, getToken, user]);
 
   const navLinks = [
     { name: 'ዜና', path: '/news' },
@@ -106,7 +83,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
 
-            <SignedOut>
+            {!isSignedIn && (
               <Link
                 to="/auth"
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
@@ -114,11 +91,18 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>ይመዝገቡ</span>
               </Link>
-            </SignedOut>
+            )}
 
-            <SignedIn>
-              <UserButton afterSignOutUrl="/news" appearance={{ elements: { avatarBox: "w-7 h-7 rounded-full" } }} />
-            </SignedIn>
+            {isSignedIn && (
+              <button
+                onClick={logout}
+                title="Sign out"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Sign out</span>
+              </button>
+            )}
           </div>
 
           {/* Mobile Controls */}
@@ -195,7 +179,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                   <span>ዳሽቦርድ</span>
                 </Link>
               )}
-              <SignedOut>
+              {!isSignedIn && (
                 <Link
                   to="/auth"
                   onClick={() => setIsMenuOpen(false)}
@@ -204,15 +188,21 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                   <UserPlus className="w-4 h-4" />
                   <span>ይመዝገቡ</span>
                 </Link>
-              </SignedOut>
-              <SignedIn>
+              )}
+              {isSignedIn && (
                 <div className="flex items-center gap-3 px-2 py-1">
-                  <UserButton afterSignOutUrl="/news" />
+                  <button
+                    onClick={() => { logout(); setIsMenuOpen(false); }}
+                    title="Sign out"
+                    className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                  >
+                    <LogOut className="w-4 h-4" />
+                  </button>
                   <span className="text-xs text-[var(--text-secondary)] truncate">
-                    {user?.firstName || user?.primaryEmailAddress?.emailAddress}
+                    {user?.firstName || user?.email}
                   </span>
                 </div>
-              </SignedIn>
+              )}
             </div>
           </div>
         </div>

@@ -23,7 +23,7 @@ import {
     X as XIcon,
     User
 } from 'lucide-react';
-import { useAuth } from '@clerk/clerk-react';
+import { useAuth } from '../context/AuthContext';
 import Navbar from '../components/Navbar';
 
 const Dashboard = () => {

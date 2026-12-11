@@ -13,6 +13,7 @@ export const getPosts = async (req, res) => {
         if (tag) query.tags = tag;
 
         const posts = await Post.find(query)
+            .select('-coverImage')
             .populate('author', 'firstName lastName')
             .sort({ publishedAt: -1, createdAt: -1 });
 
@@ -60,18 +61,39 @@ export const getPost = async (req, res) => {
     }
 };
 
+// @desc    Get all posts including drafts (Admin/Editor)
+// @route   GET /api/posts/admin/all
+// @access  Private (Admin/Editor)
+export const getAdminPosts = async (req, res) => {
+    try {
+        const posts = await Post.find()
+            .populate('author', 'firstName lastName')
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            count: posts.length,
+            data: posts
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 // @desc    Create post (Admin/Editor)
 // @route   POST /api/posts
 // @access  Private (Admin/Editor)
 export const createPost = async (req, res) => {
     try {
-        const clerkId = req.auth.userId;
-        const user = await User.findOne({ clerkUserId: clerkId });
+        const user = req.dbUser;
 
         if (!user) {
-            return res.status(404).json({
+            return res.status(401).json({
                 success: false,
-                message: 'User not found in system'
+                message: 'Not authorized. Please sign in.'
             });
         }
 

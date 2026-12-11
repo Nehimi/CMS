@@ -78,20 +78,6 @@ body {
   scrollbar-color: var(--border-subtle) transparent;
 }
 
-/* Remove Clerk Watermark/Branding */
-.cl-internal-ph7261,
-.cl-internal-1xtm8v8,
-.cl-internal-b3fm6y,
-.cl-userButtonPopoverFooter,
-.cl-internal-16tw7m8,
-.cl-internal-6ue4p9,
-.cl-userButtonPopoverCard>div:last-child,
-div[class*="cl-internal-"]>a[href*="clerk.com"],
-[class*='cl-userButtonPopoverFooter'],
-[class*='cl-internal-ph7261'] {
-  display: none !important;
-}
-
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,

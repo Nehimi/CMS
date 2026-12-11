@@ -1,6 +1,5 @@
 import express from 'express';
-import { requireAuth } from '@clerk/express';
-import { hasAdminAccess } from '../middleware/roleMiddleware.js';
+import { protect, optionalAuth, hasAdminAccess } from '../middleware/roleMiddleware.js';
 import {
     getTestimonies,
     getTestimony,
@@ -16,14 +15,14 @@ const router = express.Router();
 router.get('/admin/all', getAllAdminTestimonies);
 
 // Admin routes (Put BEFORE /:id to avoid matching issues)
-router.get('/admin/all', requireAuth(), hasAdminAccess, getAllAdminTestimonies);
+router.get('/admin/all', protect, hasAdminAccess, getAllAdminTestimonies);
 
 // Public routes
 router.get('/', getTestimonies);
 router.get('/:id', getTestimony);
 
 // Protected routes (Temporarily public for testing)
-router.post('/', createTestimony);
+router.post('/', optionalAuth, createTestimony);
 router.patch('/:id/status', updateTestimonyStatus);
 router.delete('/:id', deleteTestimony);
 

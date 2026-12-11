@@ -66,21 +66,14 @@ export const getTestimony = async (req, res) => {
 // @access  Private
 export const createTestimony = async (req, res) => {
     try {
-        // Clerk ID (from Auth or Fallback for testing)
-        let clerkId = req.auth?.userId;
-
-        // For unauthenticated requests, create a guest user
-        if (!clerkId) {
-            clerkId = `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-        }
-
-        // Find or Create user to link the testimony
-        let user = await User.findOne({ clerkUserId: clerkId });
+        // Signed-in members are attributed automatically; otherwise a guest user is created
+        let user = req.dbUser;
 
         if (!user) {
+            const guestId = `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
             user = await User.create({
-                clerkUserId: clerkId,
-                email: req.body.email || `${clerkId}@test.com`,
+                email: req.body.email || `${guestId}@test.com`,
                 firstName: req.body.firstName || 'Guest',
                 lastName: req.body.lastName || 'User',
                 profileImageUrl: req.body.profileImageUrl || '',

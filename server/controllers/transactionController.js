@@ -19,12 +19,9 @@ export const recordTransaction = async (req, res) => {
 
         let userId = null;
 
-        // If clerk auth is present, link to the user
-        if (req.auth?.userId) {
-            const user = await User.findOne({ clerkUserId: req.auth.userId });
-            if (user) {
-                userId = user._id;
-            }
+        // If the request carries a valid session, link the giving record to that member
+        if (req.dbUser) {
+            userId = req.dbUser._id;
         }
 
         const transaction = await Transaction.create({
@@ -58,8 +55,7 @@ export const recordTransaction = async (req, res) => {
 // @access  Private
 export const getMyTransactions = async (req, res) => {
     try {
-        const clerkId = req.auth.userId;
-        const user = await User.findOne({ clerkUserId: clerkId });
+        const user = req.dbUser;
 
         if (!user) {
             return res.status(404).json({

@@ -102,7 +102,7 @@ VITE_API_BASE_URL=https://your-backend-url.vercel.app
 
 1. **Critical Variables**:
    ```
-   MONGO_URI=mongodb+srv://nehimiagulufa748_db_user:azmDH1TMKSgpApj5@cluster0.4mjc2du.mongodb.net/church_cms
+   MONGO_URI=mongodb+srv://<db-user>:<db-password>@cluster0.xxxxx.mongodb.net/church_cms
    CLERK_PUBLISHABLE_KEY=pk_test_dXB3YXJkLXNhaWxmaXNoLTkuY2xlcmsuYWNjb3VudHMuZGV2JA
    CLERK_SECRET_KEY=sk_test_ZorCqC75wF9NMcdvO6ei3zBKHzfgfBDYnzGewRhp3v
    CLERK_WEBHOOK_SECRET=whsec_mILKyasdckPdKsEhna+V89zELh1v1q2j

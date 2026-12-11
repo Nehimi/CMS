@@ -49,10 +49,6 @@ const transactionSchema = new mongoose.Schema(
             unique: true,
             sparse: true, // Only unique if it exists (for successful payments)
         },
-        clerkSessionId: {
-            type: String,
-            select: false,
-        },
     },
     {
         timestamps: true,

@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { ArrowRight, PlusCircle, X, Send, Search } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { useUser, useAuth } from '@clerk/clerk-react'
+import { useAuth } from '../context/AuthContext'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { API_BASE_URL } from '../config'
 
 const TestimoniesPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -14,8 +15,7 @@ const TestimoniesPage = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  const { user } = useUser()
-  const { getToken } = useAuth()
+  const { user, getToken } = useAuth()
 
   const [formData, setFormData] = useState({
     title: '',
@@ -29,7 +29,7 @@ const TestimoniesPage = () => {
     const fetchTestimonies = async () => {
       try {
         setLoading(true)
-        const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'
+        const API_BASE = API_BASE_URL
         const response = await fetch(`${API_BASE}/api/testimonies`)
         const result = await response.json()
         if (result.success) {
@@ -70,7 +70,7 @@ const TestimoniesPage = () => {
         // Proceed as guest if no token
       }
 
-      const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://alpha-cms-server.vercel.app'
+      const API_BASE = API_BASE_URL
       const response = await fetch(`${API_BASE}/api/testimonies`, {
         method: 'POST',
         headers: {
@@ -82,8 +82,8 @@ const TestimoniesPage = () => {
           tags: [formData.category],
           firstName: user?.firstName,
           lastName: user?.lastName,
-          email: user?.primaryEmailAddress?.emailAddress,
-          profileImageUrl: user?.imageUrl
+          email: user?.email,
+          profileImageUrl: user?.profileImageUrl
         })
       })
 
