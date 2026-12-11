@@ -21,7 +21,7 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
     { name: 'ዜና', path: '/news' },
     { name: 'ምስክርነቶች', path: '/testimonies' },
     { name: 'ራዕያችን', path: '/vision' },
-    { name: 'ስብከቶች', path: '/sermons' },
+    { name: 'ቪዲዮዎች', path: '/sermons' },
     { name: 'ኩነቶች', path: '/events' },
     { name: 'ያግኙን', path: '/contact' }
   ];

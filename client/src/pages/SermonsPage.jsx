@@ -5,6 +5,8 @@ import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { API_BASE_URL } from '../config'
 
+const ALL_CATEGORY = 'ሁሉም'
+
 function formatDate(value) {
   if (!value) return ''
   return new Date(value).toLocaleDateString('en-US', {
@@ -12,30 +14,55 @@ function formatDate(value) {
   })
 }
 
+// Extract the YouTube video id from any common link shape.
+function youtubeId(url) {
+  if (!url) return ''
+  try {
+    const parsed = new URL(String(url).trim())
+    const host = parsed.hostname.replace(/^www\./, '')
+    if (host === 'youtu.be') return parsed.pathname.split('/').filter(Boolean)[0] || ''
+    if (host.endsWith('youtube.com')) {
+      if (parsed.pathname === '/watch') return parsed.searchParams.get('v') || ''
+      if (parsed.pathname.startsWith('/embed/')) return parsed.pathname.split('/')[2] || ''
+      if (parsed.pathname.startsWith('/shorts/')) return parsed.pathname.split('/')[2] || ''
+    }
+  } catch {
+    return ''
+  }
+  return ''
+}
+
+// YouTube thumbnail as a fallback when an item has no image of its own.
+function youtubeThumb(url) {
+  const id = youtubeId(url)
+  return id ? `https://img.youtube.com/vi/${id}/hqdefault.jpg` : ''
+}
+
 const SermonsPage = () => {
   const navigate = useNavigate()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('ሁሉም')
-  const [sermons, setSermons] = useState([])
+  const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY)
+  const [videos, setVideos] = useState([])
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     let isMounted = true
 
-    const loadSermons = async () => {
+    const loadVideos = async () => {
       try {
         const res = await fetch(`${API_BASE_URL}/api/sermons`)
         const data = await res.json()
         if (isMounted && data.success) {
-          setSermons(
-            data.data.map((sermon) => ({
-              id: sermon._id,
-              title: sermon.title,
-              preacher: sermon.preacher,
-              date: formatDate(sermon.date),
-              category: sermon.category,
-              duration: sermon.duration,
-              desc: sermon.description,
+          setVideos(
+            data.data.map((item) => ({
+              id: item._id,
+              title: item.title,
+              preacher: item.preacher,
+              date: formatDate(item.date),
+              category: item.category,
+              duration: item.duration,
+              image: item.image || youtubeThumb(item.videoUrl),
+              desc: item.description,
             }))
           )
         }
@@ -46,15 +73,17 @@ const SermonsPage = () => {
       }
     }
 
-    loadSermons()
+    loadVideos()
     return () => { isMounted = false }
   }, [])
 
-  const categories = ['ሁሉም', ...Array.from(new Set(sermons.map((sermon) => sermon.category).filter(Boolean)))]
+  // Categories are derived from the data, so adding a new category in the
+  // dashboard immediately shows up here as a new chip — exactly like YouTube.
+  const categories = [ALL_CATEGORY, ...Array.from(new Set(videos.map((item) => item.category).filter(Boolean)))]
 
-  const filteredSermons = activeCategory === 'ሁሉም'
-    ? sermons
-    : sermons.filter(sermon => sermon.category === activeCategory)
+  const filteredVideos = activeCategory === ALL_CATEGORY
+    ? videos
+    : videos.filter(item => item.category === activeCategory)
 
   return (
     <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -63,61 +92,78 @@ const SermonsPage = () => {
       <main className="flex-1">
         <section className="max-w-4xl mx-auto px-6 pt-14 pb-10 border-b border-[var(--border-subtle)]">
           <p className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-primary)] mb-3">
-            ስብከቶች እና ትምህርቶች
+            ሚዲያ እና ቪዲዮዎች
           </p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
-            የቃል ትምህርቶች
+            ቪዲዮዎች
           </h1>
           <p className="text-base text-[var(--text-secondary)] leading-relaxed max-w-xl">
-            የእግዚአብሔርን ቃል በቪዲዮ እና በድምጽ ይከታተሉ።
+            ስብከቶች፣ መዝሙሮች፣ ማስታወቂያዎች እና ሌሎችም — በምድብ ይመልከቱ።
           </p>
         </section>
 
-        <section className="max-w-4xl mx-auto px-6 py-12">
-          <div className="grid lg:grid-cols-[1.6fr_1fr] gap-12 items-start">
-            <div>
-              <div className="flex items-center justify-between mb-6">
-                <h2 className="font-mono-code text-xs uppercase tracking-widest text-[var(--accent-primary)]">
-                  ስብከቶች
-                </h2>
-                {activeCategory !== 'ሁሉም' && (
-                  <button
-                    onClick={() => setActiveCategory('ሁሉም')}
-                    className="text-xs font-medium text-[var(--accent-primary)] hover:underline cursor-pointer"
-                  >
-                    ሁሉንም አሳይ
-                  </button>
-                )}
-              </div>
+        <section className="max-w-4xl mx-auto px-6 py-8">
+          {/* Category chips — horizontally scrollable, YouTube-style */}
+          <div className="no-scrollbar flex gap-2 overflow-x-auto pb-3 mb-6 -mx-6 px-6 border-b border-[var(--border-subtle)]">
+            {categories.map((cat) => {
+              const isActive = activeCategory === cat
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors cursor-pointer border ${
+                    isActive
+                      ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
+                      : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              )
+            })}
+          </div>
 
-              {loading ? (
-                <p className="py-6 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
-              ) : filteredSermons.length === 0 ? (
-                <p className="py-6 text-sm text-[var(--text-secondary)]">
-                  እስካሁን የተለቀቀ ስብከት የለም።
-                </p>
-              ) : (
-                <div className="divide-y divide-[var(--border-subtle)]">
-                  {filteredSermons.map((sermon) => (
-                    <article
-                      key={sermon.id}
-                      onClick={() => navigate(`/sermons/play/${sermon.id}`)}
-                      className="group py-6 first:pt-0 last:pb-0 cursor-pointer"
-                    >
+          {loading ? (
+            <p className="py-6 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
+          ) : filteredVideos.length === 0 ? (
+            <p className="py-6 text-sm text-[var(--text-secondary)]">
+              በዚህ ምድብ እስካሁን የተለቀቀ ቪዲዮ የለም።
+            </p>
+          ) : (
+            <div className="divide-y divide-[var(--border-subtle)]">
+              {filteredVideos.map((video) => (
+                <article
+                  key={video.id}
+                  onClick={() => navigate(`/sermons/play/${video.id}`)}
+                  className="group py-6 first:pt-0 last:pb-0 cursor-pointer"
+                >
+                  <div className="flex flex-col sm:flex-row gap-5">
+                    <div className="relative w-full sm:w-56 aspect-video rounded-lg overflow-hidden shrink-0 bg-[var(--bg-secondary)] border border-[var(--border-subtle)]">
+                      {video.image ? (
+                        <img src={video.image} alt={video.title} className="w-full h-full object-cover" />
+                      ) : null}
+                      <span className="absolute inset-0 bg-black/20 group-hover:bg-black/35 transition-colors flex items-center justify-center">
+                        <span className="w-11 h-11 rounded-full bg-white/95 flex items-center justify-center shadow-lg">
+                          <Play className="w-5 h-5 text-gray-900 fill-current ml-0.5" />
+                        </span>
+                      </span>
+                    </div>
+
+                    <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2 text-xs font-mono-code text-[var(--text-secondary)] mb-1.5">
-                        <span className="text-[var(--accent-primary)]">{sermon.category}</span>
+                        <span className="text-[var(--accent-primary)]">{video.category}</span>
                         <span>·</span>
-                        <span>{sermon.date}</span>
+                        <span>{video.date}</span>
                         <span>·</span>
-                        <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" /> {sermon.duration}</span>
+                        <span className="inline-flex items-center gap-1"><Clock className="w-3 h-3" /> {video.duration}</span>
                       </div>
 
                       <h3 className="text-lg md:text-xl font-bold mb-1.5 group-hover:text-[var(--accent-primary)] transition-colors">
-                        {sermon.title}
+                        {video.title}
                       </h3>
 
-                      <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-3">
-                        {sermon.desc}
+                      <p className="text-[var(--text-secondary)] text-sm leading-relaxed mb-3 line-clamp-2">
+                        {video.desc}
                       </p>
 
                       <div className="flex items-center justify-between">
@@ -126,41 +172,15 @@ const SermonsPage = () => {
                           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                         </span>
                         <span className="px-2 py-0.5 rounded text-[11px] font-mono-code bg-[var(--bg-secondary)] text-[var(--text-secondary)]">
-                          {sermon.preacher}
+                          {video.preacher}
                         </span>
                       </div>
-                    </article>
-                  ))}
-                </div>
-              )}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-
-            <aside className="space-y-8 lg:sticky lg:top-24">
-              <div>
-                <h2 className="font-mono-code text-xs uppercase tracking-widest text-[var(--text-secondary)] mb-4">
-                  ምድቦች
-                </h2>
-                <div className="flex flex-wrap gap-2">
-                  {categories.map((cat) => {
-                    const isActive = activeCategory === cat
-                    return (
-                      <button
-                        key={cat}
-                        onClick={() => setActiveCategory(cat)}
-                        className={`px-3 py-1 rounded-md text-xs font-medium transition-colors cursor-pointer border ${
-                          isActive
-                            ? 'bg-[var(--text-primary)] text-[var(--bg-primary)] border-transparent'
-                            : 'bg-[var(--bg-secondary)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
-                        }`}
-                      >
-                        {cat}
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            </aside>
-          </div>
+          )}
         </section>
       </main>
 

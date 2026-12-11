@@ -3,6 +3,7 @@ import { protect, hasAdminAccess } from '../middleware/roleMiddleware.js';
 import {
     getSermons,
     getSermon,
+    getSermonChannel,
     getAdminSermons,
     createSermon,
     updateSermon,
@@ -17,6 +18,7 @@ router.post('/', protect, hasAdminAccess, createSermon);
 
 // Public routes
 router.get('/', getSermons);
+router.get('/:id/channel', getSermonChannel);
 router.get('/:id', getSermon);
 
 router.patch('/:id', protect, hasAdminAccess, updateSermon);

@@ -80,6 +80,54 @@ export const getSermon = async (req, res) => {
     }
 };
 
+// @desc    Resolve the YouTube channel for a sermon's video
+// @route   GET /api/sermons/:id/channel
+// @access  Public
+export const getSermonChannel = async (req, res) => {
+    try {
+        if (!mongoose.isValidObjectId(req.params.id)) {
+            return res.status(404).json({
+                success: false,
+                message: 'Sermon not found'
+            });
+        }
+
+        const sermon = await Sermon.findOne({ _id: req.params.id, isPublished: true });
+
+        if (!sermon || !sermon.videoUrl) {
+            return res.status(404).json({
+                success: false,
+                message: 'Channel not available'
+            });
+        }
+
+        const oembedUrl = `https://www.youtube.com/oembed?url=${encodeURIComponent(sermon.videoUrl)}&format=json`;
+        const response = await fetch(oembedUrl);
+
+        if (!response.ok) {
+            return res.status(404).json({
+                success: false,
+                message: 'Channel not available'
+            });
+        }
+
+        const data = await response.json();
+
+        res.status(200).json({
+            success: true,
+            data: {
+                channelUrl: data.author_url || '',
+                channelName: data.author_name || ''
+            }
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
 // @desc    Get all sermons including unpublished (Admin/Editor)
 // @route   GET /api/sermons/admin/all
 // @access  Private (Admin/Editor)

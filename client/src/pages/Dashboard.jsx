@@ -790,7 +790,7 @@ const Dashboard = () => {
         { id: 'overview', label: 'Overview', icon: LayoutDashboard },
         { id: 'posts', label: 'Posts', icon: Layers },
         { id: 'events', label: 'Events', icon: Calendar },
-        { id: 'sermons', label: 'Sermons', icon: PlayCircle },
+        { id: 'sermons', label: 'Videos', icon: PlayCircle },
         { id: 'testimonies', label: 'Testimonies', icon: Heart, count: stats?.stats?.pendingTestimonies },
         { id: 'donations', label: 'Donations', icon: HandCoins },
         { id: 'contacts', label: 'Interactions', icon: MessageSquare, count: stats?.stats?.newContacts },
@@ -1564,8 +1564,8 @@ const Dashboard = () => {
                             <div className="space-y-6">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Manage Sermons</h3>
-                                        <p className="text-xs text-gray-500 dark:text-gray-400">Create and edit sermons shown on the public sermons page.</p>
+                                        <h3 className="text-lg font-semibold text-gray-900 dark:text-white">Manage Videos</h3>
+                                        <p className="text-xs text-gray-500 dark:text-gray-400">Create and edit videos shown on the public videos page. Use the Category field to group them (e.g. ስብከት, መዝሙር, ማስታወቂያ).</p>
                                     </div>
                                     {editingSermonId && (
                                         <button
@@ -1587,17 +1587,17 @@ const Dashboard = () => {
                                                 required
                                                 value={sermonForm.title}
                                                 onChange={(e) => setSermonForm(prev => ({ ...prev, title: e.target.value }))}
-                                                placeholder="Sermon title"
+                                                placeholder="Video title"
                                                 className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Preacher</label>
+                                            <label className="block text-xs font-medium text-gray-600 dark:text-gray-400 mb-1.5">Channel / Speaker</label>
                                             <input
                                                 type="text"
                                                 value={sermonForm.preacher}
                                                 onChange={(e) => setSermonForm(prev => ({ ...prev, preacher: e.target.value }))}
-                                                placeholder="Pastor name"
+                                                placeholder="Channel or speaker name"
                                                 className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
                                             />
                                         </div>
@@ -1610,7 +1610,7 @@ const Dashboard = () => {
                                                 type="text"
                                                 value={sermonForm.category}
                                                 onChange={(e) => setSermonForm(prev => ({ ...prev, category: e.target.value }))}
-                                                placeholder="e.g. Faith"
+                                                placeholder="e.g. ስብከት / መዝሙር / ማስታወቂያ"
                                                 className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg px-3 py-2 text-sm outline-none focus:border-indigo-500"
                                             />
                                         </div>
@@ -1652,7 +1652,7 @@ const Dashboard = () => {
                                             rows={3}
                                             value={sermonForm.description}
                                             onChange={(e) => setSermonForm(prev => ({ ...prev, description: e.target.value }))}
-                                            placeholder="Sermon summary..."
+                                            placeholder="Video description..."
                                             className="w-full bg-gray-50 dark:bg-zinc-950 border border-gray-300 dark:border-zinc-700 rounded-lg p-3 text-sm outline-none focus:border-indigo-500 resize-none"
                                         />
                                     </div>
@@ -1675,7 +1675,7 @@ const Dashboard = () => {
                                                 className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium text-sm rounded-lg transition-colors disabled:opacity-50 inline-flex items-center gap-2"
                                             >
                                                 {editingSermonId ? <Pencil className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                                                {sermonSubmitting ? 'Saving...' : editingSermonId ? 'Save Sermon' : 'Create Sermon'}
+                                                {sermonSubmitting ? 'Saving...' : editingSermonId ? 'Save Video' : 'Create Video'}
                                             </button>
                                         </div>
                                     </div>
@@ -1686,7 +1686,7 @@ const Dashboard = () => {
                                         <thead className="bg-gray-50 dark:bg-zinc-950 border-b border-gray-200 dark:border-zinc-800 text-xs text-gray-500 dark:text-gray-400">
                                             <tr>
                                                 <th className="px-5 py-3">Title</th>
-                                                <th className="px-5 py-3">Preacher</th>
+                                                <th className="px-5 py-3">Channel</th>
                                                 <th className="px-5 py-3">Category</th>
                                                 <th className="px-5 py-3">Date</th>
                                                 <th className="px-5 py-3">Status</th>
@@ -1695,9 +1695,9 @@ const Dashboard = () => {
                                         </thead>
                                         <tbody className="divide-y divide-gray-100 dark:divide-zinc-800">
                                             {sermonsLoading ? (
-                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">Loading sermons...</td></tr>
+                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">Loading videos...</td></tr>
                                             ) : sermons.length === 0 ? (
-                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">No sermons yet.</td></tr>
+                                                <tr><td colSpan="6" className="px-5 py-8 text-center text-gray-500 text-sm">No videos yet.</td></tr>
                                             ) : sermons.map((sermon) => (
                                                 <tr key={sermon._id} className="hover:bg-gray-50 dark:hover:bg-zinc-800/50">
                                                     <td className="px-5 py-3.5 font-medium text-gray-900 dark:text-white">{sermon.title}</td>
