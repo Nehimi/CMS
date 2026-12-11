@@ -1,6 +1,5 @@
 import React, { useState } from 'react'
 import { Heart, Target, Award, CheckCircle2, Send } from 'lucide-react'
-import { useNavigate } from 'react-router-dom'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { API_BASE_URL } from '../config'
@@ -16,7 +15,6 @@ const CharityRegistrationPage = () => {
   })
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
-  const navigate = useNavigate()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -30,9 +28,6 @@ const CharityRegistrationPage = () => {
       const result = await res.json()
       if (result.success) {
         setIsSubmitted(true)
-        setTimeout(() => {
-          navigate('/charity')
-        }, 3000)
       } else {
         alert(result.message || 'ምዝገባውን መላክ አልተቻለም')
       }

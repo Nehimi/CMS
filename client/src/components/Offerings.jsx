@@ -8,7 +8,6 @@ const Offerings = () => {
   const handleCopy = () => {
     navigator.clipboard.writeText('1000249255125')
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
   }
 
   return (

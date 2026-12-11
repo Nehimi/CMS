@@ -21,6 +21,7 @@ import Dashboard from './pages/Dashboard'
 import AdminRoute from './components/AdminRoute'
 import SermonPlayPage from './pages/SermonPlayPage'
 import ChannelPage from './pages/ChannelPage'
+import SubscriptionsPage from './pages/SubscriptionsPage'
 import CharityPage from './pages/CharityPage'
 import CharityRegistrationPage from './pages/CharityRegistrationPage'
 import { Routes, Route, Navigate } from 'react-router-dom'
@@ -36,6 +37,7 @@ function App() {
         <Route path="/sermons" element={<SermonsPage />} />
         <Route path="/sermons/play/:id" element={<SermonPlayPage />} />
         <Route path="/channel/:name" element={<ChannelPage />} />
+        <Route path="/subscriptions" element={<SubscriptionsPage />} />
         <Route path="/news" element={<NewsPage />} />
         <Route path="/events" element={<EventsPage />} />
         <Route path="/auth/*" element={<AuthPage />} />

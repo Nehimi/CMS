@@ -108,8 +108,8 @@ const TestimonyDetailPage = () => {
       <div className="min-h-screen bg-gray-50 dark:bg-zinc-950 text-gray-900 dark:text-white transition-colors">
         <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
         <main className="pt-24 pb-16">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 text-sm text-gray-500 dark:text-gray-400">
-            በመጫን ላይ...
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 text-gray-500 dark:text-gray-400">
+            <span className="inline-block w-6 h-6 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
           </div>
         </main>
         <Footer />

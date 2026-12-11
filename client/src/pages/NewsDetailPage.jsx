@@ -235,8 +235,8 @@ const NewsDetailPage = () => {
     return (
       <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-        <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-24 text-center text-sm text-[var(--text-secondary)]">
-          በመጫን ላይ...
+        <main className="flex-1 max-w-4xl w-full mx-auto px-6 py-24 text-center text-[var(--text-secondary)]">
+          <span className="inline-block w-6 h-6 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
         </main>
         <Footer />
       </div>

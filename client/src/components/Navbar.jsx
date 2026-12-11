@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { Menu, X, UserPlus, Heart, Sun, Moon, LayoutDashboard, LogOut } from 'lucide-react'
+import { Menu, X, UserPlus, Heart, Sun, Moon, LayoutDashboard, LogOut, Bell } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
@@ -64,6 +64,16 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
               <Heart className="w-3.5 h-3.5" />
               <span>ለመስጠት</span>
             </Link>
+
+            {isSignedIn && (
+              <Link
+                to="/subscriptions"
+                title="የተከታተልኳቸው"
+                className="p-2 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors"
+              >
+                <Bell className="w-4 h-4" />
+              </Link>
+            )}
 
             {isAdmin && (
               <Link
@@ -187,6 +197,16 @@ const Navbar = ({ isMenuOpen, setIsMenuOpen }) => {
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>ይመዝገቡ</span>
+                </Link>
+              )}
+              {isSignedIn && (
+                <Link
+                  to="/subscriptions"
+                  onClick={() => setIsMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 w-full py-2 px-4 rounded-lg bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-sm font-medium"
+                >
+                  <Bell className="w-4 h-4" />
+                  <span>የተከታተልኳቸው</span>
                 </Link>
               )}
               {isSignedIn && (

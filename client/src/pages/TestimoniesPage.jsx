@@ -131,7 +131,9 @@ const TestimoniesPage = () => {
           <div className="grid lg:grid-cols-[1.6fr_1fr] gap-12 items-start">
             <div className="min-w-0">
               {loading ? (
-                <div className="py-12 text-sm text-[var(--text-secondary)]">ምስክርነቶችን በመጫን ላይ...</div>
+                <div className="py-12 text-[var(--text-secondary)]">
+                  <span className="inline-block w-5 h-5 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
+                </div>
               ) : error ? (
                 <div className="py-8 text-sm text-rose-500">{error}</div>
               ) : filtered.length === 0 ? (

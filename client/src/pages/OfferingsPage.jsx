@@ -77,7 +77,6 @@ const OfferingsPage = () => {
   const handleCopy = () => {
     navigator.clipboard.writeText(accounts[selectedPurpose])
     setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
   }
 
   const handleFileChange = (e) => {
@@ -130,14 +129,6 @@ const OfferingsPage = () => {
       const result = await res.json()
       if (result.success) {
         setIsSubmitted(true)
-        setTimeout(() => {
-          setIsSubmitted(false)
-          setScreenshot(null)
-          setPreviewUrl(null)
-          setImageError('')
-          setFormAmount('')
-          if (fileInputRef.current) fileInputRef.current.value = ''
-        }, 5000)
       } else {
         alert(result.message || 'ማረጋገጫውን መላክ አልተቻለም')
       }

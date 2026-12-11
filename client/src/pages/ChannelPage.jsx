@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { Play, ChevronLeft, ExternalLink } from 'lucide-react'
+import { Play, ChevronLeft, ExternalLink, Check } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
+import { useAuth } from '../context/AuthContext'
+import { useSubscriptions } from '../context/SubscriptionContext'
 import { API_BASE_URL } from '../config'
 
 function formatDate(value) {
@@ -45,12 +47,37 @@ function youtubeThumb(url) {
 const ChannelPage = () => {
   const { name } = useParams()
   const navigate = useNavigate()
+  const { isSignedIn } = useAuth()
+  const { isSubscribed, toggle } = useSubscriptions()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [videos, setVideos] = useState([])
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [tab, setTab] = useState('videos')
   const [channelUrl, setChannelUrl] = useState('')
+  const [subscriberCount, setSubscriberCount] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
+  const [subscribeError, setSubscribeError] = useState('')
+
+  const subscribed = isSubscribed(name)
+
+  const handleSubscribe = async () => {
+    if (!isSignedIn) {
+      navigate('/auth')
+      return
+    }
+
+    setSubmitting(true)
+    setSubscribeError('')
+    const result = await toggle(name)
+    setSubmitting(false)
+
+    if (result.ok) {
+      setSubscriberCount(result.count)
+    } else if (result.error) {
+      setSubscribeError(result.error)
+    }
+  }
 
   useEffect(() => {
     let isMounted = true
@@ -60,6 +87,7 @@ const ChannelPage = () => {
       setNotFound(false)
       setTab('videos')
       setChannelUrl('')
+      setSubscriberCount(null)
       try {
         const res = await fetch(`${API_BASE_URL}/api/sermons?preacher=${encodeURIComponent(name)}`)
         const data = await res.json()
@@ -93,6 +121,17 @@ const ChannelPage = () => {
         } catch {
           // ignore — page still works without an external channel link
         }
+
+        // In-app subscriber count.
+        try {
+          const countRes = await fetch(`${API_BASE_URL}/api/subscriptions/count/${encodeURIComponent(name)}`)
+          const countData = await countRes.json()
+          if (isMounted && countData.success) {
+            setSubscriberCount(countData.data.count)
+          }
+        } catch {
+          // ignore — count is non-critical
+        }
       } catch {
         if (isMounted) setNotFound(true)
       } finally {
@@ -109,8 +148,8 @@ const ChannelPage = () => {
     return (
       <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-        <main className="flex-1 pt-24 pb-16 text-center text-sm text-[var(--text-secondary)]">
-          በመጫን ላይ...
+        <main className="flex-1 pt-24 pb-16 text-center text-[var(--text-secondary)]">
+          <span className="inline-block w-6 h-6 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
         </main>
         <Footer />
       </div>
@@ -160,20 +199,46 @@ const ChannelPage = () => {
               <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight truncate">{name}</h1>
               <p className="text-sm text-[var(--text-secondary)] mt-1">
                 {videos.length} ቪዲዮዎች · {formatViews(totalViews)} እይታዎች
+                {subscriberCount !== null && ` · ${formatViews(subscriberCount)} ተከታታዮች`}
               </p>
             </div>
 
-            {channelUrl && (
-              <a
-                href={channelUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition-colors mb-1"
+            <div className="shrink-0 flex items-center gap-2 mb-1">
+              <button
+                onClick={handleSubscribe}
+                disabled={submitting}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                  subscribed
+                    ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-subtle)] hover:border-[var(--text-secondary)]'
+                    : 'bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90'
+                }`}
               >
-                <Play className="w-4 h-4 fill-current" /> በYouTube ይተከታተሉ
-              </a>
-            )}
+                {subscribed ? (
+                  <>
+                    <Check className="w-4 h-4" /> ተከታትያለሁ
+                  </>
+                ) : (
+                  'ይተከታተሉ'
+                )}
+              </button>
+
+              {channelUrl && (
+                <a
+                  href={channelUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="በYouTube ይክፈቱ"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] text-sm font-semibold hover:border-[var(--accent-primary)] transition-colors"
+                >
+                  <Play className="w-4 h-4 fill-current" /> YouTube
+                </a>
+              )}
+            </div>
           </div>
+
+          {subscribeError && (
+            <p className="mt-3 text-xs text-red-500">{subscribeError}</p>
+          )}
 
           {/* Tabs */}
           <div className="mt-6 flex gap-6 border-b border-[var(--border-subtle)]">

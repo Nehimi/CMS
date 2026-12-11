@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Play, Clock, Users, Search } from 'lucide-react'
+import { useNavigate, Link } from 'react-router-dom'
+import { ArrowRight, Play, Clock, Users, Search, Bell } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { API_BASE_URL } from '../config'
@@ -144,6 +144,15 @@ const SermonsPage = () => {
                 className="w-36 sm:w-56 pl-8 pr-3 py-1.5 rounded-full text-xs bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-primary)] transition-colors"
               />
             </div>
+
+            <Link
+              to="/subscriptions"
+              title="የተከታተልኳቸው"
+              className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--bg-secondary)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              <Bell className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">የተከታተልኳቸው</span>
+            </Link>
           </div>
 
           {/* Channels — clickable avatars, like YouTube's channel shelf */}
@@ -177,7 +186,9 @@ const SermonsPage = () => {
           )}
 
           {loading ? (
-            <p className="py-6 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
+            <div className="py-6 text-[var(--text-secondary)]">
+              <span className="inline-block w-5 h-5 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
+            </div>
           ) : filteredVideos.length === 0 ? (
             <p className="py-6 text-sm text-[var(--text-secondary)]">
               {search

@@ -4,6 +4,7 @@ import { Play, Share2, Download, Heart, ChevronLeft, Calendar, Clock, FileText, 
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import { useAuth } from '../context/AuthContext'
+import { useSubscriptions } from '../context/SubscriptionContext'
 import { API_BASE_URL } from '../config'
 
 function formatDate(value) {
@@ -94,7 +95,8 @@ function mapSermon(sermon) {
 const SermonPlayPage = () => {
   const { id } = useParams()
   const navigate = useNavigate()
-  const { user, getToken } = useAuth()
+  const { user, getToken, isSignedIn } = useAuth()
+  const { isSubscribed, toggle } = useSubscriptions()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [liked, setLiked] = useState(false)
   const [sermon, setSermon] = useState(null)
@@ -106,15 +108,30 @@ const SermonPlayPage = () => {
   const [loading, setLoading] = useState(true)
   const [notFound, setNotFound] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
-  const [following, setFollowing] = useState(false)
+  const [subscribeSubmitting, setSubscribeSubmitting] = useState(false)
+  const [subscribeError, setSubscribeError] = useState('')
   const [copied, setCopied] = useState(false)
   const [channelUrl, setChannelUrl] = useState('')
+
+  const handleSubscribe = async () => {
+    if (!isSignedIn) {
+      navigate('/auth')
+      return
+    }
+    const channelName = sermon?.preacher
+    if (!channelName) return
+
+    setSubscribeSubmitting(true)
+    setSubscribeError('')
+    const result = await toggle(channelName)
+    setSubscribeSubmitting(false)
+    if (!result.ok && result.error) setSubscribeError(result.error)
+  }
 
   const handleShare = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
       setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
     } catch {
       setCopied(false)
     }
@@ -165,7 +182,7 @@ const SermonPlayPage = () => {
       setLoading(true)
       setNotFound(false)
       setIsPlaying(false)
-      setFollowing(false)
+      setSubscribeError('')
       setCopied(false)
       setChannelUrl('')
       setComments([])
@@ -224,8 +241,8 @@ const SermonPlayPage = () => {
     return (
       <div className="min-h-screen flex flex-col bg-[var(--bg-primary)] text-[var(--text-primary)]">
         <Navbar isMenuOpen={isMenuOpen} setIsMenuOpen={setIsMenuOpen} />
-        <main className="flex-1 pt-24 pb-16 text-center text-sm text-[var(--text-secondary)]">
-          በመጫን ላይ...
+        <main className="flex-1 pt-24 pb-16 text-center text-[var(--text-secondary)]">
+          <span className="inline-block w-6 h-6 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
         </main>
         <Footer />
       </div>
@@ -337,29 +354,40 @@ const SermonPlayPage = () => {
                     </div>
                   </Link>
 
-                  {subscribeUrl ? (
+                  <button
+                    onClick={handleSubscribe}
+                    disabled={subscribeSubmitting}
+                    className={`ml-1 shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed ${
+                      isSubscribed(sermon.preacher)
+                        ? 'bg-[var(--bg-secondary)] text-[var(--text-primary)] border border-[var(--border-subtle)]'
+                        : 'bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90'
+                    }`}
+                  >
+                    {isSubscribed(sermon.preacher) ? (
+                      <>
+                        <Check className="w-4 h-4" /> ተከታትያለሁ
+                      </>
+                    ) : (
+                      'ተከታተል'
+                    )}
+                  </button>
+
+                  {subscribeUrl && (
                     <a
                       href={subscribeUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="ml-1 shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-red-600 text-white text-sm font-semibold hover:bg-red-700 transition-colors"
+                      title="በYouTube ይተከታተሉ"
+                      className="shrink-0 p-2 rounded-full bg-red-600 text-white hover:bg-red-700 transition-colors"
                     >
-                      <Play className="w-4 h-4 fill-current" /> ይተከታተሉ
+                      <Play className="w-4 h-4 fill-current" />
                     </a>
-                  ) : (
-                    <button
-                      onClick={() => setFollowing(!following)}
-                      className={`ml-1 shrink-0 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold transition-colors cursor-pointer ${
-                        following
-                          ? 'bg-[var(--text-primary)] text-[var(--bg-primary)]'
-                          : 'bg-[var(--text-primary)] text-[var(--bg-primary)] hover:opacity-90'
-                      }`}
-                    >
-                      {following ? <Check className="w-4 h-4" /> : null}
-                      {following ? 'ተከታትያለሁ' : 'ተከታተል'}
-                    </button>
                   )}
                 </div>
+
+                {subscribeError && (
+                  <p className="w-full text-xs text-red-500">{subscribeError}</p>
+                )}
 
                 <div className="flex flex-wrap items-center gap-2">
                   <button

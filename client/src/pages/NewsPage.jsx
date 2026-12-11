@@ -84,7 +84,6 @@ const NewsPage = () => {
     if (!email.trim()) return
     setSubscribed(true)
     setEmail('')
-    setTimeout(() => setSubscribed(false), 4000)
   }
 
   return (
@@ -127,7 +126,9 @@ const NewsPage = () => {
 
               <div className="divide-y divide-[var(--border-subtle)]">
                 {loading ? (
-                  <p className="py-10 text-sm text-[var(--text-secondary)]">በመጫን ላይ...</p>
+                  <div className="py-10 text-[var(--text-secondary)]">
+                    <span className="inline-block w-5 h-5 rounded-full border-2 border-current border-t-transparent animate-spin opacity-50" />
+                  </div>
                 ) : error ? (
                   <p className="py-10 text-sm text-[var(--text-secondary)]">{error}</p>
                 ) : filteredNews.length === 0 ? (
