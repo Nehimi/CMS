@@ -83,7 +83,7 @@ export const updateUserRole = async (req, res) => {
         const user = await User.findByIdAndUpdate(
             id,
             updateData,
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
 
         if (!user) {

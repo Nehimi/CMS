@@ -123,7 +123,7 @@ export const updateContactStatus = async (req, res) => {
         const contact = await Contact.findByIdAndUpdate(
             id, 
             updateData, 
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         ).populate('assignedTo', 'firstName lastName email');
 
         if (!contact) {
@@ -206,7 +206,7 @@ export const addContactNote = async (req, res) => {
                     } 
                 } 
             },
-            { new: true }
+            { returnDocument: 'after' }
         ).populate('notes.addedBy', 'firstName lastName email');
 
         if (!contact) {

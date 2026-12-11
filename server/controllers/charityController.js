@@ -71,7 +71,7 @@ export const updateCharityRegistrationStatus = async (req, res) => {
         const registration = await CharityRegistration.findByIdAndUpdate(
             req.params.id,
             { status: req.body.status },
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
 
         if (!registration) {

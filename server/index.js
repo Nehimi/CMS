@@ -14,22 +14,29 @@ import sermonRoutes from './routes/sermonRoutes.js';
 import charityRoutes from './routes/charityRoutes.js';
 import subscriptionRoutes from './routes/subscriptionRoutes.js';
 
-// Connect to MongoDB
-let isConnected = false;
+// Connect to MongoDB (cached so concurrent calls share one connection)
+let connectPromise = null;
 const connectDB = async () => {
-    if (isConnected) return;
-    try {
-        const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/church_cms';
-        if (!process.env.MONGO_URI && process.env.NODE_ENV === 'production') {
-            console.error('MONGO_URI is missing in production environment');
-        }
-        const conn = await mongoose.connect(mongoUri);
-        isConnected = true;
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
-    } catch (error) {
-        console.error(`MongoDB Connection Error: ${error.message}`);
-        // In serverless, we don't want to exit the process, just let the request fail
+    if (mongoose.connection.readyState === 1) return mongoose.connection;
+    if (connectPromise) return connectPromise;
+
+    const mongoUri = process.env.MONGO_URI || 'mongodb://localhost:27017/church_cms';
+    if (!process.env.MONGO_URI && process.env.NODE_ENV === 'production') {
+        console.error('MONGO_URI is missing in production environment');
     }
+
+    connectPromise = mongoose.connect(mongoUri)
+        .then(() => {
+            console.log(`MongoDB Connected: ${mongoose.connection.host}`);
+            return mongoose.connection;
+        })
+        .catch((error) => {
+            console.error(`MongoDB Connection Error: ${error.message}`);
+            connectPromise = null;
+            return null;
+        });
+
+    return connectPromise;
 };
 
 // Initial connection for local dev

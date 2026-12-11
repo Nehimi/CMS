@@ -94,7 +94,7 @@ export const updateEvent = async (req, res) => {
         }
 
         const event = await Event.findByIdAndUpdate(req.params.id, pickFields(req.body), {
-            new: true,
+            returnDocument: 'after',
             runValidators: true,
         });
 

@@ -115,7 +115,7 @@ export const updateTestimonyStatus = async (req, res) => {
         const testimony = await Testimony.findByIdAndUpdate(
             req.params.id,
             { status },
-            { new: true, runValidators: true }
+            { returnDocument: 'after', runValidators: true }
         );
 
         if (!testimony) {

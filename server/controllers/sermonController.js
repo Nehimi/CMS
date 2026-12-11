@@ -103,7 +103,7 @@ export const getSermon = async (req, res) => {
         const sermon = await Sermon.findOneAndUpdate(
             { _id: req.params.id, isPublished: true },
             { $inc: { views: 1 } },
-            { new: true }
+            { returnDocument: 'after' }
         );
 
         if (!sermon) {
@@ -225,7 +225,7 @@ export const updateSermon = async (req, res) => {
         }
 
         const sermon = await Sermon.findByIdAndUpdate(req.params.id, pickFields(req.body), {
-            new: true,
+            returnDocument: 'after',
             runValidators: true,
         });
 
